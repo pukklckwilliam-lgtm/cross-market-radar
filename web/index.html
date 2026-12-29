@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cross-Market Radar · 中外 AI 应用与微商机跨市场套利雷达</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            radar: {
+              bg: '#090e1a',
+              card: '#111827',
+              border: '#1f2937',
+              accent: '#38bdf8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #090e1a;
+      background-image:
+        radial-gradient(circle at 15% 10%, rgba(56, 189, 248, 0.08), transparent 35%),
+        radial-gradient(circle at 85% 0%, rgba(16, 185, 129, 0.07), transparent 35%);
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: blur(10px);
+    }
+    .pulse-dot {
+      animation: radarPulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+    }
+    @keyframes radarPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(1.25); }
+    }
+  </style>
+</head>
+<body class="min-h-screen text-slate-100 antialiased selection:bg-sky-500/30">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <!-- Top Header -->
+    <header class="flex flex-col md:flex-row md:items-center md:justify-between gap-4 pb-6 border-b border-slate-800/80">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="inline-flex h-2.5 w-2.5 rounded-full bg-emerald-400 pulse-dot"></span>
+          <span class="text-xs font-semibold uppercase tracking-widest text-sky-400">Cross-Market Radar · V1 MVP</span>
+        </div>
+        <h1 class="mt-1.5 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+          中外 AI 应用与微商机跨市场套利雷达
+        </h1>
+        <p class="mt-1 text-sm text-slate-400">
+          每日自动抓取海外 Product Hunt 与 Reddit 高赞痛点，通过 LLM 提炼「外转中 / 中转外」与 Token 积分包变现机会。
+        </p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-3">
+        <label class="flex items-center gap-2 text-xs text-slate-400 bg-slate-900/90 border border-slate-800 rounded-lg px-3 py-2">
+          <span>报告日期</span>
+          <select
+            id="date-select"
+            class="bg-transparent text-slate-100 font-medium focus:outline-none cursor-pointer"
+          >
+            <option value="latest">最新数据</option>
+          </select>
+        </label>
+        <a
+          id="md-report-link"
+          href="../data/2026-12-29.md"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-1.5 text-xs font-medium px-3 py-2 rounded-lg bg-slate-900 border border-slate-700 hover:border-sky-500/60 hover:text-sky-300 transition"
+        >
+          <span>查看 Markdown 日报</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- KPI Stats -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6">
+      <div class="glass-card rounded-xl border border-slate-800/90 p-4">
+        <div class="text-xs text-slate-400">精选商机数</div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="stat-total" class="text-2xl font-bold text-white">-</span>
+          <span id="stat-raw" class="text-xs text-slate-500">原始信号 -</span>
+        </div>
+      </div>
+      <div class="glass-card rounded-xl border border-slate-800/90 p-4">
+        <div class="text-xs text-slate-400">外转中（海外验证 → 国内平替）</div>
+        <div id="stat-in" class="mt-1 text-2xl font-bold text-sky-400">-</div>
+      </div>
+      <div class="glass-card rounded-xl border border-slate-800/90 p-4">
+        <div class="text-xs text-slate-400">中转外（国内效率 → 出海收割）</div>
+        <div id="stat-out" class="mt-1 text-2xl font-bold text-emerald-400">-</div>
+      </div>
+      <div class="glass-card rounded-xl border border-slate-800/90 p-4">
+        <div class="text-xs text-slate-400">极速 MVP（难度 ≤ 2）</div>
+        <div id="stat-easy" class="mt-1 text-2xl font-bold text-amber-400">-</div>
+      </div>
+    </section>
+
+    <!-- Daily Summary Banner -->
+    <section
+      id="summary-banner"
+      class="hidden mt-5 rounded-xl border border-sky-500/25 bg-sky-950/25 px-4 py-3.5 text-sm text-slate-200 leading-relaxed"
+    >
+      <div class="flex items-start gap-2.5">
+        <span class="text-sky-400 font-semibold shrink-0">🧭 今日趋势</span>
+        <p id="summary-text" class="text-slate-300"></p>
+      </div>
+    </section>
+
+    <!-- Filter Controls -->
+    <section class="mt-6 glass-card rounded-xl border border-slate-800/90 p-4 space-y-4">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <!-- Direction Filter -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-400 mr-1">套利方向</span>
+          <button data-direction="ALL" class="dir-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-sky-500/20 text-sky-300 border border-sky-500/40 transition">全部</button>
+          <button data-direction="外转中" class="dir-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 transition">外转中</button>
+          <button data-direction="中转外" class="dir-btn px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 transition">中转外</button>
+        </div>
+
+        <!-- Difficulty Filter -->
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="text-xs text-slate-400 mr-1">MVP 难度</span>
+          <button data-difficulty="ALL" class="diff-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-amber-500/20 text-amber-300 border border-amber-500/40 transition">全部</button>
+          <button data-difficulty="EASY" class="diff-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 transition">≤ 2 极速</button>
+          <button data-difficulty="1" class="diff-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 transition">1分</button>
+          <button data-difficulty="2" class="diff-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 transition">2分</button>
+          <button data-difficulty="3" class="diff-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 transition">3分</button>
+          <button data-difficulty="4" class="diff-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 transition">4分</button>
+          <button data-difficulty="5" class="diff-btn px-2.5 py-1.5 rounded-lg text-xs font-medium bg-slate-900 text-slate-300 border border-slate-700 hover:border-slate-500 transition">5分</button>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 pt-2 border-t border-slate-800/80">
+        <div class="relative flex-1">
+          <input
+            id="search-input"
+            type="text"
+            placeholder="搜索项目名、核心痛点、积分包方案或标签..."
+            class="w-full rounded-lg bg-slate-950/80 border border-slate-700/80 px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-sky-500 transition"
+          />
+        </div>
+
+        <select
+          id="monetization-select"
+          class="rounded-lg bg-slate-950/80 border border-slate-700/80 px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
+        >
+          <option value="ALL">变现模式：全部</option>
+          <option value="订阅">变现模式：订阅</option>
+          <option value="积分包">变现模式：积分包</option>
+        </select>
+
+        <select
+          id="sort-select"
+          class="rounded-lg bg-slate-950/80 border border-slate-700/80 px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
+        >
+          <option value="difficulty_asc">排序：MVP 难度由低到高</option>
+          <option value="difficulty_desc">排序：MVP 难度由高到低</option>
+          <option value="score_desc">排序：原始热度由高到低</option>
+        </select>
+      </div>
+    </section>
+
+    <!-- Status / Empty / Error -->
+    <div id="status-box" class="hidden mt-8 rounded-xl border border-slate-800 bg-slate-900/70 p-8 text-center text-sm text-slate-400"></div>
+
+    <!-- Opportunity Cards Grid -->
+    <main id="cards-grid" class="mt-6 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5"></main>
+
+    <!-- Footer -->
+    <footer class="mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
+      <div>Cross-Market Radar · Powered by Python + OpenAI-compatible LLM + GitHub Actions</div>
+      <div id="meta-info">模型：- | 更新时间：-</div>
+    </footer>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
