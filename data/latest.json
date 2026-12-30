@@ -1,16 +1,206 @@
 {
   "date": "2026-12-30",
-  "generated_at": "2026-12-30T02:22:46.224102+00:00",
+  "generated_at": "2026-12-30T02:41:29.822612+00:00",
   "model": "deepseek-chat",
-  "total_raw_signals": 19,
-  "total_rejected": 19,
-  "total_opportunities": 0,
+  "total_raw_signals": 72,
+  "total_rejected": 39,
+  "total_opportunities": 7,
   "filter_stats": {
-    "dedup_dropped": 0,
+    "dedup_dropped": 24,
     "rule_prefilter_rejected": 0,
-    "llm_gatekeeper_rejected": 19,
+    "llm_gatekeeper_rejected": 39,
     "code_threshold_rejected": 0
   },
-  "summary": "今日 15 条信号全部来自 Product Hunt，且均为产品发布条目，缺乏真实用户痛点、付费锚点或明确套利线索；多数为开源/免费工具或通用 AI 基础设施，无法满足 3/3/3 与总分 10/15 的准入标准，因此今日无合格商机。 今日 4 条信号均为 Product Hunt 产品发布条目，但均缺乏真实用户痛点、付费证据与可套利切入点，属于大厂产品动态或描述过于单薄，无合格商机。",
-  "opportunities": []
+  "summary": "本批信号中，仅 Product Hunt 的 Nuko（浏览器端动效设计工具）具备清晰的垂直商业场景与「外转中」套利潜力；其余信号多为生活闲聊、大厂基础设施、通用编码 Agent 壳子、强地域绑定工具或纯水帖，均无跨市场套利价值。 本批信号中，真正具备跨市场套利潜力的机会集中在「中转外」方向：国内独立开发者已跑通高完成度的 AI 视频工作流与工程制图引擎，可英文包装后以积分包模式切入海外创作者与开发者市场；海外供给端 ClipStyles（Claude 视频剪辑）与 AIWriteBook（AI 写书分发）也具备外转中做垂直场景化平替的空间。其余多为个人实验、泛泛想法、开源练手或行业感慨，商业价值不足。 本批信号中，真正具备跨市场套利潜力的机会集中在「中转外」方向：国内开发者已做出高完成度的垂直工具（如按画面搜索真实 App 图标并预检 iOS 着色效果、AI 生成动态图解辅助学习），可英文包装后以积分包模式切入海外设计师/教育市场。其余信号多为大厂产品、个人练手玩具、行业新闻或强地域绑定工具，无套利空间。",
+  "opportunities": [
+    {
+      "project_name": "AppIconSearch — 按画面语义搜索真实 App 图标 + iOS 着色预检",
+      "source_market": "中国 V2EX 奇思妙想",
+      "monetization_model": "积分包",
+      "core_pain_point": "独立开发者与设计师在为新 App 定图标时，只能按应用名或大类搜索，无法按「蓝底白云」「像素风」等画面描述找真实图标灵感；且 iOS 18 着色模式（Tinted）下 AI/Figma 导出的扁平 PNG 容易糊成亮色块，缺少本地预检工具。",
+      "arbitrage_direction": "中转外",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "英文版独立站 + Chrome 插件，免费搜索基础图标，付费积分包解锁高清导出、批量着色预检、相似图标推荐与改版历史。定价 $9/200 次导出或预检，$19/500 次，契合海外设计师一次性小额付费习惯，避开月订阅抵触。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 4,
+        "total_score": 12,
+        "is_self_promotion": false,
+        "verdict_reason": "垂直设计师刚需品类，国内已有 8 万图标库与本地预检功能，英文包装后可用积分包降维打击海外同类订阅工具。"
+      },
+      "source_platform": "cn_signals",
+      "source_url": "https://www.v2ex.com/t/1267779",
+      "signal_score": 120,
+      "tags": [
+        "AI工具",
+        "设计师工具",
+        "积分制",
+        "中转外"
+      ],
+      "why_now": "海外独立开发者与设计师对图标灵感搜索和 iOS 着色预检有明确痛点，国内产品完成度高且无语言壁垒，可快速英文出海。"
+    },
+    {
+      "project_name": "AI 视频工作流 Skill 出海（一键许愿式短视频生成）",
+      "source_market": "中国 V2EX 分享创造",
+      "monetization_model": "积分包",
+      "core_pain_point": "国内 UP 主已验证一套「许愿式」AI 视频生成工作流，单条视频成本 100-500 元且人参与极少；海外短视频创作者与营销团队同样面临多工具拼接、渲染耗时、工作流碎片化痛点，愿意为「一句话出成片」的垂直工作流付费。",
+      "arbitrage_direction": "中转外",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "将国内已验证的 Skill 封装为英文 Web 工具，按视频生成次数售卖积分包：$19/10 条短视频、$49/30 条，支持按分辨率与时长扣点；利用国内低成本视频模型算力与 1:7 汇率差，单条成本压至海外同类 1/3 以下。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 4,
+        "total_score": 12,
+        "is_self_promotion": false,
+        "verdict_reason": "国内已跑通低成本高自动化视频工作流，海外创作者对成片效率付费意愿强，积分包模式可降维打击月订阅。"
+      },
+      "source_platform": "cn_signals",
+      "source_url": "https://www.v2ex.com/t/1268671",
+      "signal_score": 4,
+      "tags": [
+        "AI视频",
+        "创作者工具",
+        "积分制",
+        "中转外"
+      ],
+      "why_now": "国内 AI 视频工作流成熟度与算力成本优势明显，海外短视频营销需求持续爆发，存在显著成本与体验套利窗口。"
+    },
+    {
+      "project_name": "SpecDraw 工程制图引擎海外开发者版",
+      "source_market": "中国 V2EX 分享创造",
+      "monetization_model": "积分包",
+      "core_pain_point": "Mermaid 等工具在架构图、论文配图中常出现文字裁切、连线交叉、导出字体错位，CI 还需拉起无头 Chromium；海外开发者与科研人员需要确定性几何质检、多图种代码转图与 Git 架构 Diff 的稳定工具。",
+      "arbitrage_direction": "中转外",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "以 MIT 开源核心做英文独立站，免费版限 3 张图/天，付费积分包 $9/100 次高清导出（PDF/PNG/PPT）与 Git Diff 可视化，$29/500 次；面向海外开发者社区与论文作者，按导出次数扣点，避免月订阅门槛。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 4,
+        "total_score": 12,
+        "is_self_promotion": false,
+        "verdict_reason": "纯 Rust 确定性制图引擎切中开发者与科研配图刚需，开源核心+积分包导出是海外开发者工具成熟变现路径。"
+      },
+      "source_platform": "cn_signals",
+      "source_url": "https://www.v2ex.com/t/1268700",
+      "signal_score": 0,
+      "tags": [
+        "开发者工具",
+        "工程制图",
+        "开源商业化",
+        "中转外"
+      ],
+      "why_now": "海外开发者对 Mermaid 类工具抱怨已久，国内团队已做出零依赖高性能替代品，英文包装即可吃美元客单价。"
+    },
+    {
+      "project_name": "Learning Loop Lab — AI 动态图解学习工具",
+      "source_market": "海外 Product Hunt",
+      "monetization_model": "积分包",
+      "core_pain_point": "学生与知识工作者需要理解抽象概念（如物理过程、算法、机械原理），静态图文教程枯燥且难以建立直觉，现有 AI 学习工具多输出纯文本，缺少可交互的动态图解。",
+      "arbitrage_direction": "外转中",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "国内版接入 DeepSeek 等低成本模型，用户输入概念或上传教材段落，生成可交互动态图解网页；免费生成 3 次，付费积分包 29 元/50 次生成、69 元/150 次，支持微信/支付宝，面向 K12 与考研人群按次付费。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 3,
+        "arbitrage_edge": 4,
+        "total_score": 11,
+        "is_self_promotion": false,
+        "verdict_reason": "AI 动态图解是教育垂直刚需，海外产品验证了付费逻辑，国内可用低成本模型做按次积分包平替。"
+      },
+      "source_platform": "product_hunt",
+      "source_url": "https://www.producthunt.com/products/learning-loop-lab",
+      "signal_score": 110,
+      "tags": [
+        "AI教育",
+        "动态图解",
+        "积分制",
+        "外转中"
+      ],
+      "why_now": "海外已验证「AI+动态图解」学习品类，国内教育市场对可视化讲解需求旺盛且支付习惯适配积分包。"
+    },
+    {
+      "project_name": "Nuko 国内版：浏览器端产品动效与演示视频工具",
+      "source_market": "海外 Product Hunt",
+      "monetization_model": "积分包",
+      "core_pain_point": "国内产品设计师、独立开发者与小红书/抖音内容创作者需要快速制作高质量产品演示动画、UI 动效和 SaaS 发布视频，但现有工具要么学习成本高（AE），要么模板同质化严重，缺乏 AI 辅助的轻量浏览器端方案。",
+      "arbitrage_direction": "外转中",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "将 Nuko 的浏览器动效能力本地化为中文界面，接入国内低成本 AI 生成动效脚本与模板，按导出次数/渲染时长售卖积分包：9.9 元/10 次导出、49 元/60 次导出，支持微信/支付宝，主打小红书产品演示视频一键生成。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 3,
+        "total_score": 11,
+        "is_self_promotion": false,
+        "verdict_reason": "垂直动效/产品演示视频刚需品类，付费逻辑清晰，适合外转中做国内按次导出积分包。"
+      },
+      "source_platform": "product_hunt",
+      "source_url": "https://www.producthunt.com/products/nuko",
+      "signal_score": 0,
+      "tags": [
+        "AI工具",
+        "动效设计",
+        "积分制",
+        "外转中"
+      ],
+      "why_now": "海外已验证的浏览器动效工具，国内短视频/产品演示需求旺盛但缺少低门槛 AI 平替，存在明显体验与定价差。"
+    },
+    {
+      "project_name": "ClipStyles 外转中：Claude 驱动的短视频成片编辑器",
+      "source_market": "海外 Product Hunt",
+      "monetization_model": "积分包",
+      "core_pain_point": "海外创作者用 Claude 生成脚本后仍需手动剪辑成片，ClipStyles 切中「AI 脚本到成品 Reels」的垂直工作流；国内小红书/抖音创作者同样需要从文案到成片的自动化工具，但缺少低门槛、按次付费的本地化方案。",
+      "arbitrage_direction": "外转中",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "复刻「脚本→成片」工作流，接入国内视频模型与剪映生态，按成片次数售卖积分包：¥29/10 条、¥79/30 条，支持小红书/抖音竖屏模板与自动字幕，降低国内创作者月订阅负担。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 3,
+        "total_score": 11,
+        "is_self_promotion": false,
+        "verdict_reason": "海外已验证 AI 视频剪辑垂直品类付费逻辑，国内短视频创作者基数大且对按次积分包接受度高。"
+      },
+      "source_platform": "product_hunt",
+      "source_url": "https://www.producthunt.com/products/clipstyles",
+      "signal_score": 0,
+      "tags": [
+        "AI视频剪辑",
+        "创作者工具",
+        "外转中",
+        "积分制"
+      ],
+      "why_now": "海外 AI 视频编辑工作流已获验证，国内短视频生态庞大但工具碎片化，本地化积分包可快速切入。"
+    },
+    {
+      "project_name": "AIWriteBook 外转中：AI 写书与自助出版工作流",
+      "source_market": "海外 Product Hunt",
+      "monetization_model": "积分包",
+      "core_pain_point": "海外独立作者需要保持个人文风的 AI 写作、编辑、排版与分发一体化工具；国内自媒体作者、知识付费创作者同样有出书/电子书需求，但现有工具割裂且订阅昂贵，缺少按章节/字数计费的轻量方案。",
+      "arbitrage_direction": "外转中",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "做中文版「AI 写书工作流」，按生成字数售卖积分包：¥19/5 万字、¥49/15 万字，含文风克隆、章节大纲、排版导出 EPUB/PDF，并对接国内电子书与知识付费分发渠道。",
+      "scorecard": {
+        "pain_intensity": 3,
+        "wtp_score": 4,
+        "arbitrage_edge": 3,
+        "total_score": 10,
+        "is_self_promotion": false,
+        "verdict_reason": "AI 自助出版是海外已验证的付费品类，国内知识创作者对按字数积分包接受度高，本地化空间清晰。"
+      },
+      "source_platform": "product_hunt",
+      "source_url": "https://www.producthunt.com/products/aiwritebook",
+      "signal_score": 0,
+      "tags": [
+        "AI写作",
+        "自助出版",
+        "外转中",
+        "积分制"
+      ],
+      "why_now": "海外 AI 写书工具已跑通付费模型，国内知识付费与电子书市场缺少一体化低门槛方案。"
+    }
+  ]
 }
