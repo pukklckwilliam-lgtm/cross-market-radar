@@ -1,0 +1,291 @@
+{
+  "date": "2026-12-30",
+  "count": 19,
+  "signals": [
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "NVIDIA Open Computer Agent (NOCA)",
+      "description": "Open-source AI agent for secure computer automation Link",
+      "url": "https://www.producthunt.com/products/nvidia",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-28T20:33:00-08:00",
+      "extra": {
+        "feed_rank": 1,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Roque",
+      "description": "One workspace and shared memory for all your AI agents Link",
+      "url": "https://www.producthunt.com/products/roque",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-11T14:21:39-08:00",
+      "extra": {
+        "feed_rank": 3,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Neuralis",
+      "description": "Self-hosted AI operating system for your team and agents Link",
+      "url": "https://www.producthunt.com/products/neuralis",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-11-17T06:25:32-08:00",
+      "extra": {
+        "feed_rank": 4,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Poolside Desktop Assistant",
+      "description": "Run multiple coding agents on macOS Link",
+      "url": "https://www.producthunt.com/products/poolside",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-22T03:52:46-08:00",
+      "extra": {
+        "feed_rank": 7,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Latte",
+      "description": "Queue up Claude Code, close your laptop, go to bed Link",
+      "url": "https://www.producthunt.com/products/latte",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-28T06:51:36-08:00",
+      "extra": {
+        "feed_rank": 9,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Nuko",
+      "description": "AI-friendly browser-based motion design tool Link",
+      "url": "https://www.producthunt.com/products/nuko",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-28T22:38:25-08:00",
+      "extra": {
+        "feed_rank": 13,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Step Code",
+      "description": "StepFun’s coding agent for long-running tasks Link",
+      "url": "https://www.producthunt.com/products/step-3-5-flash",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-28T19:06:07-08:00",
+      "extra": {
+        "feed_rank": 18,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "MiniArtisan",
+      "description": "Design laser cut book nooks & wooden models Link",
+      "url": "https://www.producthunt.com/products/miniartisan",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-22T14:26:36-08:00",
+      "extra": {
+        "feed_rank": 19,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "ClipStyles",
+      "description": "The video editor for Claude that makes finished reels Link",
+      "url": "https://www.producthunt.com/products/clipstyles",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-28T03:22:24-08:00",
+      "extra": {
+        "feed_rank": 22,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "NotClass",
+      "description": "A whiteboard with an AI teacher that won’t think for you Link",
+      "url": "https://www.producthunt.com/products/notclass",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-18T06:19:03-08:00",
+      "extra": {
+        "feed_rank": 29,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "AIWriteBook",
+      "description": "Write, edit, format and distribute books in your voice Link",
+      "url": "https://www.producthunt.com/products/aiwritebook",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-09-23T02:11:32-07:00",
+      "extra": {
+        "feed_rank": 30,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "World Model for Agentic Commerce",
+      "description": "Stress-test your store checkout with AI agents before launch Link",
+      "url": "https://www.producthunt.com/products/gordon-world-model",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-17T06:44:32-08:00",
+      "extra": {
+        "feed_rank": 31,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "AI Engineering from Scratch",
+      "description": "From neural nets to production AI in 542 free lessons Link",
+      "url": "https://www.producthunt.com/products/ai-engineering-from-scratch",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-18T04:41:32-08:00",
+      "extra": {
+        "feed_rank": 34,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "visiongrep",
+      "description": "grep for images, built for AI agents Link",
+      "url": "https://www.producthunt.com/products/visiongrep",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-27T04:51:26-08:00",
+      "extra": {
+        "feed_rank": 37,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "T3 Code v0.1.18",
+      "description": "Run all your coding agents from one open source app Link",
+      "url": "https://www.producthunt.com/products/t3-code",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-26T00:41:55-08:00",
+      "extra": {
+        "feed_rank": 40,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Learning Loop Lab",
+      "description": "AI with moving diagrams Link",
+      "url": "https://www.producthunt.com/products/learning-loop-lab",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-26T10:28:51-08:00",
+      "extra": {
+        "feed_rank": 42,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Reverse API Engineer",
+      "description": "Turn websites into typed API clients Link",
+      "url": "https://www.producthunt.com/products/reverse-api-engineer",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-26T00:41:59-08:00",
+      "extra": {
+        "feed_rank": 43,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "ElevenLabs Voice Design v4",
+      "description": "Create realistic AI voices from a simple text description Link",
+      "url": "https://www.producthunt.com/products/elevenlabs",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-26T00:17:42-08:00",
+      "extra": {
+        "feed_rank": 48,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Canva Dream Lab",
+      "description": "Canva's rebuilt AI studio for image, video and audio Link",
+      "url": "https://www.producthunt.com/products/canva",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-15T06:40:36-08:00",
+      "extra": {
+        "feed_rank": 49,
+        "fetch_mode": "atom_feed"
+      }
+    }
+  ]
+}

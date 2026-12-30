@@ -1,0 +1,215 @@
+{
+  "date": "2026-12-30",
+  "count": 19,
+  "rejected": [
+    {
+      "title": "NVIDIA Open Computer Agent (NOCA)",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/nvidia",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "大厂开源基础设施发布，无具体付费痛点与独立开发者可切入的套利场景。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "Roque",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/roque",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "通用 AI Agent 工作区/共享记忆工具，赛道拥挤且无付费证据与差异化切入点。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "Neuralis",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/neuralis",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "自托管 AI 操作系统面向团队，偏重基础设施，缺乏明确付费锚点与轻量 MVP 空间。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "Poolside Desktop Assistant",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/poolside",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "多编码 Agent 桌面工具，属通用开发者工具红海，无跨市场定价差或付费痛点。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "Latte",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/latte",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "Claude Code 任务排队工具，功能单一且依赖特定模型生态，无明确付费证据。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "Nuko",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/nuko",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "浏览器端动效设计工具，垂直设计赛道且无用户付费吐槽或套利线索。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "Step Code",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/step-3-5-flash",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "厂商编码 Agent 发布，属行业产品新闻，无真实买方痛点与付费锚点。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "MiniArtisan",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/miniartisan",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "激光切割木制模型设计工具，依赖硬件制作场景，属超纲重资产且无套利空间。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "ClipStyles",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/clipstyles",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "Claude 视频剪辑工具，依赖特定模型且视频赛道竞争激烈，无付费证据。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "NotClass",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/notclass",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "AI 教学白板工具，教育场景付费意愿不明确，且无跨市场套利线索。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "AIWriteBook",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/aiwritebook",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "AI 写书工具，属通用内容生成套壳红海，无差异化与明确付费痛点。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "World Model for Agentic Commerce",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/gordon-world-model",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "电商结账压力测试工具，面向企业级场景，独立开发者 1 个月内难做 MVP 且无付费锚点。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "AI Engineering from Scratch",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/ai-engineering-from-scratch",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "542 节免费课程，纯免费内容无付费场景，属白嫖型信号。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "visiongrep",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/visiongrep",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "面向 AI Agent 的图像 grep 工具，开发者基础设施且无付费证据与套利空间。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "T3 Code v0.1.18",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/t3-code",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "开源编码 Agent 聚合应用，免费开源且赛道红海，无付费痛点与跨市场信息差。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "Learning Loop Lab",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/learning-loop-lab",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "描述仅一句“AI with moving diagrams”，无用户痛点、无付费锚点、无市场验证数据，无法判断真实需求。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "Reverse API Engineer",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/reverse-api-engineer",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "仅一句产品描述，无具体使用场景、竞品价格或付费意愿线索，属于信息不足的发布条目。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "ElevenLabs Voice Design v4",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/elevenlabs",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "大厂产品版本更新新闻，非独立开发者可切入的痛点商机，且无跨市场套利空间。",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "Canva Dream Lab",
+      "source_platform": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "source_url": "https://www.producthunt.com/products/canva",
+      "signal_score": 0,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "大厂 AI 工作室发布动态，属于行业新闻与重资源产品，独立开发者无法在 1 个月内做出差异化 MVP。",
+      "is_self_promotion": false,
+      "scorecard": null
+    }
+  ]
+}

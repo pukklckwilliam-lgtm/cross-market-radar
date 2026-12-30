@@ -1,105 +1,16 @@
 {
-  "date": "2026-12-29",
-  "generated_at": "2026-12-29T00:05:00+00:00",
-  "model": "sample-seed-v1",
-  "total_raw_signals": 7,
-  "total_rejected": 3,
-  "total_opportunities": 4,
+  "date": "2026-12-30",
+  "generated_at": "2026-12-30T02:22:46.224102+00:00",
+  "model": "deepseek-chat",
+  "total_raw_signals": 19,
+  "total_rejected": 19,
+  "total_opportunities": 0,
   "filter_stats": {
     "dedup_dropped": 0,
-    "rule_prefilter_rejected": 1,
-    "llm_gatekeeper_rejected": 1,
-    "code_threshold_rejected": 1
+    "rule_prefilter_rejected": 0,
+    "llm_gatekeeper_rejected": 19,
+    "code_threshold_rejected": 0
   },
-  "summary": "（初始化示例数据）海外中小企业对高价月订阅 SaaS 的「订阅疲劳」显著加剧，集中在轻量合同报价、多语种短视频配音与发票整理三类低频刚需场景；最适合独立开发者周末启动的方向是「轻量 AI 发票/收据转 Excel 工具」与「SaaS 落地页转化诊断」。",
-  "opportunities": [
-    {
-      "project_name": "SnapReceipt — 碎片发票/聊天截图一键转财务表格",
-      "source_market": "海外 Reddit r/Entrepreneur",
-      "monetization_model": "积分包",
-      "core_pain_point": "个体电商与自由职业者每季度报税前都要花数小时手动整理 WhatsApp、邮件和相册里的供应商发票，现有工具（Dext、Hubdoc）按月高价订阅且功能过于臃肿。",
-      "arbitrage_direction": "中转外",
-      "mvp_difficulty": 1,
-      "credit_pack_idea": "天然低频刚需场景，直接砍掉月订阅改为永久有效积分包：$9 含 100 张发票识别（1 积分/张），$29 含 500 张并支持一键导出 QuickBooks/Xero 格式，新用户免费送 10 张体验。",
-      "scorecard": {
-        "pain_intensity": 5,
-        "wtp_score": 4,
-        "arbitrage_edge": 5,
-        "total_score": 14,
-        "is_self_promotion": false,
-        "verdict_reason": "明确点出高价竞品 Dext/Hubdoc 与每季度 6 小时耗时痛点，国内视觉 OCR 成本极低，跨市场利润率极高。"
-      },
-      "source_platform": "reddit_painpoints",
-      "source_url": "https://www.reddit.com/r/Entrepreneur/",
-      "signal_score": 112,
-      "tags": ["发票OCR", "出海微SaaS", "低频刚需", "积分制"],
-      "why_now": "国内多模态模型视觉 OCR 成本极低且精度极高，包装成极简英文 Web 工具切入海外报税季痛点利润率极高。"
-    },
-    {
-      "project_name": "LiteSign AI — 极简 AI 报价单生成与电子签平替",
-      "source_market": "海外 Reddit r/SaaS",
-      "monetization_model": "订阅",
-      "core_pain_point": "2-5 人小工作室每月只发 8~12 份客户报价和合同，但 DocuSign/PandaDoc 按人头收费 $35/月起，用户强烈抗拒为低频签约支付固定月租。",
-      "arbitrage_direction": "中转外",
-      "mvp_difficulty": 2,
-      "credit_pack_idea": "主打「Pay-Per-Contract」卖点：$12 购买 20 份合同积分包（含 AI 报价单生成 + 电子签 + 自动催款提醒），永不过期，精准击穿 PandaDoc 的按月订阅痛点。",
-      "scorecard": {
-        "pain_intensity": 4,
-        "wtp_score": 5,
-        "arbitrage_edge": 4,
-        "total_score": 13,
-        "is_self_promotion": false,
-        "verdict_reason": "明确给出 $35/seat/mo 价格锚点与竞品名，属于极典型的按次积分包降维打击场景。"
-      },
-      "source_platform": "reddit_painpoints",
-      "source_url": "https://www.reddit.com/r/SaaS/",
-      "signal_score": 146,
-      "tags": ["PandaDoc平替", "自由职业者", "电子签"],
-      "why_now": "Reddit r/SaaS 中对 DocuSign/PandaDoc 价格吐槽周期性高频出现，SEO 与 Reddit 评论区即可冷启动获客。"
-    },
-    {
-      "project_name": "PageRoast CN — 独立产品落地页转化率 AI 毒舌诊断",
-      "source_market": "海外 Product Hunt",
-      "monetization_model": "积分包",
-      "core_pain_point": "独立开发者和小红书/私域流量主上线产品后，转化率低却找不到高性价比的文案与页面结构诊断，请专业 CRO 顾问动辄数千元。",
-      "arbitrage_direction": "外转中",
-      "mvp_difficulty": 2,
-      "credit_pack_idea": "国内用户对一次性小额付费接受度远高于月费：19.9 元/5 次深度页面体检（含首屏重写与竞品对比），59 元/20 次套餐面向代运营与电商详情页团队，支持微信扫码即用免注册。",
-      "scorecard": {
-        "pain_intensity": 4,
-        "wtp_score": 4,
-        "arbitrage_edge": 4,
-        "total_score": 12,
-        "is_self_promotion": false,
-        "verdict_reason": "海外高票验证需求，国内电商详情页/私域落地页存在明显本地化与微支付套利空间。"
-      },
-      "source_platform": "product_hunt",
-      "source_url": "https://www.producthunt.com/topics/saas",
-      "signal_score": 295,
-      "tags": ["CRO诊断", "小红书/电商", "微信支付"],
-      "why_now": "海外已有成熟付费验证，国内将其延伸至淘宝/抖音详情页与独立站首屏诊断，客单价低但复购清晰。"
-    },
-    {
-      "project_name": "ClipVoice 本地化 — 跨境带货短视频 AI 声纹配音与口型同步",
-      "source_market": "海外 Product Hunt",
-      "monetization_model": "订阅",
-      "core_pain_point": "跨境电商与外贸工厂希望把中文口播视频批量转成英/西/阿语发 TikTok，但海外同类产品 $29/月起且对中文口语断句和本土支付不友好。",
-      "arbitrage_direction": "外转中",
-      "mvp_difficulty": 3,
-      "credit_pack_idea": "按视频分钟数拆成算力积分包：29 元/30 分钟配音积分，99 元/150 分钟含批量字幕去重与热门 BGM 模板，对接国内云算力大幅压缩单分钟成本。",
-      "scorecard": {
-        "pain_intensity": 4,
-        "wtp_score": 4,
-        "arbitrage_edge": 4,
-        "total_score": 12,
-        "is_self_promotion": false,
-        "verdict_reason": "海外 $29/mo 强付费验证，国内跨境卖家群体集中且对按分钟算力包接受度极高。"
-      },
-      "source_platform": "product_hunt",
-      "source_url": "https://www.producthunt.com/topics/artificial-intelligence",
-      "signal_score": 384,
-      "tags": ["跨境电商", "AI配音", "TikTok出海"],
-      "why_now": "海外验证了创作者强付费需求，而国内义乌/深圳跨境卖家群体更集中且天然习惯按分钟充值的积分包模式。"
-    }
-  ]
+  "summary": "今日 15 条信号全部来自 Product Hunt，且均为产品发布条目，缺乏真实用户痛点、付费锚点或明确套利线索；多数为开源/免费工具或通用 AI 基础设施，无法满足 3/3/3 与总分 10/15 的准入标准，因此今日无合格商机。 今日 4 条信号均为 Product Hunt 产品发布条目，但均缺乏真实用户痛点、付费证据与可套利切入点，属于大厂产品动态或描述过于单薄，无合格商机。",
+  "opportunities": []
 }
