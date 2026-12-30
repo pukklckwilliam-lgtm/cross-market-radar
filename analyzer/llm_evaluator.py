@@ -527,7 +527,7 @@ class LLMEvaluator:
         self,
         signals: list[RawSignal],
         report_date: str,
-        batch_size: int = 25,
+        batch_size: int = 15,
     ) -> tuple[DailyReportPayload, list[RejectedSignal]]:
         """Deduplicate, gatekeep, and evaluate raw signals into report + rejected audit log."""
         if not self.api_key:
@@ -578,7 +578,7 @@ class LLMEvaluator:
         llm_rejected: list[RejectedSignal] = []
         summaries: list[str] = []
 
-        capped_signals = prefiltered[: batch_size * 2]
+        capped_signals = prefiltered[: batch_size * 3]
         for start in range(0, len(capped_signals), batch_size):
             chunk = capped_signals[start : start + batch_size]
             chunk_summary, chunk_opps, chunk_rej = self._evaluate_chunk(
@@ -719,6 +719,7 @@ class LLMEvaluator:
                 model=self.model,
                 messages=messages,
                 temperature=0.2,
+                max_tokens=4096,
                 response_format={"type": "json_object"},
             )
         except Exception as exc:  # noqa: BLE001
@@ -730,6 +731,7 @@ class LLMEvaluator:
                 model=self.model,
                 messages=messages,
                 temperature=0.2,
+                max_tokens=4096,
             )
 
         content = response.choices[0].message.content or ""
