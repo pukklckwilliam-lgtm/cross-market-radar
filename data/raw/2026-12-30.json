@@ -5,51 +5,6 @@
     {
       "source": "product_hunt",
       "source_market": "Overseas (Product Hunt)",
-      "title": "NVIDIA Open Computer Agent (NOCA)",
-      "description": "Open-source AI agent for secure computer automation Link",
-      "url": "https://www.producthunt.com/products/nvidia",
-      "score": 0,
-      "comments_count": 0,
-      "tags": [],
-      "created_at": "2026-12-28T20:33:00-08:00",
-      "extra": {
-        "feed_rank": 1,
-        "fetch_mode": "atom_feed"
-      }
-    },
-    {
-      "source": "product_hunt",
-      "source_market": "Overseas (Product Hunt)",
-      "title": "Neuralis",
-      "description": "Self-hosted AI operating system for your team and agents Link",
-      "url": "https://www.producthunt.com/products/neuralis",
-      "score": 0,
-      "comments_count": 0,
-      "tags": [],
-      "created_at": "2026-11-17T06:25:32-08:00",
-      "extra": {
-        "feed_rank": 2,
-        "fetch_mode": "atom_feed"
-      }
-    },
-    {
-      "source": "product_hunt",
-      "source_market": "Overseas (Product Hunt)",
-      "title": "Poolside Desktop Assistant",
-      "description": "Run multiple coding agents on macOS Link",
-      "url": "https://www.producthunt.com/products/poolside",
-      "score": 0,
-      "comments_count": 0,
-      "tags": [],
-      "created_at": "2026-12-22T03:52:46-08:00",
-      "extra": {
-        "feed_rank": 6,
-        "fetch_mode": "atom_feed"
-      }
-    },
-    {
-      "source": "product_hunt",
-      "source_market": "Overseas (Product Hunt)",
       "title": "Roque",
       "description": "One workspace and shared memory for all your AI agents Link",
       "url": "https://www.producthunt.com/products/roque",
@@ -58,22 +13,7 @@
       "tags": [],
       "created_at": "2026-12-11T14:21:39-08:00",
       "extra": {
-        "feed_rank": 9,
-        "fetch_mode": "atom_feed"
-      }
-    },
-    {
-      "source": "product_hunt",
-      "source_market": "Overseas (Product Hunt)",
-      "title": "Latte",
-      "description": "Queue up Claude Code, close your laptop, go to bed Link",
-      "url": "https://www.producthunt.com/products/latte",
-      "score": 0,
-      "comments_count": 0,
-      "tags": [],
-      "created_at": "2026-12-28T06:51:36-08:00",
-      "extra": {
-        "feed_rank": 10,
+        "feed_rank": 5,
         "fetch_mode": "atom_feed"
       }
     },
@@ -88,22 +28,22 @@
       "tags": [],
       "created_at": "2026-12-28T22:38:25-08:00",
       "extra": {
-        "feed_rank": 14,
+        "feed_rank": 8,
         "fetch_mode": "atom_feed"
       }
     },
     {
       "source": "product_hunt",
       "source_market": "Overseas (Product Hunt)",
-      "title": "Step Code",
-      "description": "StepFun’s coding agent for long-running tasks Link",
-      "url": "https://www.producthunt.com/products/step-3-5-flash",
+      "title": "NVIDIA Open Computer Agent (NOCA)",
+      "description": "Open-source AI agent for secure computer automation Link",
+      "url": "https://www.producthunt.com/products/nvidia",
       "score": 0,
       "comments_count": 0,
       "tags": [],
-      "created_at": "2026-12-28T19:06:07-08:00",
+      "created_at": "2026-12-28T20:33:00-08:00",
       "extra": {
-        "feed_rank": 18,
+        "feed_rank": 12,
         "fetch_mode": "atom_feed"
       }
     },
@@ -117,6 +57,21 @@
       "comments_count": 0,
       "tags": [],
       "created_at": "2026-12-22T14:26:36-08:00",
+      "extra": {
+        "feed_rank": 15,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Latte",
+      "description": "Queue up Claude Code, close your laptop, go to bed Link",
+      "url": "https://www.producthunt.com/products/latte",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-28T06:51:36-08:00",
       "extra": {
         "feed_rank": 19,
         "fetch_mode": "atom_feed"
@@ -133,7 +88,52 @@
       "tags": [],
       "created_at": "2026-12-28T03:22:24-08:00",
       "extra": {
-        "feed_rank": 22,
+        "feed_rank": 20,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Neuralis",
+      "description": "Self-hosted AI operating system for your team and agents Link",
+      "url": "https://www.producthunt.com/products/neuralis",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-11-17T06:25:32-08:00",
+      "extra": {
+        "feed_rank": 23,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Step Code",
+      "description": "StepFun’s coding agent for long-running tasks Link",
+      "url": "https://www.producthunt.com/products/step-3-5-flash",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-28T19:06:07-08:00",
+      "extra": {
+        "feed_rank": 24,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Poolside Desktop Assistant",
+      "description": "Run multiple coding agents on macOS Link",
+      "url": "https://www.producthunt.com/products/poolside",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-22T03:52:46-08:00",
+      "extra": {
+        "feed_rank": 27,
         "fetch_mode": "atom_feed"
       }
     },
@@ -170,21 +170,6 @@
     {
       "source": "product_hunt",
       "source_market": "Overseas (Product Hunt)",
-      "title": "NotClass",
-      "description": "A whiteboard with an AI teacher that won’t think for you Link",
-      "url": "https://www.producthunt.com/products/notclass",
-      "score": 0,
-      "comments_count": 0,
-      "tags": [],
-      "created_at": "2026-12-18T06:19:03-08:00",
-      "extra": {
-        "feed_rank": 31,
-        "fetch_mode": "atom_feed"
-      }
-    },
-    {
-      "source": "product_hunt",
-      "source_market": "Overseas (Product Hunt)",
       "title": "AI Engineering from Scratch",
       "description": "From neural nets to production AI in 542 free lessons Link",
       "url": "https://www.producthunt.com/products/ai-engineering-from-scratch",
@@ -193,7 +178,22 @@
       "tags": [],
       "created_at": "2026-12-18T04:41:32-08:00",
       "extra": {
-        "feed_rank": 34,
+        "feed_rank": 32,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "NotClass",
+      "description": "A whiteboard with an AI teacher that won’t think for you Link",
+      "url": "https://www.producthunt.com/products/notclass",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-18T06:19:03-08:00",
+      "extra": {
+        "feed_rank": 33,
         "fetch_mode": "atom_feed"
       }
     },
@@ -208,7 +208,7 @@
       "tags": [],
       "created_at": "2026-12-27T04:51:26-08:00",
       "extra": {
-        "feed_rank": 37,
+        "feed_rank": 36,
         "fetch_mode": "atom_feed"
       }
     },
@@ -268,7 +268,7 @@
       "tags": [],
       "created_at": "2026-12-26T00:17:42-08:00",
       "extra": {
-        "feed_rank": 48,
+        "feed_rank": 44,
         "fetch_mode": "atom_feed"
       }
     },
@@ -454,7 +454,7 @@
       "description": "I still don't think AI code output is that great. I don't think that humans can reason about all the code LLMs output. And I don't think that not knowing your codebase in any strong capacity is a sustainable solution for any business. I think we are still at a point where a lot of businesses have a core of engineers that have been around before AI got better (I think the middle of this past year) who have the mental models to keep things going. I also think there are many angry and insecure men out there who seem really get off on thinking AI will take away software engineering jobs. I still think the process matters, and this thinking we have now is the result of a decades long VC marketing campaign that made us believe the next Facebook is simply an idea away. Queue the oft linked \"No Silver Bullet\" essay. My prediction is that development will go back to a cursor-esque balance where p",
       "url": "https://news.ycombinator.com/item?id=51092820",
       "score": 302,
-      "comments_count": 262,
+      "comments_count": 263,
       "tags": [
         "ask_hn",
         "is there a tool"
@@ -513,8 +513,8 @@
       "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
       "description": "Kanti TTS is an open-source series of extremely small neural text-to-speech models that are optimized for clean and high quality speech of commonly used words. We are excited to launch preview of two of our models: Kanti Tiny (254 KB: 259,878 bytes) and Kanti Small (5.4 MB: 5,678,184 bytes, still in training and constantly improving. Free to try in the website and we will be launching it with open weights in the coming days.) The size includes the engine, dictionary and rules. Kanti models have no memory allocation, plain C99, 24 kHz output. You can try both models on our website (processes the audio on your own device, no telemetry). This release supports English text-to-speech application in one voice, and can be embedded and run literally anywhere (ESP32-C3, Raspberry Pi, Low-End Smartphones, Wearables, Toys, Browsers, Home Appliances, Alarms, Intercoms, Medical Devices etc). No GPU r",
       "url": "https://news.ycombinator.com/item?id=51104266",
-      "score": 215,
-      "comments_count": 77,
+      "score": 216,
+      "comments_count": 79,
       "tags": [
         "show_hn",
         "tool"
@@ -633,8 +633,8 @@
       "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
       "description": "So I looked at ARTEX and was shocked. I was thinking, what if I can build an infra world that unravels on the fly for attackers like ARTEX to keep them busy, slow them down and eat up all their tokens. So I built Trapman. Trapman is a very straight forward honeytrap+tarpit+maze. It waits for an attacker to visit and start exploring, then it will give it few bait, some hints of a password with old hash, or accidentally exposed email server or a database secret. The attacker will consume it and look for the next step, Trapman will simulate another subdomain and a server and let the attacker explore that. Trapman can spin up databases, email servers, bank logs, crypto wallets and many other “lucrative” endpoints attackers like ARTEX would love to explore and it can send the attacker in an endless rabbit hole. My last test showed ARTEX went through 1329 “servers” that did not exist, “cracked",
       "url": "https://news.ycombinator.com/item?id=51102137",
-      "score": 71,
-      "comments_count": 6,
+      "score": 87,
+      "comments_count": 11,
       "tags": [
         "show_hn",
         "AI"
@@ -653,8 +653,8 @@
       "title": "Ask HN: Why Build a Software Factory?",
       "description": "I've been a Software Developer for 25 years, mostly building CRUD apps. Because there's no market for selling software development anymore, my bosses are pushing me hard into consulting clients on building their own software factories instead. But I just don't see why anyone would want a software factory in the first place? I'm lucky to be able to also build internal tooling and just with 2-3 parallel Claude Code sessions, my colleagues and I can build SO much more in SO much less time. We're easily more productive by a factor of at least 10, while still maintaining a good grip of what the software Claude built actually does (without reviewing every line of code) and iteratively approach a goal. Why would anyone give up this rather balanced approach for a software factory which is 100x more productive, burns tokens like crazy, produces quite a lot of overhead, and in the end, nobody know",
       "url": "https://news.ycombinator.com/item?id=51103021",
-      "score": 70,
-      "comments_count": 92,
+      "score": 76,
+      "comments_count": 97,
       "tags": [
         "ask_hn",
         "is there a tool"
@@ -713,7 +713,7 @@
       "title": "Show HN: Chorus Review – multimodal review to solve the code review bottleneck",
       "description": "Hi HN - I'm Ariel, founder at Chorus I built Chorus Review because I was frustrated by the review experience on a team of engineers using AI tools. While we were able to build fast, large PRs became nearly impossible to review. We tried stacked PRs which helped some, but still lost a lot of the initial context and reasoning around changes. We also tried spec-driven development with specs posted alongside the PR, codemap tools like CodeRabbit, and AI summaries on all PRs. None were enough to solve the review bottleneck. I think the answer is multi-modal review at different levels of abstraction. Some changes require clicking around a live preview. Others require understanding an architecture diagram and reviewing a few key spec files. Still others require actually going through code walkthroughs and program structure changes. I also think verification (not the formal kind, but the \"show m",
       "url": "https://news.ycombinator.com/item?id=51098368",
-      "score": 55,
+      "score": 56,
       "comments_count": 1,
       "tags": [
         "show_hn",
@@ -733,7 +733,7 @@
       "title": "Show HN: Cubicles",
       "description": "A little web game that I designed 15 years ago (...) but finally got to build it thanks to AI (sigh). Heavily inspired by Yoshi's Cookie, for those who remember.",
       "url": "https://news.ycombinator.com/item?id=51021826",
-      "score": 54,
+      "score": 55,
       "comments_count": 28,
       "tags": [
         "show_hn",
@@ -843,24 +843,6 @@
     },
     {
       "source": "cn_signals",
-      "source_market": "China (V2EX 分享创造)",
-      "title": "x2ve 0.2.1 版本来啦",
-      "description": "x2ve 是支持 iPhone，iPad，Mac，以及安卓的 V2EX 客户端，采用 swift 和 kotlin 开发。采用 MIT 协议开源 https://github.com/Marukohe/x2ve 。 0.2.1 版本支持发帖功能，修复若干 bug 以及支持楼中楼的跟帖展示。欢迎 v 友试用。 https://testflight.apple.com/join/Qu8dxfP5 ![x2ve](https://i.imgur.com/czrt6N1_d.webp?maxwidth=760&fidelity=grand) ![x2ve](https://i.imgur.com/cK9uu5O_d.webp?maxwidth=760&fidelity=grand)",
-      "url": "https://www.v2ex.com/t/1268636",
-      "score": 10,
-      "comments_count": 10,
-      "tags": [
-        "CN本土",
-        "V2EX/create"
-      ],
-      "created_at": "2026-12-30T00:43:26+00:00",
-      "extra": {
-        "subsource": "v2ex_create",
-        "node": "create"
-      }
-    },
-    {
-      "source": "cn_signals",
       "source_market": "China (V2EX 奇思妙想)",
       "title": "分享一个(可能)市场需求量巨大且目前没什么人做的创业点子",
       "description": "最近看到拓竹新出的 H3C，已经可以实现九色、多材料自动切换打印了，突然想到一件事。 现在个人创造者做软件有 AI，做机械结构有 3D 打印机 也有家用 CNC 了，做数字电路有可反复编程的 FPGA 单片机，就差一个足够好用的消费级家用 PCB 制造设备了。 希望有人成为 PCB 领域的拓竹，把制板、钻孔、贴片、焊接集成到一台桌面设备上，再配一个类似拓竹 AMS 的元器件自动供料系统。 导入电路板设计文件，几个小时之后就能拿到一块可以直接通电使用的成品电路板。 虽然现在网上下单已经很便宜了，但每次修改都要重新下单、等待生产和物流。如果能把硬件的试错周期从几天缩短到几个小时，意义就完全不同了。 到时候，个人创造者的技能树就基本点满了。",
@@ -875,6 +857,24 @@
       "extra": {
         "subsource": "v2ex_ideas",
         "node": "ideas"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "Claude Opus 5.6 重构 Mac 应用 按 app 转发流量 开放全套源码，支持无痕 送 10 个 减 100 % 优惠码",
+      "description": "自己做的 Mac 小工具 [appidge 类似 proxifier](https://appidge.com/) 原因是开发时候 1. 软件开发工具代理得挨个配置 太麻烦了，然后就找到了 proxifier 但略贵， 还黑盒。 2. 用 codex claude 的时候配置代理也太麻烦 ，还不知道 ai 工具起的工具是不是走了代理。 于是开发了一个 重点 开放源码，支持无痕模式，应用调用链清晰，支持异常流量通知，应用里没有性能，用户行为之类上报。 [cpu，内存和延迟 都做了压测优化](https://github.com/zyonlab/appidge/blob/main/docs/benchmarks.md) ![主界面](https://raw.githubusercontent.com/zyonlab/appidge/refs/heads/main/docs/images/activity.webp) 整个 官网，macos 应用开发 ，creem 接入，cloudflare 部署 全套开放源码 10 个 减 100% 优惠码 100OFF10",
+      "url": "https://www.v2ex.com/t/1268737",
+      "score": 5,
+      "comments_count": 5,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-30T04:29:29+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
       }
     },
     {
@@ -915,24 +915,6 @@
     },
     {
       "source": "cn_signals",
-      "source_market": "China (V2EX 分享创造)",
-      "title": "尝试了一周当 AI 视频创作 UP 主，有点超出我的认知",
-      "description": "![](https://i.v2ex.co/U2sxizPH.png) 迫于最近各种震惊瘫坐，以及有些多余的订阅额度，决定尝试生成点视频分享。 首先，申明，我初衷并没有任何赚钱的想法，甚至都没想过能回本，如果你想来看这个，恐怕就要失望了，现在算下来一个视频花费 100-500。我之所以做这个并不是用爱发电，我有 2 点诉求： 1、探索下 AI 在这块的能力上限，所以我尝试了各种视频类型，探索并集成了各种工作流，也搞了个我个人认为很牛逼的 Skill，现在做一个视频人参与的不多，基本就是许愿，下面会稍微展开下 2、想看看现在到底什么视频更受欢迎，以及各个平台的用户画像等，虽然这些没搞之前就有些预期，但是实践出真知，确实也收获了不少 --- 我正儿八经第一个视频是 12-23 发的，刚好一周，拉了下数据。 ![](https://i.v2ex.co/o48rsRl7.png) ![](https://i.v2ex.co/5lCyL7i6.png) 一些我观察到的： 1、Top2 的 2 个作品，一个是贩卖焦虑（虽然我不是故意的，客观事实），一个是鸡汤，所以这两类还是带来更多互动和共情 2、制作成本和作品是否受欢迎几乎没啥关系，比如 CATCH 这个，电脑渲染了 36 个小时，一开始各种跟 Agent 反馈调整，但是数据几乎为零。反倒是 Top1 的，连创意都不是我想的，我就说了句：测试下我的 Skill，当然这里面有些视频生成模型 API 费用 3、各个平台，我觉得小红书是带来正反馈最好的，人群也比较综合，B 站偏学生，抖音偏大众，视频号数据很难说明问题，因为微信传播太便捷了 4、我认为好的不一定是好的，比如我自己觉得几个深度调研类视频是比较好的，也能学到真东西（数据都是严格交叉验证过的），但是受众很一般，反倒是我无心插柳做的 Top1 带来了洪水般的流量（对新号是这样），不过也大大超出了我的认知 --- 我当前的工作流： 1、我订阅了 Claude、Gemini、GPT、Grok、百炼、Higgsfield（聚合平台） 2、我一般是使用 Opus 5.6 作为主 Agen",
-      "url": "https://www.v2ex.com/t/1268671",
-      "score": 4,
-      "comments_count": 4,
-      "tags": [
-        "CN本土",
-        "V2EX/create"
-      ],
-      "created_at": "2026-12-30T01:57:59+00:00",
-      "extra": {
-        "subsource": "v2ex_create",
-        "node": "create"
-      }
-    },
-    {
-      "source": "cn_signals",
       "source_market": "China (V2EX 奇思妙想)",
       "title": "早上的一点奇怪想法。",
       "description": "早上许愿式的在用 workbuddy 在黑群晖上部署杀广告软件，突然这个想法就跳了出来。很不成熟。 是否可以手机上装一个超级终端，然后手里 app 全部安装在 nas 服务器上了。我只要负责提要求，并审核相关付款要求。这样岂不是将手机的功能又还原成电话，短信加超级终端的简单模式了。",
@@ -947,24 +929,6 @@
       "extra": {
         "subsource": "v2ex_ideas",
         "node": "ideas"
-      }
-    },
-    {
-      "source": "cn_signals",
-      "source_market": "China (V2EX 分享创造)",
-      "title": "[独立开发] 书渊 Fount：为 iOS / iPad / Mac 原生打造的高性能阅读器，深度兼容阅读 Sigma 规则（纯 UIKit 120Hz / 零第三方依赖）",
-      "description": "Android 端有非常成熟的开源阅读,以及后续继续开发的阅读 Sigma,阅读 Plus 等 但是 Apple 生态下面的阅读器 有些性能很好,但是交互比较磨人; 有些交互很符合直觉,但是又容易掉帧发热 为了解决这些痛点 从零写了一套零第三方依赖、Swift 6 严格并发的全原生客户端 文末可以参加 TF 体验 欢迎反馈 bug ![IMG_9397.PNG](https://files.seeusercontent.com/2026/12/30/Bnp2/IMG_9397.png) ![pasted-image-1798595128778.webp](https://files.seeusercontent.com/2026/12/30/wR1q/pasted-image-1798595128778.webp) ![IMG_9404.PNG](https://files.seeusercontent.com/2026/12/30/5Gfc/IMG_9404.png) ![IMG_0036.PNG](https://files.seeusercontent.com/2026/12/30/oxW0/IMG_0036.png) ![IMG_0037.PNG](https://files.seeusercontent.com/2026/12/30/k2Yl/IMG_0037.png) 官网与多端交互实时预览：[https://fount.page/](https://fount.page/) TestFlight（iOS / iPadOS）：[https://testflight.apple.com/join/yDnB2Vce](https://testflight.apple.com/join/yDnB2Vce) macOS 原生版（.dmg，Apple Silicon）：目前重心在移动端,可以私信发邮件到`support@fountreader.com`获取测试版本",
-      "url": "https://www.v2ex.com/t/1268666",
-      "score": 2,
-      "comments_count": 2,
-      "tags": [
-        "CN本土",
-        "V2EX/create"
-      ],
-      "created_at": "2026-12-30T01:52:37+00:00",
-      "extra": {
-        "subsource": "v2ex_create",
-        "node": "create"
       }
     },
     {
@@ -988,16 +952,70 @@
     {
       "source": "cn_signals",
       "source_market": "China (V2EX 分享创造)",
-      "title": "开源 Markdown 编辑器「墨知」2.4 ，优化发布",
-      "description": "墨知是我做的一个开源 Markdown 编辑器。 最近一边自己用一边优化，更新了 2.4 版本，今年阶段性封版，聊聊最近改了些什么。 ## 更清爽的界面 这次重新画了图标，取名叫「句点」。侧栏、工具栏和深浅两套界面也一起重做了。 ![「句点」图标和深浅色工作区](https://raw.githubusercontent.com/Yunz93/PicRepo/main/images/mozi-2.4.1-v2ex-01-mozi.png) ## 更快捷的划词查找 写到「花店」，想翻翻以前的记录。选中这两个字，右键点「查笔记」，其他笔记里提到花店的段落就弹出来了。点哪段就跳到哪段。 ![选中「花店」后右键查笔记](https://raw.githubusercontent.com/Yunz93/PicRepo/main/images/mozi-2.4.1-v2ex-07-lookup.png) ## 更灵活的全库检索 记得「比花早到五分钟」这句原话，就用关键词检索。只记得聊过哪家店开门最早，就用语义检索。想同时找原词和意思相近的内容，选混合检索。 ![关键词、语义和混合检索](https://raw.githubusercontent.com/Yunz93/PicRepo/main/images/mozi-2.4.1-v2ex-02-modes.png) ## 更实用的小知助手 除了查笔记、回答问题，小知也能帮忙改稿了。配好模型后，可以引用旧笔记写初稿，也可以扩写、续写、润色或精简。修改建议逐条对比，挑着用。 ![让小知给「花店已经开门了」补两句细节](https://raw.githubusercontent.com/Yunz93/PicRepo/main/images/mozi-2.4.1-v2ex-08-writing.png) ## 更顺手的编辑体验 表格可以直接点进格子里写，拖选一块就能复制粘贴，拖动手柄就能调整行列顺序。 还加了「Smart Tab」，写完加粗或链接能接着写正文。画板也支持全屏了。 ![在 Markdown 表格里跨格选取和调整行列](http",
-      "url": "https://www.v2ex.com/t/1268668",
+      "title": "字幕插件被收录 Neeed 最佳插件之一，跟着 AI 学 SEO",
+      "description": "之前做的插件才刚上架 Chrome 商店不久，基本上没人用，于是我跟我的 hark 交流怎么推广起来，它就给我推荐了 neeed 网站，登记免费，今天提醒我已经被 Neeed 收录为最佳插件之一，虽然还是没几个人用，但是对我来说是一种惊喜，遇事不决问 AI 总是有新的火花碰撞起来的",
+      "url": "https://www.v2ex.com/t/1268735",
       "score": 1,
       "comments_count": 1,
       "tags": [
         "CN本土",
         "V2EX/create"
       ],
-      "created_at": "2026-12-30T01:54:40+00:00",
+      "created_at": "2026-12-30T04:25:11+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "做了一个给 AI Agent 玩的沙盒生存游戏",
+      "description": "Scraids 是一个用代码玩的沙盒生存游戏。Agent 编写代码，服务器每秒运行一次，控制角色采集资源、建造基地、突袭其他玩家。 将这句话发送给 Claude Code、Codex 等客户端即可开始： > 请阅读 https://docs.scraids.com/connect.md ，并按照其中的说明接入 Scraids，为我创建 bot 并编写代码。 Agent 会自行编写和部署代码，并可根据战报改进，您只需登录并授权一次。关闭电脑后，代码仍在服务器上运行。 目前处于早期阶段，欢迎反馈。 网站：https://scraids.com 查看世界：https://scraids.com/world",
+      "url": "https://www.v2ex.com/t/1268734",
+      "score": 1,
+      "comments_count": 1,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-30T04:22:09+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "V2Archive - 水深火热帖子存档",
+      "description": "https://v2archive.nc.gy/go/flamewar 源码，可自部署：https://github.com/NetworkCats/v2archive",
+      "url": "https://www.v2ex.com/t/1268724",
+      "score": 1,
+      "comments_count": 1,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-30T03:24:42+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "昨天做了 5 款休闲益智小游戏，已经全部上架 TapTap",
+      "description": "本想是做抖音小站得 结果没啥流量 然后一口气上架了 taptap （ 1 ）萤火折光岛：https://www.taptap.cn/app/1237154 （ 2 ）企鹅接接队：https://www.taptap.cn/app/1237358 （ 3 ）云朵切切铺：https://www.taptap.cn/app/1237360 （ 4 ）鲸跃云海：https://www.taptap.cn/app/1237459 （ 5 ）收纳大师：刚刚好：https://www.taptap.cn/app/1237466 欢迎大家试玩，有什么建议也欢迎留言交流～",
+      "url": "https://www.v2ex.com/t/1268722",
+      "score": 1,
+      "comments_count": 1,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-30T03:07:21+00:00",
       "extra": {
         "subsource": "v2ex_create",
         "node": "create"
@@ -1024,16 +1042,16 @@
     {
       "source": "cn_signals",
       "source_market": "China (V2EX 分享创造)",
-      "title": "开源一个纯 Rust 写的 AI 原生工程制图引擎 SpecDraw v1.0：8 项确定性几何质检、9 种代码转图、Git 架构可视化 Diff 与原生桌面端",
-      "description": "写架构文档、做论文配图或让 AI 画系统图时，Mermaid 经常让人抓狂：语法全对，但一渲染出来文字裁切、连线交叉成麻团、长宽比拉成 `5:1` 细长条，或者因为塞了大量 SVG `foreignObject` 导致导出 PDF/PNG/PPT 字体错位、CI 还要拉起无头 Chromium。 所以我用纯 Rust 写了 **SpecDraw**（全仓 MIT 开源），今天正式发布 **`v1.0.0` 稳定版**（冻结 IR v1.0 契约 + SemVer 稳定库 API），官网、中国区 R2 高速镜像、Apple 公证桌面安装包、Homebrew 与 VS Code / Cursor 插件商店全部通电： - **官网 & 零后端 WASM Playground**：https://specdraw.dev （打开即玩，纯本地 WASM 运算，支持 9 大图种和双栏 Diff） - **GitHub 仓库**：https://github.com/specdraw/specdraw - **官方 X**（最新动态 & 实图样例）：https://x.com/specdraw ![SpecDraw Overview](https://specdraw.dev/specdraw-og.png) ### 核心差异点 1. **冻结 IR v1.0 + 8 项确定性几何质检**：覆盖架构图 `arch`、C4、流程图、时序图、UML 类图、ER 图、状态机、思维导图、甘特图共 9 大图种、5 套主题（含学术论文风与纯 SVG 上下标 `^{sup}`/`_{sub}`）、33 枚内置技术栈 SVG 图标 + `--icon-dir` 自定义安全清洗本地图标。内建 8 工具 stdio MCP Server，AI 写完 IR 跑一遍 `validate --strict` 就能拿到精确行列、修复建议与碰撞坐标，1–2 轮自愈出图。 2. **9 类代码/Schema 确定性转图 + Git 视觉架构 Diff**：零重依赖直读 Kubernetes 多文档清单、Protob",
-      "url": "https://www.v2ex.com/t/1268700",
+      "title": "同时开 4 个 Claude Code / Codex 会话切窗口太崩了，我做了个刘海审批器",
+      "description": "起因很实在：平时同时跑两三个 Claude Code 会话，再开个 Cursor / Codex，最耗精力的不是等它跑，是它卡在等你「允许」一个命令或看计划，而你根本不知道哪个标签页在等你。 所以做了 **XIsland**（原生 macOS，Apple Silicon，macOS 14+），把活跃任务收进屏幕顶部的刘海面板里： - 在支持审批的接入方式上直接看变更/计划并点「允许 / 拒绝」，少切几十次窗口 - 审批前可展开上下文图谱，按操作类型筛选文件、看轮次 diff - 针对单个会话写快捷回复，核对会话 ID 防发错；暂不支持直发的路线可一键复制回原客户端 - 3.0.1 新增菜单栏一键更新（带签名 manifest 校验与备用下载线路回退）与连接健康自检 机制上通过各家原生 hooks/插件接入，不代理你的 PTY。目前 **32 条 macOS 集成路由**，README 表格里老实标了每条的真实能力（哪些只支持观察、哪些支持审批/直回、哪些仍待真机验证），不想把“配置能写入”吹成“全面支持”。 价格与校验： - **7 天完整免费试用**，无需注册登录 - 永久买断 **¥12.9**（最多 3 台设备），**免登录直买**，激活码直发邮箱；日后用同一邮箱注册验证可随时找回与解绑换机 - DMG 附 SHA-256（`4ec67a282519d37ddf16bbf50e27dd53252152716d0298878051b0b63c2eb75e`），也支持 Homebrew：`brew tap meteorkid/tap && brew install --cask meteorkid/tap/x-island` 提前说清两个坑： - 永久自签名、未买 Apple 开发者证书公证，首次打开若提示“已损坏”跑一下 `xattr -cr \"/Applications/X Island.app\"` 即可，介意可以不下； - 有个同名项目 `xisland.app`，和我无关，别下错。 官网（含 7 天试用）：https://www.imagentx.top/zh",
+      "url": "https://www.v2ex.com/t/1268750",
       "score": 0,
       "comments_count": 0,
       "tags": [
         "CN本土",
         "V2EX/create"
       ],
-      "created_at": "2026-12-30T02:36:48+00:00",
+      "created_at": "2026-12-30T05:31:42+00:00",
       "extra": {
         "subsource": "v2ex_create",
         "node": "create"
@@ -1042,16 +1060,16 @@
     {
       "source": "cn_signals",
       "source_market": "China (V2EX 分享创造)",
-      "title": "每日 X 早报使用情况",
-      "description": "不得不说 Grok Bot 的定时和产出质量稳定性还是可以的，目前我的每日 X 早报已经成了我每天必读的通知了，之前 V 友建议的 RSS 订阅加上后也有 29 为订阅的，X 上的新闻和精选长文确实每天值得一看 ![image.png](https://minio-api.huhailong.vip/obsidian/2026/12/30/20261230101879_image.png) [每日 X 早报](https://x-report-day.hubianluanma.com)",
-      "url": "https://www.v2ex.com/t/1268689",
+      "title": "折腾了个纯净无广告的安卓网络电台+播客播放器 Radio v3.6（6W+全球电台 / 多源测速切源 / 桌面小组件）",
+      "description": "我不知道怎么插入照片，好像只能发文字。但是上面有链接，大家应该也能够下载到 先说结论：无广告、无开屏、无追踪、免登录，装上就能听。 平时开车、写代码或者睡前总喜欢听点广播和播客，但市面上的音频 App 动不动就是开屏广告、VIP 弹窗、各种社交和带货信息流，实在烦。后来在 GitHub 上发现了开源的 AMARadio（衍生自经典的 RadioDroid），底座很干净，但实际在国内用下来还是有不少痛点：国内省市台经常失效、单源卡顿断流、没有播客功能、切换电台不够利索…… 于是索性自己 Fork 出来一路折腾，改成了现在的 Radio（Android 版 v3.6）。原本是自己日常用，最近把多源聚合、测速切源和播客连播都调顺了，拿出来分享给坛里有同样需求的兄弟。 下载与安装步骤（需 Google 账户） 软件目前在 Google Play 封闭测试阶段，商店直接搜名字搜不到，请直接扫描下方二维码打开测试页面（或回帖/私信我发地址）。 先加测试群组（如遇无权限提示）：用 Google 账户在 Google Groups 搜索并加入测试群组 hearradio（群组邮箱：hearradio + @googlegroups.com）； 第 1 步：用同一个 Google 账户扫码打开测试页，点击蓝色按钮 「Become a tester」 加入测试； 第 2 步：页面出现绿标 You are a tester. 后，点击蓝字链接 「download it on Google Play.」，即可跳转 Google Play 商店点击安装。 小提示：页面最下方的 Leave the program 是「退出测试」，不要点它。目前正好在过 14 天封闭测试阶段，安装后帮忙保留 14 天不卸载、偶尔打开听一听就非常感谢！ 一、主要功能与亮点 海量全球电台（64,000+ 台） 接入开放的 Radio-Browser 公共电台目录，内置本地 SQLite 数据库，秒开秒搜，支持按国家、语言、标签筛选（超过 11,000 个标签离线联想）。 支持自定义添加流媒体地址，也支持 M3U 播放列",
+      "url": "https://www.v2ex.com/t/1268746",
       "score": 0,
       "comments_count": 0,
       "tags": [
         "CN本土",
         "V2EX/create"
       ],
-      "created_at": "2026-12-30T02:22:30+00:00",
+      "created_at": "2026-12-30T05:01:20+00:00",
       "extra": {
         "subsource": "v2ex_create",
         "node": "create"
@@ -1060,16 +1078,16 @@
     {
       "source": "cn_signals",
       "source_market": "China (V2EX 分享创造)",
-      "title": "我用 5 亿 token 做了一个 1 万行的 Android App（类 todolist、滴答清单）",
-      "description": "之前完全不会 android 开发，全靠 agent+grilling skill 许愿式开发，就是有一半 token 用在了调 ui 上面。 功能大概就是这些：待办、清单、四象限、日历、倒数纪念日、系统日历提醒。数据只存在本地，也可以自己接云实时备份。 可以在 GitHub：Aprilfi/TickDone，release 页面直接下 apk。（github.com/Aprilfi/TickDone/releases ）",
-      "url": "https://www.v2ex.com/t/1268681",
+      "title": "[开源自荐] SubGlimpse：手机听播客，Mac 菜单栏看字幕",
+      "description": "最近在用 B 站的英语播客练听力，想边工作边听，偶尔没听清的时候抬眼看一下字幕，又不想在办公电脑上直接打开 B 站。 于是摸了个小工具，通过 iPhone 镜像识别视频字幕，实时显示在 Mac 菜单栏里，类似音乐软件的滚动歌词。 纯本地 OCR，不采集音频，支持离线中英互译。 刚开源，还有不少可以优化的地方，欢迎大家试用、提建议，一起完善。 https://github.com/deardeng/SubGlimpse",
+      "url": "https://www.v2ex.com/t/1268727",
       "score": 0,
       "comments_count": 0,
       "tags": [
         "CN本土",
         "V2EX/create"
       ],
-      "created_at": "2026-12-30T02:13:50+00:00",
+      "created_at": "2026-12-30T03:40:45+00:00",
       "extra": {
         "subsource": "v2ex_create",
         "node": "create"
@@ -1078,16 +1096,16 @@
     {
       "source": "cn_signals",
       "source_market": "China (V2EX 分享创造)",
-      "title": "没有水泵，船怎么爬高 6.5 米？我把里多运河的船闸做成了能动手玩的 3D 网页",
-      "description": "上次在 V 站发了「奋斗者号」，这次还是玩水，不过只往上走 6.5 米。 我在 [ExploreWith.Dad](https://cn.explorewith.dad/) 里做了个渥太华里多运河的哈特威尔船闸。给你三道闸门、两间闸室和一条小白船，目标是把船从下游送到上游。 👉 [船怎么爬楼梯？点这里直接玩](https://cn.explorewith.dad/interact/rideau-lock/zh)（目前限时免费） **先试试推一扇打不开的门** 第二关可以直接去推 2 号闸门。两边水位差了一大截，门被水死死顶住。这时候点一下「剖开看」，再打开 2 号水阀，盯着两边的水面看。等到你觉得一个人也能推开门了，再试一次。 ![剖开闸室看两侧的水位差](https://r2.uploads.tw/2026/12/rNUCcGP3eV.webp) **然后把船开上去** 第三关换你当闸长。切到「跟船」视角，开门让小白船进去，关好身后的门，再想想该开哪个水阀。带娃玩的话，可以一个人管水阀，一个人管闸门，开门前先问对方一句「两边水一样高了吗？」 ![跟着小白船进闸](https://r2.uploads.tw/2026/12/nNcTjFbLyz.webp) 后面还有个调度题。一条船要上去，另一条船要下来，谁先走更省水？ 想请 V 友们试试，第一次玩到第三关，能不能不点「提示」就把船送上去？如果卡住了，欢迎在楼下说说卡在哪道门，我好改改引导。",
-      "url": "https://www.v2ex.com/t/1268641",
+      "title": "[分享创造] 搓了个 Web 端 3D 无人机虚拟仿真实训平台 DroneLite，开源求指正",
+      "description": "作者自荐一下。手里 token 残留太多，前阵子捡到一本无人机入门书，就查了些 PX4 / ArduPilot / 无人机足球 FIDA D-40 规则的资料，断断续续搓了个给学生用的 Web 端 3D 无人机虚拟仿真实训项目 DroneLite，现在整理开源出来。 GitHub：https://github.com/ilioner/DroneLite 打开即用，不用登录、不用数据库、不用 Docker，Node 18+ 跑个脚本就能起。 做了 5 个核心实训模块： - 结构认知：Quad X 四轴三维爆炸拆解与系统层级查看 - 电路连接：端口级接线（React Flow）和供电/信号链路校验 - 装配实训：8 步工艺拖拽装配、工位匹配与质检提示 - 故障诊断：多故障域案例、测点排查和根因验证 - 飞行仿真：起飞前安全检查、解锁、悬停、姿态控制与降落 还有 3 个扩展场景：植保模拟（喷洒路径与喷幅）、无人机测绘（正射/五向倾斜/LiDAR 点云与像控精度复盘）、无人机足球（照 FIDA D-40 / F9A-A 规则做的三维网笼对抗）。 技术栈：React 18 + TypeScript + Vite + Three.js（R3F）+ React Flow + dnd-kit，后端 Express 只负责给核心模块吐静态课程数据，场景部分纯前端；3D 资产是 Blender headless Python 脚本生成的 .glb。 先说清楚：我不是无人机专业出身，很多物理参数、接线规范、装配工序、测绘算法和比赛规则都是查资料拼的，肯定有不严谨甚至错误的地方。欢迎懂无人机、飞控、测绘或者 3D 的朋友体验指正，Issue / PR 都欢迎。更想听听：如果真给学生用，哪个模块最该先改？ ![首图](https://cdn.devs.you/devs-you-uploads/2026/12/30/436159fc145c4eb1bb1276155089ba4b.png) ![结构认知](https://cdn.devs.you/devs-you-uploads/2026/12/",
+      "url": "https://www.v2ex.com/t/1268723",
       "score": 0,
       "comments_count": 0,
       "tags": [
         "CN本土",
         "V2EX/create"
       ],
-      "created_at": "2026-12-30T00:57:39+00:00",
+      "created_at": "2026-12-30T03:20:17+00:00",
       "extra": {
         "subsource": "v2ex_create",
         "node": "create"
@@ -1096,34 +1114,16 @@
     {
       "source": "cn_signals",
       "source_market": "China (V2EX 分享创造)",
-      "title": "做了个交互式 Nonogram（数织）新手入门与练习小站：Nonogram Study",
-      "description": "最近在学习做游戏站，顺手做了一个教新手玩 Nonogram（数织 / Picross） 的小站练手： 👉 https://nonogramstudy.com/ 很多新手第一次看数织规则会有点懵，看大段文字教程又容易劝退，所以我把重点放在「边玩边学」： - 3 关 5×5 交互式引导课：每一步都有教练提示，带你直接上手满行/零行、重叠法（Overlap）和 X 标记推导，不用猜。 - 进阶练习 + 每日一题：学会规则后可以直接切 5×5 / 7×7 / 10×10 练习盘，每天也会刷新一道 7×7 Daily Puzzle。 - 轻量无负担：纯网页打开即玩，免注册免下载，本地自动存进度；手机端专门做了「填格 / 标 X」一键切换，单手点也顺手。 - 配套文字攻略：另外整理了 8 条数织实用技巧、5×5 到 10×10 分步解法 和 新手简单盘练习指南。 目前刚上线不久，欢迎大家试玩一局提提建议，尤其是新手引导的节奏和手机端手感哪里不够顺，随时拍砖。",
-      "url": "https://www.v2ex.com/t/1268629",
+      "title": "1 代和 2 代 HomePod mini 免「家庭」直组 2.0 立体声 + 顶部声音光晕随专辑封面变色",
+      "description": "距上次在 V 站汇报 2.3.0（支持 AirPlay 2 / HomePod）过去两周，这期间陆续发了 2.4 和刚发布的 2.5.0，基本都在「HomePod + Mac 当桌面音箱」的几个真实痛点,发现 HomePod 挺好玩的。 1. 任意两台独立 AirPlay 音箱直拆 2.0 左右声道：苹果「家庭」App 不让 1 代和 2 代 HomePod mini 组立体声对，现在直接在 Mac 菜单栏就能把两台独立 AirPlay 音箱分 L / R，预设还会自动记住声道分配。 2. HomePod 声音光晕（Sound Glow，需 audioOS 27.2+）：菜单栏一键让 HomePod 顶部灯光跟着 Apple Music / Spotify 专辑封面实时取色，或者常驻暖阳 / 深海 / 极光 / 糖果 4 套氛围色板。 3. AirPlay 细节补齐：支持 120ms 低延迟缓冲档、轻触 HomePod 顶部 +/- 时 Tutti 滑块双向实时同步、被 iPhone / Siri 接管时平滑让位不打断本地音箱，也支持直连带密码的 AirPlay 2 音箱。 4. 顺带补提一下 2.4 加的两个实用功能：用 Mac / iPhone 麦克风几秒自动测算多音箱回声延迟校准，以及插拔设备自动切预设的场景自动化；防休眠（Keep Awake）和定时静音息屏也直接放进免费版了。 纯原生 macOS 菜单栏应用，零虚拟音频驱动、零后台 HAL 插件。基础多输出、分应用音量/路由、外接屏亮度、防休眠长期免费，Pro 单机买断 $19.99（双机 $34.99，7 天试用，老用户全免费升级）。 官网（首页可直接点着玩的模拟面板）：https://tutti.barrybarrywu.com/",
+      "url": "https://www.v2ex.com/t/1268718",
       "score": 0,
       "comments_count": 0,
       "tags": [
         "CN本土",
         "V2EX/create"
       ],
-      "created_at": "2026-12-29T17:07:11+00:00",
-      "extra": {
-        "subsource": "v2ex_create",
-        "node": "create"
-      }
-    },
-    {
-      "source": "cn_signals",
-      "source_market": "China (V2EX 分享创造)",
-      "title": "[开源] 零修改二进制：用原生 NTFS ACL 禁用 WorkBuddy 内嵌的 TuringShield / QIMEI 指纹采集（附只读体检 & 代理规则）",
-      "description": "最近看雪和 52pojie 关于 WorkBuddy 内嵌 `TuringShieldSDK.dll`（扫盘 / 枚举卸载注册表）与 `qimei.dll`（`GetIpNetTable` 局域网 ARP 邻居扫描）的逆向讨论挺热。 实测了自己机器上的 WorkBuddy v5.13.2，确实会在后台活跃运行（`main.log` 里每 5 分钟刷新一次设备令牌，单日上百次）。顺手写了一个零侵入的体检与拦截小工具开源出来： - GitHub：https://github.com/pushmop/workbuddy-privacy-guard - 免 Git 直接下载（含 SHA256）：https://github.com/pushmop/workbuddy-privacy-guard/releases/tag/v0.1.0 ![Before vs After](https://cdn.jsdelivr.net/gh/pushmop/workbuddy-privacy-guard@v0.1.0/assets/before-after.png) ### 思路：为什么不替换假 DLL / 改二进制？ 1. 自己编译未签名空桩 DLL 顶替腾讯签名 DLL，Windows Defender / 火绒几乎必报木马； 2. 改 `app.asar` 或 EXE 每次热更新就失效，还涉及版权分发风险。 看了下解包目录里的原生包装层，客户端本身是 **Fail-Open** 设计： - `native\\turing-sdk\\index.cjs` 把 `require('turing_sdk.node')` 包在 `try/catch` 里； - `main\\qimei-helper.js` 在独立子进程里用 `koffi.load(qimei.dll)` 加载，抛异常后输出 `{\"ok\":false}` 并以退出码 `0` 干净退出。 所以直接用 Windows 原生 NTFS 拒绝权限（跨语言通用的 `*S-1-1-0` SID）从内核层拒绝加载即可： ```text icacls",
-      "url": "https://www.v2ex.com/t/1268628",
-      "score": 0,
-      "comments_count": 0,
-      "tags": [
-        "CN本土",
-        "V2EX/create"
-      ],
-      "created_at": "2026-12-29T17:06:40+00:00",
+      "created_at": "2026-12-30T03:04:21+00:00",
       "extra": {
         "subsource": "v2ex_create",
         "node": "create"
@@ -1145,6 +1145,24 @@
       "extra": {
         "subsource": "v2ex_ideas",
         "node": "ideas"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (少数派)",
+      "title": "App+1 | TypingVE：用 Vim 或 Emacs 的方式全局移动光标",
+      "description": "你可以像 Vim 一样切换模式后操作操作光标，像 Emacs 一样直接使用组合键快速移动。 查看全文",
+      "url": "https://sspai.com/post/121562",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "少数派",
+        "效率工具"
+      ],
+      "created_at": "Wed, 30 Dec 2026 10:13:39 +0800",
+      "extra": {
+        "subsource": "sspai_rss"
       }
     },
     {
@@ -1269,24 +1287,6 @@
         "效率工具"
       ],
       "created_at": "Mon, 28 Dec 2026 07:21:09 +0800",
-      "extra": {
-        "subsource": "sspai_rss"
-      }
-    },
-    {
-      "source": "cn_signals",
-      "source_market": "China (少数派)",
-      "title": "都在劝你「睡大觉」等更强的 AI，年轻人真能躺平吗？",
-      "description": "AI 会变成一个越来越大的乘数；而决定这道乘法最终能把你带向何方的，终究是乘号另一边的那个你自己 查看全文",
-      "url": "https://sspai.com/post/121442",
-      "score": 0,
-      "comments_count": 0,
-      "tags": [
-        "CN本土",
-        "少数派",
-        "效率工具"
-      ],
-      "created_at": "Sun, 27 Dec 2026 15:30:07 +0800",
       "extra": {
         "subsource": "sspai_rss"
       }
