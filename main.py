@@ -1,9 +1,10 @@
 """Main CLI entrypoint for Cross-Market Radar daily pipeline.
 
 Usage examples:
-    python main.py                        # Full run: scrape -> gatekeep & LLM evaluate -> save -> notify
+    python main.py                        # Full run across all 4 scrapers
     python main.py --skip-notify          # Run without sending webhooks
-    python main.py --skip-scrape --date 2026-12-29  # Re-evaluate existing raw data
+    python main.py --scrapers product_hunt,hacker_news,cn_signals
+    python main.py --skip-scrape --date 2026-12-30  # Re-evaluate existing raw data
     python main.py --dry-run              # Offline pipeline check using rule prefilter + mock evaluator
 """
 
@@ -34,6 +35,8 @@ from analyzer.report_generator import (
 from config import Settings, load_settings
 from notifier.webhook import dispatch_notifications
 from scrapers.base import RawSignal
+from scrapers.cn_signals import ChinaSignalsScraper
+from scrapers.hacker_news import HackerNewsScraper
 from scrapers.product_hunt import ProductHuntScraper
 from scrapers.reddit_painpoints import RedditPainpointsScraper
 
@@ -57,6 +60,27 @@ def run_scrapers(settings: Settings, enabled: set[str]) -> list[RawSignal]:
             signals.extend(ph_scraper.fetch())
         except Exception as exc:  # noqa: BLE001
             logger.error("[Pipeline] Product Hunt scraper failed: %s", exc)
+
+    if "hacker_news" in enabled:
+        hn_scraper = HackerNewsScraper(
+            keywords=settings.hn_keywords,
+            min_points=settings.hn_min_points,
+            limit_per_query=settings.hn_limit_per_query,
+        )
+        try:
+            signals.extend(hn_scraper.fetch())
+        except Exception as exc:  # noqa: BLE001
+            logger.error("[Pipeline] Hacker News scraper failed: %s", exc)
+
+    if "cn_signals" in enabled:
+        cn_scraper = ChinaSignalsScraper(
+            v2ex_nodes=settings.cn_v2ex_nodes,
+            limit_per_source=settings.cn_limit_per_source,
+        )
+        try:
+            signals.extend(cn_scraper.fetch())
+        except Exception as exc:  # noqa: BLE001
+            logger.error("[Pipeline] China signals scraper failed: %s", exc)
 
     if "reddit" in enabled:
         reddit_scraper = RedditPainpointsScraper(
@@ -95,7 +119,11 @@ def build_dry_run_report(
 
     opportunities: list[ArbitrageOpportunity] = []
     for item in prefiltered[:5]:
-        direction = "中转外" if item.source == "reddit_painpoints" else "外转中"
+        direction = (
+            "中转外"
+            if item.source in ("reddit_painpoints", "cn_signals", "hacker_news")
+            else "外转中"
+        )
         opportunities.append(
             ArbitrageOpportunity(
                 project_name=item.title[:60] or "未命名商机",
@@ -153,8 +181,8 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument(
         "--scrapers",
-        default="product_hunt,reddit",
-        help="Comma-separated scrapers to run: product_hunt,reddit",
+        default="product_hunt,hacker_news,cn_signals,reddit",
+        help="Comma-separated scrapers to run: product_hunt,hacker_news,cn_signals,reddit",
     )
     parser.add_argument(
         "--skip-scrape",

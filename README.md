@@ -8,9 +8,11 @@
 
 ## ✨ 核心特性
 
-- **双高信噪比数据源（零 Key 也能跑）**
-  - `scrapers/product_hunt.py`：优先使用 Product Hunt GraphQL API v2 获取精准投票数与主题；未配置 Token 时自动降级到公开 Atom Feed。
-  - `scrapers/reddit_painpoints.py`：针对 `r/SaaS`、`r/Entrepreneur`、`r/apps` 抓取包含 `"alternative"`、`"too expensive"`、`"is there an app"` 的高赞吐槽帖；支持 OAuth API → Public JSON → RSS 三级容错降级。
+- **中外双向四源采集（零 Key 也能全跑通）**
+  - `scrapers/product_hunt.py`（海外供给 → 外转中）：优先使用 Product Hunt GraphQL API v2，未配置 Token 自动降级公开 Atom Feed。
+  - `scrapers/hacker_news.py`（海外痛点 + Show HN → 中转外/外转中）：官方 Algolia API，零 Key 且永不封 GitHub Actions IP，抓高赞 `Ask HN` 痛点与 `Show HN` 独立工具。
+  - `scrapers/cn_signals.py`（中国本土供给 → 中转外）：抓取 **V2EX「分享创造 / 奇思妙想」** 与 **少数派 RSS**，专门挖掘国内高完成度 AI 小工具与效率工作流包装出海赚美元。
+  - `scrapers/reddit_painpoints.py`（海外痛点吐槽 → 中转外）：针对 `r/SaaS`、`r/Entrepreneur`、`r/apps` 抓取 `"alternative"`、`"too expensive"`、`"is there an app"`；支持 OAuth → Public JSON → RSS 三级降级。
 - **三层防噪音守门人（Gatekeeper）与严格 Schema 校验**
   - [criteria.yaml](criteria.yaml)：集中管理硬阈值、Reddit 软广正则黑名单与 Few-Shot 正反样本，无需改代码即可按你的商业眼光调优。
   - `analyzer/llm_evaluator.py`：支持 OpenAI、DeepSeek、OpenRouter、Moonshot (Kimi)、阿里云百炼等所有 OpenAI 兼容接口。执行 **零 Token 规则预拦截（屏蔽明显自推软广/招聘水帖） → LLM 黑名单一票否决与 3 维打分（痛点烈度 / 付费证据 / 信息差，允许返回空列表绝不凑数） → Python 代码硬阈值截断**，并把被屏蔽条目写入 `data/rejected/YYYY-MM-DD.json` 供抽检。
@@ -33,7 +35,9 @@ cross-market-radar/
 ├── scrapers/
 │   ├── __init__.py
 │   ├── base.py                  # RawSignal 统一数据模型与 HTTP 重试封装
-│   ├── product_hunt.py          # Product Hunt 每日热门 AI/工具采集（GraphQL + Atom 降级）
+│   ├── product_hunt.py          # Product Hunt 每日热门 AI/工具采集（海外供给）
+│   ├── hacker_news.py           # Hacker News Ask HN 痛点与 Show HN 采集（零 Key 稳定源）
+│   ├── cn_signals.py            # V2EX 分享创造/奇思妙想 + 少数派（中国本土「中转外」源）
 │   └── reddit_painpoints.py     # Reddit 高赞吐槽帖采集（OAuth + JSON + RSS 降级）
 ├── analyzer/
 │   ├── __init__.py

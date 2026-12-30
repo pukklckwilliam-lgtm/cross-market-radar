@@ -1,11 +1,13 @@
-"""OpenAI-compatible LLM deduplication, noise gatekeeper, & arbitrage evaluator.
+"""OpenAI-compatible LLM deduplication, source-aware gatekeeper, & arbitrage evaluator.
 
 Implements a 3-layer signal-vs-noise architecture:
 1. Deterministic rule pre-filter & deduplication (zero tokens): drops duplicate URLs/titles,
    obvious Reddit self-promotion posts, and hiring/megathread noise.
-2. Structured LLM evaluation with explicit veto rules & few-shot examples from criteria.yaml:
-   scores every candidate on pain_intensity (1-5), wtp_score (1-5), arbitrage_edge (1-5),
-   and flags self-promotion. Explicitly permits returning an empty list (never pads).
+2. Source-aware LLM evaluation with explicit veto rules & few-shot examples from criteria.yaml:
+   distinguishes overseas supply (Product Hunt / Show HN), overseas demand complaints
+   (Reddit / Ask HN), and China-native indie signals (V2EX / SSPAI). Scores every candidate on
+   pain_intensity (1-5), wtp_score (1-5), arbitrage_edge (1-5), and flags self-promotion.
+   Explicitly permits returning an empty list (never pads).
 3. Code-enforced hard threshold cutoff: Python enforces thresholds from criteria.yaml
    (min per-dimension scores, min total score, max MVP difficulty, self-promo veto) and
    records every blocked item into a rejected audit trail for continuous tuning.
@@ -16,6 +18,7 @@ from __future__ import annotations
 import json
 import logging
 import re
+from collections import defaultdict
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
@@ -59,15 +62,18 @@ class GatekeeperCriteria:
             r"\[hiring\]",
             r"\bfor hire\b",
             r"\bweekly (self-?promotion|thread|megathread)\b",
+            r"招聘|内推|求职|捞人|出二手|拼车|合租",
         ]
     )
+    source_rubrics: dict[str, dict[str, str]] = field(default_factory=dict)
     hard_reject_rules: list[str] = field(
         default_factory=lambda: [
-            "软广与自推帖：发帖人明显在推销自己开发的产品或贴导流链接。",
-            "纯白嫖无付费场景：只找 100% 免费工具，无竞品或价格痛点。",
-            "行业新闻与宏大水帖：大厂新闻、趋势感慨、创业鸡汤。",
-            "超纲重资产项目：重硬件、强金融/医疗牌照或重双边网络效应。",
-            "无差异化通用套壳：普通 ChatGPT 聊天套壳或泛用待办工具。",
+            "软广与自推帖（仅限需求吐槽源）：Reddit/Ask HN 帖子明显在推销自己开发的产品或贴导流链接。",
+            "大厂开源与重基础设施：大厂底层模型、重型自托管 OS、重双边网络效应项目。",
+            "无付费价值的纯白嫖/玩具：只找 100% 免费基础工具或个人练手 Demo。",
+            "行业新闻与宏大水帖：融资新闻、趋势感慨、创业鸡汤、纯硬件种草。",
+            "无法跨市场迁移的强地域绑定工具：强绑定中国本土封闭生态或单一地区法规。",
+            "无差异化红海套壳：普通 ChatGPT 聊天套壳或通用提示词合集。",
         ]
     )
     few_shot_keep: list[dict[str, str]] = field(default_factory=list)
@@ -75,7 +81,7 @@ class GatekeeperCriteria:
 
 
 def load_gatekeeper_criteria(criteria_path: Path | None = None) -> GatekeeperCriteria:
-    """Load gatekeeper thresholds, pre-filter patterns, and few-shot rules from YAML."""
+    """Load gatekeeper thresholds, pre-filter patterns, source rubrics, and few-shot rules."""
     defaults = GatekeeperCriteria()
     if not criteria_path or not criteria_path.exists():
         return defaults
@@ -112,6 +118,7 @@ def load_gatekeeper_criteria(criteria_path: Path | None = None) -> GatekeeperCri
         global_noise_patterns=list(
             pre_filter.get("global_noise_patterns") or defaults.global_noise_patterns
         ),
+        source_rubrics=dict(raw.get("source_rubrics") or {}),
         hard_reject_rules=list(raw.get("hard_reject_rules") or defaults.hard_reject_rules),
         few_shot_keep=list(few_shot.get("keep") or []),
         few_shot_reject=list(few_shot.get("reject") or []),
@@ -122,7 +129,7 @@ class SignalScorecard(BaseModel):
     """Multi-dimensional quality scorecard used for deterministic code-level cutoffs."""
 
     pain_intensity: int = Field(..., ge=1, le=5, description="痛点烈度 (1-5)")
-    wtp_score: int = Field(..., ge=1, le=5, description="付费意愿与价格证据 (1-5)")
+    wtp_score: int = Field(..., ge=1, le=5, description="商业付费潜力与证据 (1-5)")
     arbitrage_edge: int = Field(..., ge=1, le=5, description="中外跨市场信息差 (1-5)")
     total_score: int = Field(default=0, ge=3, le=15, description="三项总分 (3-15)")
     is_self_promotion: bool = Field(default=False, description="是否疑似软广/自推帖")
@@ -148,7 +155,7 @@ class ArbitrageOpportunity(BaseModel):
 
     project_name: str = Field(..., min_length=1, description="项目或商机名称")
     source_market: str = Field(
-        ..., min_length=1, description="原始来源市场，如 海外 Product Hunt / 海外 Reddit r/SaaS"
+        ..., min_length=1, description="原始来源市场，如 海外 Product Hunt / 海外 Hacker News / 中国 V2EX 分享创造"
     )
     monetization_model: Literal["订阅", "积分包"] = Field(
         ..., description="原始或最适配的变现模式：订阅 或 积分包"
@@ -170,7 +177,7 @@ class ArbitrageOpportunity(BaseModel):
     )
     source_platform: str = Field(default="unknown", description="采集平台标识")
     source_url: str = Field(default="", description="原始链接")
-    signal_score: int = Field(default=0, ge=0, description="原始票数/点赞数")
+    signal_score: int = Field(default=0, ge=0, description="原始票数/点赞数/回复数")
     tags: list[str] = Field(default_factory=list, description="关键词标签")
     why_now: str = Field(default="", description="一句话跨市场信息差/套利逻辑")
 
@@ -243,9 +250,59 @@ class DailyReportPayload(BaseModel):
     opportunities: list[ArbitrageOpportunity] = Field(default_factory=list)
 
 
+def classify_signal_bucket(signal: RawSignal) -> str:
+    """Tag each signal with its commercial role for source-aware LLM evaluation."""
+    if signal.source == "cn_signals":
+        return "china_native"
+    if signal.source == "product_hunt":
+        return "overseas_supply"
+    if signal.source == "hacker_news" and signal.extra.get("kind") == "show_hn":
+        return "overseas_supply"
+    return "overseas_demand"
+
+
+def balance_signals_across_sources(
+    signals: list[RawSignal], max_total: int = 45
+) -> list[RawSignal]:
+    """Round-robin interleave across signal sources so no single feed crowds out others."""
+    buckets: dict[str, list[RawSignal]] = defaultdict(list)
+    for item in signals:
+        buckets[item.source].append(item)
+
+    ordered_keys = sorted(buckets.keys())
+    selected: list[RawSignal] = []
+    idx = 0
+    while len(selected) < max_total:
+        added_in_round = False
+        for key in ordered_keys:
+            if idx < len(buckets[key]):
+                selected.append(buckets[key][idx])
+                added_in_round = True
+                if len(selected) >= max_total:
+                    break
+        if not added_in_round:
+            break
+        idx += 1
+
+    return selected
+
+
 def build_system_prompt(criteria: GatekeeperCriteria) -> str:
-    """Dynamically construct the strict gatekeeper + evaluator prompt from criteria.yaml."""
+    """Dynamically construct the source-aware gatekeeper + evaluator prompt from criteria.yaml."""
     veto_bullets = "\n".join(f"  - {rule}" for rule in criteria.hard_reject_rules)
+
+    rubric_lines = []
+    for key, info in criteria.source_rubrics.items():
+        label = info.get("label", key)
+        guidance = str(info.get("guidance", "")).strip()
+        rubric_lines.append(f"  - 【{label} (`signal_type={key}`)】：{guidance}")
+    rubric_section = (
+        "\n【分源评估尺子（极其重要，请按每条信号的 signal_type 分别采用对应标准）】\n"
+        + "\n".join(rubric_lines)
+        + "\n"
+        if rubric_lines
+        else ""
+    )
 
     keep_block = ""
     if criteria.few_shot_keep:
@@ -274,44 +331,47 @@ def build_system_prompt(criteria: GatekeeperCriteria) -> str:
             f"{keep_block}\n{reject_block}\n"
         )
 
-    return f"""你是一位极其严格、宁缺毋滥的「中外 AI 应用与微商机跨市场套利」守门人兼独立产品顾问。
+    return f"""你是一位严格且懂实战的「中外 AI 应用与微商机跨市场套利」守门人兼独立产品顾问。
 
 你的核心职责有两步：
-【第一步：严格去噪与一票否决（Gatekeeper）】
-对输入的原始信号进行语义合并去重，并剔除一切噪音。**如果没有合格商机，请直接返回空的 "opportunities": []，绝对不要为了凑数而把水帖包装成伪商机！**
+【第一步：分源去噪与一票否决（Gatekeeper）】
+对输入的原始信号进行语义合并去重，并剔除真正无商业价值的噪音。**如果没有合格商机，允许返回空的 "opportunities": []，绝不硬凑水帖；但对真正具备垂直商业场景与跨市场套利潜力的产品/痛点，也不要误杀！**
+{rubric_section}
 命中以下任意一条必须直接归入 rejected 数组：
 {veto_bullets}
 
 【第二步：3 维量化打分 + 深度拆解】
-对每一条通过一票否决的候选信号，客观给出 1~5 分的三维打分（不要虚高打分，普通信号应给 2~3 分）：
-- pain_intensity (1-5)：痛点烈度。1-2=顺嘴一问/痒点；3=明显不便；4-5=高频刚需/直接省钱省时。
-- wtp_score (1-5)：付费证据。1-2=无付费线索或想白嫖；3=潜在付费意愿；4-5=明确提及付费竞品、具体月费价格或愿意付费换平替。
-- arbitrage_edge (1-5)：中外跨市场信息差。1-2=两边都已卷成红海；3=有本地化/体验差；4-5=存在显著定价差、支付差或 AI 成本套利空间。
-- is_self_promotion (true/false)：该 Reddit 帖子是否疑似作者自推软广（Product Hunt 榜单条目正常为 false）。
+对每条通过一票否决的候选信号，结合其 `signal_type` 客观给出 1~5 分的三维打分：
+- pain_intensity (1-5)：痛点/需求刚需度。1-2=伪需求或泛泛而谈；3=清晰垂直不便；4-5=高频刚需/直接省钱省时或创作者/B2B 强效率工具。
+- wtp_score (1-5)：商业付费潜力与证据。
+  * 对 `overseas_demand`（吐槽源）：看是否提及付费竞品、具体价格或明确换平替意愿；
+  * 对 `overseas_supply` / `china_native`（产品供给源）：看该细分品类本身是否具备清晰商业付费模型（B2B/创作者/跨境/办公效率品类即使一句简介未写价格，也可客观评 3-5 分！）。
+- arbitrage_edge (1-5)：中外跨市场信息差。1-2=两边都已卷成红海；3=有本地化/微支付/体验差；4-5=存在显著定价差、1:7 汇率差或国内低成本 AI 算力套利空间。
+- is_self_promotion (true/false)：仅用于识别 Reddit/Ask HN 伪装成求助帖的自推软广；Product Hunt / Show HN / V2EX 分享创造 / 少数派属于合法供给源，正常为 false。
 
-只有三项均 >= {criteria.min_pain_intensity}/{criteria.min_wtp_score}/{criteria.min_arbitrage_edge} 且总分 >= {criteria.min_total_score}/15、MVP 难度 <= {criteria.max_mvp_difficulty} 的高价值商机才应放入 opportunities；其余全部放入 rejected 并说明一句话 reject_reason。
+只有三项均 >= {criteria.min_pain_intensity}/{criteria.min_wtp_score}/{criteria.min_arbitrage_edge} 且总分 >= {criteria.min_total_score}/15、MVP 难度 <= {criteria.max_mvp_difficulty} 的商机才应放入 opportunities；其余放入 rejected 并说明一句话 reject_reason。
 {few_shot_section}
 输出语言：全部使用简体中文（专有名词可保留英文）。
 严格输出一个合法 JSON 对象，不要输出任何额外说明或 Markdown 代码块：
 {{
-  "summary": "用 2-3 句话概括今日真正有价值的套利趋势；若今日无合格商机请如实说明",
+  "summary": "用 2-3 句话概括本批信号中真正有价值的「外转中 / 中转外」套利机会；若无合格商机请如实说明",
   "opportunities": [
     {{
       "project_name": "项目或商机名称",
-      "source_market": "原始来源市场，例如：海外 Product Hunt / 海外 Reddit r/SaaS",
+      "source_market": "原始来源市场，例如：海外 Product Hunt / 海外 Hacker News / 中国 V2EX 分享创造",
       "monetization_model": "订阅 或 积分包（只能二选一）",
-      "core_pain_point": "核心痛点与用户吐槽点（60~140字）",
+      "core_pain_point": "核心痛点与用户需求（60~140字）",
       "arbitrage_direction": "外转中 或 中转外（只能二选一）",
       "mvp_difficulty": 2,
       "credit_pack_idea": "具体的 Token 积分包改造与定价建议（60~150字）",
       "scorecard": {{
         "pain_intensity": 4,
-        "wtp_score": 5,
+        "wtp_score": 4,
         "arbitrage_edge": 4,
         "is_self_promotion": false,
         "verdict_reason": "一句话说明为什么高分通过"
       }},
-      "source_platform": "product_hunt 或 reddit_painpoints",
+      "source_platform": "product_hunt / hacker_news / cn_signals / reddit_painpoints",
       "source_url": "对应的原始链接（必须来自输入信号）",
       "signal_score": 120,
       "tags": ["AI工具", "SaaS平替", "积分制"],
@@ -321,12 +381,12 @@ def build_system_prompt(criteria: GatekeeperCriteria) -> str:
   "rejected": [
     {{
       "title": "被拦截信号的原标题",
-      "source_platform": "product_hunt 或 reddit_painpoints",
+      "source_platform": "product_hunt / hacker_news / cn_signals / reddit_painpoints",
       "source_market": "原始来源市场",
       "source_url": "原始链接",
       "signal_score": 20,
-      "is_self_promotion": true,
-      "reject_reason": "一句话说明拦截原因（如：Reddit 自推软广 / 纯白嫖无付费意愿 / 行业新闻水帖）"
+      "is_self_promotion": false,
+      "reject_reason": "一句话说明拦截原因"
     }}
   ]
 }}
@@ -442,7 +502,7 @@ def enforce_code_thresholds(
                 )
             if sc.wtp_score < criteria.min_wtp_score:
                 reasons.append(
-                    f"付费证据 {sc.wtp_score} < 最低阈值 {criteria.min_wtp_score}"
+                    f"商业付费分 {sc.wtp_score} < 最低阈值 {criteria.min_wtp_score}"
                 )
             if sc.arbitrage_edge < criteria.min_arbitrage_edge:
                 reasons.append(
@@ -578,7 +638,10 @@ class LLMEvaluator:
         llm_rejected: list[RejectedSignal] = []
         summaries: list[str] = []
 
-        capped_signals = prefiltered[: batch_size * 3]
+        # Balance across sources so Product Hunt / HN / CN / Reddit all get fair slots
+        capped_signals = balance_signals_across_sources(
+            prefiltered, max_total=batch_size * 3
+        )
         for start in range(0, len(capped_signals), batch_size):
             chunk = capped_signals[start : start + batch_size]
             chunk_summary, chunk_opps, chunk_rej = self._evaluate_chunk(
@@ -643,6 +706,7 @@ class LLMEvaluator:
     ) -> tuple[str, list[ArbitrageOpportunity], list[RejectedSignal]]:
         compact_inputs = [
             {
+                "signal_type": classify_signal_bucket(s),
                 "source_platform": s.source,
                 "source_market": s.source_market,
                 "title": s.title,
@@ -656,8 +720,8 @@ class LLMEvaluator:
         ]
 
         user_prompt = (
-            f"以下是通过前置规则预筛的 {len(compact_inputs)} 条市场信号。"
-            f"请严格执行一票否决与三维打分：高质量商机放入 opportunities（最多 {self.max_opportunities} 条，允许为空），"
+            f"以下是通过前置规则预筛的 {len(compact_inputs)} 条中外市场信号（已标注 signal_type）。"
+            f"请严格按分源尺子执行一票否决与三维打分：高质量商机放入 opportunities（最多 {self.max_opportunities} 条，允许为空），"
             f"噪音与不达标条目放入 rejected 并给出 reject_reason：\n\n"
             f"{json.dumps(compact_inputs, ensure_ascii=False, indent=2)}"
         )

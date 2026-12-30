@@ -53,7 +53,7 @@ class Settings:
         default_factory=lambda: _parse_int_env("LLM_MAX_OPPORTUNITIES", 15)
     )
 
-    # Product Hunt
+    # Product Hunt (overseas supply)
     producthunt_api_token: str = field(
         default_factory=lambda: os.getenv("PRODUCTHUNT_API_TOKEN", "").strip()
     )
@@ -61,7 +61,27 @@ class Settings:
         default_factory=lambda: _parse_int_env("PRODUCTHUNT_LIMIT", 20)
     )
 
-    # Reddit
+    # Hacker News (overseas demand + Show HN, zero-key)
+    hn_keywords: list[str] = field(
+        default_factory=lambda: _parse_csv_env(
+            "HN_KEYWORDS",
+            ["alternative", "too expensive", "is there a tool", "looking for an app"],
+        )
+    )
+    hn_min_points: int = field(default_factory=lambda: _parse_int_env("HN_MIN_POINTS", 15))
+    hn_limit_per_query: int = field(
+        default_factory=lambda: _parse_int_env("HN_LIMIT_PER_QUERY", 8)
+    )
+
+    # China-native signals (V2EX create/ideas + SSPAI, zero-key -> 中转外)
+    cn_v2ex_nodes: list[str] = field(
+        default_factory=lambda: _parse_csv_env("CN_V2EX_NODES", ["create", "ideas"])
+    )
+    cn_limit_per_source: int = field(
+        default_factory=lambda: _parse_int_env("CN_LIMIT_PER_SOURCE", 12)
+    )
+
+    # Reddit (overseas demand; OAuth recommended in GitHub Actions)
     reddit_client_id: str = field(
         default_factory=lambda: os.getenv("REDDIT_CLIENT_ID", "").strip()
     )

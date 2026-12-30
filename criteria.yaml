@@ -1,20 +1,21 @@
 # ==============================================================================
 # Cross-Market Radar — 商机质量评分标准与噪音屏蔽配置 (Gatekeeper Criteria)
+# 支持「分源评估」：海外产品榜单 / 海外痛点吐槽 / 中国本土供给 各自采用最贴合的商业尺子。
 # 你可以随时修改这里的阈值、黑名单关键词和正反样本，无需改动 Python 代码。
 # ==============================================================================
 
 # 1. Python 代码层硬阈值（即使 LLM 放行，不达标也会被代码强行拦截）
 thresholds:
-  reject_self_promotion: true   # 命中软广/自推直接一票否决
+  reject_self_promotion: true   # 命中 Reddit/HN 痛点贴软广直接一票否决
   min_pain_intensity: 3         # 痛点烈度最低分 (1-5)
-  min_wtp_score: 3              # 付费意愿/价格证据最低分 (1-5)
+  min_wtp_score: 3              # 商业付费潜力/付费证据最低分 (1-5)
   min_arbitrage_edge: 3         # 中外跨市场信息差最低分 (1-5)
   min_total_score: 10           # 三项总分最低线 (满分 15)
   max_mvp_difficulty: 4         # 超过此难度的重资产项目直接过滤 (1-5)
 
 # 2. 零 Token 规则预过滤（在调用 LLM 前直接拦截明显噪音，节省 API 费用）
 pre_filter:
-  # 仅作用于 Reddit 痛点源（Product Hunt 本身就是发布页，不适用自推拦截）
+  # 仅作用于 Reddit 痛点源（Product Hunt / V2EX 分享创造本身就是产品发布，不适用自推拦截）
   reddit_self_promo_patterns:
     - '\bi built\b'
     - '\bwe built\b'
@@ -32,32 +33,65 @@ pre_filter:
     - '\bfor hire\b'
     - '\bweekly (self-?promotion|thread|megathread)\b'
     - '\bmonthly (share your|promo)\b'
+    - '招聘|内推|求职|捞人|出二手|拼车|合租'
 
-# 3. 注入 LLM Prompt 的硬性一票否决清单
+# 3. 分源商业评估尺子（注入 LLM Prompt，避免用吐槽尺子误杀产品榜单或本土创意）
+source_rubrics:
+  overseas_supply:
+    label: "海外产品供给源（Product Hunt / Hacker News Show HN）"
+    guidance: >
+      此类信号是海外独立团队或初创公司发布的产品简介，通常只有 1-2 句话，不会自带价格抱怨或用户吐槽。
+      请勿因「简介中未写具体价格或吐槽」而拒绝！重点评估：
+      (1) 是否切中垂直、清晰的 B2B / 创作者 / 设计师 / 跨境 / 办公刚需（而非通用聊天套壳或大厂底层基建）；
+      (2) 该品类本身是否具备成熟的商业付费逻辑（wtp_score 可根据品类商业化成熟度给 3-5 分）；
+      (3) 能否「外转中」做成更低门槛、支持微信/支付宝一次性积分包的国内平替或垂直场景化工具。
+  overseas_demand:
+    label: "海外痛点吐槽源（Reddit / Hacker News Ask HN）"
+    guidance: >
+      此类信号是海外用户的真实求助与抱怨，重点评估：
+      (1) 用户是否表达了明确的工作流痛点、现有 SaaS 太贵（too expensive）或寻找平替（alternative）；
+      (2) 是否具备「中转外」套利机会（利用国内低成本 AI/工程效率做出极简英文工具，以永久积分包降维打击海外月订阅）；
+      (3) 严格识别并否决伪装成吐槽的 Reddit 自推软广帖（is_self_promotion=true）。
+  china_native:
+    label: "中国本土供给与创意源（V2EX 分享创造 / V2EX 奇思妙想 / 少数派）"
+    guidance: >
+      此类信号是「中转外」的一手金矿！重点评估：
+      (1) 国内独立开发者已经做出的高完成度 AI 小工具、浏览器插件、效率工作流或创意，是否切中海外同样存在但卖得贵/体验差的通用需求；
+      (2) 能否直接做英文/多语种本地化包装成独立站或 Chrome 插件，享受海外美元客单价与 1:7 汇率红利（arbitrage_direction 优先评估为「中转外」）；
+      (3) 严格屏蔽纯中国封闭生态无法出海的工具（如国内抢票、校园网、纯微信群控、国内政务/社保/个税专用、纯个人博客/练手玩具）。
+
+# 4. 注入 LLM Prompt 的硬性一票否决清单
 hard_reject_rules:
-  - "软广与自推帖：发帖人明显在推销自己开发的产品、求试用或贴自己产品的导流链接（Reddit 尤为常见）。"
-  - "纯白嫖无付费场景：用户明确表示只找 100% 免费开源工具，且没有任何现有付费竞品或预算痛点。"
-  - "行业新闻与宏大水帖：大厂融资新闻、行业趋势感慨（如 'AI will kill SaaS'）、创业鸡汤或泛泛的增长提问。"
-  - "超纲重资产项目：依赖强硬件供应链、强金融/医疗牌照、或重双边网络效应，独立开发者无法在 1 个月内做出 MVP。"
-  - "无差异化通用套壳：市面上已极度内卷的通用 ChatGPT 聊天套壳、普通提示词合集或通用待办清单。"
+  - "软广与自推帖（仅限需求吐槽源）：Reddit/Ask HN 帖子明显在推销自己开发的产品或贴导流链接。"
+  - "大厂开源与重基础设施：NVIDIA/Google/Meta 等大厂底层模型、重型自托管 OS、需要百万冷启动的双边平台（MVP 难度=5）。"
+  - "无付费价值的纯白嫖/玩具：只找 100% 免费无广告基础工具（如喝水提醒）、个人博客练手 Demo。"
+  - "行业新闻与宏大水帖：大厂融资新闻、行业趋势感慨（如 'AI will kill SaaS'）、创业鸡汤或硬件评测资讯。"
+  - "无法跨市场迁移的强地域绑定工具：强依赖中国本土封闭生态（如抢火车票、国内个税、校园网、纯微信群控）或强依赖海外特定本土法规而无法复刻的产品。"
+  - "无差异化红海套壳：市面上已极度内卷的普通 ChatGPT 聊天套壳、通用提示词合集或第 100 个通用编码 Agent 壳子。"
 
-# 4. Few-Shot 正反例（用于对齐大模型与你的商业审美；跑一周后可把真实案例替换进来）
+# 5. Few-Shot 正反例（覆盖外转中 + 中转外 + 典型噪音）
 few_shot_examples:
   keep:
-    - signal: "[Reddit r/SaaS | score=146] DocuSign and PandaDoc are way too expensive ($35/seat/mo) for a 2-person agency sending 8 contracts a month — any simple alternative?"
-      verdict: "保留 (总分 13/15：痛点 4 / 付费证据 5 / 信息差 4，is_self_promotion=false)"
-      why: "明确点出高价竞品与月费锚点，低频刚需场景极适合用「按份计费积分包」做中转外微 SaaS。"
-    - signal: "[Product Hunt | votes=295] PageRoast — AI Landing Page Conversion Auditor ($29/mo) for Indie Makers"
-      verdict: "保留 (总分 12/15：痛点 4 / 付费证据 4 / 信息差 4，is_self_promotion=false)"
-      why: "海外高票验证需求，MVP 仅需截图+多模态诊断，极适合「外转中」做微信扫码 19.9 元/5 次积分包。"
+    - signal: "[Hacker News Ask HN | score=92] Ask HN: DocuSign and PandaDoc are too expensive ($35/seat/mo) for sending 8 contracts a month — any lightweight alternative?"
+      verdict: "保留 (中转外 | 总分 13/15：痛点 4 / 付费 5 / 信息差 4)"
+      why: "明确点出高价竞品与月费锚点，极适合用「按份计费积分包」做中转外微 SaaS。"
+    - signal: "[Product Hunt] Nuko — Browser-based motion & UI animation tool for product designers and SaaS launch videos"
+      verdict: "保留 (外转中 | 总分 11/15：痛点 4 / 付费 4 / 信息差 3)"
+      why: "垂直动效/产品宣传视频刚需品类，付费逻辑清晰（设计师与独立开发者愿为高质量演示动画付费），适合外转中做国内小红书/抖音产品演示按次导出积分包。"
+    - signal: "[China V2EX 分享创造 | replies=38] 独立开发了一款浏览器插件，支持一键把长网页/YouTube/PDF 拆成双语思维导图和闪卡，已稳定跑通 DeepSeek 低成本管线"
+      verdict: "保留 (中转外 | 总分 12/15：痛点 4 / 付费 4 / 信息差 4)"
+      why: "国内已验证的高完成度插件与极低 AI 推理成本，英文包装后切入欧美大学生/知识工作者市场（海外同类工具月费 $15-$25），用 $9/200 积分包极易冷启动出海。"
 
   reject:
     - signal: "[Reddit r/SaaS | score=28] Existing CRM tools were too expensive so I built my own AI CRM — check out my link and roast my landing page!"
       verdict: "屏蔽 (is_self_promotion=true)"
       why: "伪装成吐槽的典型 Reddit 自推软广贴，并非真实买方需求信号。"
-    - signal: "[Reddit r/Entrepreneur | score=210] Hot take: 90% of AI wrappers will die in 2026 because OpenAI will eat them all."
-      verdict: "屏蔽 (痛点 1 / 付费证据 1 / 信息差 1)"
-      why: "纯情绪化行业观点水帖，无具体产品痛点与可落地切入点。"
-    - signal: "[Reddit r/apps | score=45] Is there an app that is 100% free with no ads to track my daily water intake?"
-      verdict: "屏蔽 (痛点 2 / 付费证据 1 / 信息差 1)"
-      why: "强白嫖诉求、零付费意愿且属于极度红海的通用工具，无套利空间。"
+    - signal: "[Product Hunt] NVIDIA Open Computer Agent (NOCA) — Open-source foundation framework for computer-use agents"
+      verdict: "屏蔽 (痛点 2 / 付费 1 / 信息差 1)"
+      why: "大厂底层开源基础设施，非独立开发者可切入的微商机。"
+    - signal: "[China V2EX 分享创造 | replies=42] 写了一个自动抢 12306 高铁票和监控学校教务处成绩的小脚本"
+      verdict: "屏蔽 (痛点 3 / 付费 1 / 信息差 1)"
+      why: "强绑定中国本土封闭系统且无合规海外商业化空间，无法中转外。"
+    - signal: "[China 少数派] 2026 年度桌面理线与人体工学椅选购指南"
+      verdict: "屏蔽 (痛点 1 / 付费 1 / 信息差 1)"
+      why: "纯硬件消费种草文章，与 AI 应用/微 SaaS 套利无关。"
