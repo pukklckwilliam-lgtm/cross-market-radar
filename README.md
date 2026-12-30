@@ -11,9 +11,10 @@
 - **双高信噪比数据源（零 Key 也能跑）**
   - `scrapers/product_hunt.py`：优先使用 Product Hunt GraphQL API v2 获取精准投票数与主题；未配置 Token 时自动降级到公开 Atom Feed。
   - `scrapers/reddit_painpoints.py`：针对 `r/SaaS`、`r/Entrepreneur`、`r/apps` 抓取包含 `"alternative"`、`"too expensive"`、`"is there an app"` 的高赞吐槽帖；支持 OAuth API → Public JSON → RSS 三级容错降级。
-- **OpenAI 兼容大模型评估与严格 Schema 校验**
-  - `analyzer/llm_evaluator.py`：支持 OpenAI、DeepSeek、OpenRouter、Moonshot (Kimi)、阿里云百炼等所有 OpenAI 兼容接口。
-  - 先进行 URL + 标题相似度确定性去重，再由 LLM 语义合并与结构化评分，通过 Pydantic 严格保障输出字段：`project_name`、`source_market`、`monetization_model`（订阅 / 积分包）、`core_pain_point`、`arbitrage_direction`（中转外 / 外转中）、`mvp_difficulty`（1-5 分）、`credit_pack_idea`。
+- **三层防噪音守门人（Gatekeeper）与严格 Schema 校验**
+  - [criteria.yaml](criteria.yaml)：集中管理硬阈值、Reddit 软广正则黑名单与 Few-Shot 正反样本，无需改代码即可按你的商业眼光调优。
+  - `analyzer/llm_evaluator.py`：支持 OpenAI、DeepSeek、OpenRouter、Moonshot (Kimi)、阿里云百炼等所有 OpenAI 兼容接口。执行 **零 Token 规则预拦截（屏蔽明显自推软广/招聘水帖） → LLM 黑名单一票否决与 3 维打分（痛点烈度 / 付费证据 / 信息差，允许返回空列表绝不凑数） → Python 代码硬阈值截断**，并把被屏蔽条目写入 `data/rejected/YYYY-MM-DD.json` 供抽检。
+  - 通过 Pydantic 严格保障输出字段：`project_name`、`source_market`、`monetization_model`（订阅 / 积分包）、`core_pain_point`、`arbitrage_direction`（中转外 / 外转中）、`mvp_difficulty`（1-5 分）、`credit_pack_idea` 及 `scorecard`。
 - **零构建极简静态看板**
   - `web/` 基于纯 HTML + Tailwind CSS CDN + 原生 JS，直接读取 `data/latest.json` 与 `data/index.json`。
   - 支持按 **套利方向**、**MVP 难度**、**变现模式**、**历史日期** 与 **关键词** 实时筛选，零配置部署到 GitHub Pages 或 Vercel。
@@ -43,13 +44,15 @@ cross-market-radar/
 │   └── webhook.py               # 飞书 / Discord / Telegram 每日简报推送
 ├── data/
 │   ├── raw/                     # 按日期保存原始抓取数据 (YYYY-MM-DD.json)
+│   ├── rejected/                # 按日期保存被拦截噪音及理由 (YYYY-MM-DD.json，方便抽检调优)
 │   ├── YYYY-MM-DD.json          # 每日结构化商机 JSON
 │   ├── YYYY-MM-DD.md            # 每日可读 Markdown 报告
 │   ├── latest.json              # 最新一期数据（供前端看板直接读取）
 │   └── index.json               # 历史报告日期索引
 ├── web/
-│   ├── index.html               # 极简静态看板页面
+│   ├── index.html               # 极简静态看板页面（含质量分展示与噪音抽检面板）
 │   └── app.js                   # 筛选、排序与卡片渲染逻辑
+├── criteria.yaml                # 质量阈值、软广黑名单与 Few-Shot 正反样本配置
 ├── config.py                    # 统一环境变量配置加载器
 ├── main.py                      # 全流程 CLI 入口
 ├── index.html                   # 根路径自动跳转至 /web/（适配 GitHub Pages / Vercel）

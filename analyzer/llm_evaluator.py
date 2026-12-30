@@ -1,14 +1,14 @@
-"""OpenAI-compatible LLM deduplication & cross-market arbitrage evaluator.
+"""OpenAI-compatible LLM deduplication, noise gatekeeper, & arbitrage evaluator.
 
-Takes raw signals from multiple scrapers, deduplicates overlapping items, and
-evaluates each opportunity into a strict JSON schema covering:
-- project_name
-- source_market
-- monetization_model ("订阅" | "积分包")
-- core_pain_point
-- arbitrage_direction ("中转外" | "外转中")
-- mvp_difficulty (1..5)
-- credit_pack_idea
+Implements a 3-layer signal-vs-noise architecture:
+1. Deterministic rule pre-filter & deduplication (zero tokens): drops duplicate URLs/titles,
+   obvious Reddit self-promotion posts, and hiring/megathread noise.
+2. Structured LLM evaluation with explicit veto rules & few-shot examples from criteria.yaml:
+   scores every candidate on pain_intensity (1-5), wtp_score (1-5), arbitrage_edge (1-5),
+   and flags self-promotion. Explicitly permits returning an empty list (never pads).
+3. Code-enforced hard threshold cutoff: Python enforces thresholds from criteria.yaml
+   (min per-dimension scores, min total score, max MVP difficulty, self-promo veto) and
+   records every blocked item into a rejected audit trail for continuous tuning.
 """
 
 from __future__ import annotations
@@ -16,24 +16,140 @@ from __future__ import annotations
 import json
 import logging
 import re
+from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from difflib import SequenceMatcher
+from pathlib import Path
 from typing import Any, Literal
 from urllib.parse import urlparse
 
+import yaml
 from openai import OpenAI
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from scrapers.base import RawSignal
 
 logger = logging.getLogger(__name__)
 
 
+@dataclass
+class GatekeeperCriteria:
+    """Runtime criteria loaded from criteria.yaml (with safe built-in defaults)."""
+
+    reject_self_promotion: bool = True
+    min_pain_intensity: int = 3
+    min_wtp_score: int = 3
+    min_arbitrage_edge: int = 3
+    min_total_score: int = 10
+    max_mvp_difficulty: int = 4
+
+    reddit_self_promo_patterns: list[str] = field(
+        default_factory=lambda: [
+            r"\bi built\b",
+            r"\bwe built\b",
+            r"\bi made an? (app|tool|saas|platform)\b",
+            r"\bjust launched\b",
+            r"\bcheck out (my|our)\b",
+            r"\broast my (landing page|saas|app|startup)\b",
+            r"\blooking for beta testers\b",
+        ]
+    )
+    global_noise_patterns: list[str] = field(
+        default_factory=lambda: [
+            r"\[hiring\]",
+            r"\bfor hire\b",
+            r"\bweekly (self-?promotion|thread|megathread)\b",
+        ]
+    )
+    hard_reject_rules: list[str] = field(
+        default_factory=lambda: [
+            "软广与自推帖：发帖人明显在推销自己开发的产品或贴导流链接。",
+            "纯白嫖无付费场景：只找 100% 免费工具，无竞品或价格痛点。",
+            "行业新闻与宏大水帖：大厂新闻、趋势感慨、创业鸡汤。",
+            "超纲重资产项目：重硬件、强金融/医疗牌照或重双边网络效应。",
+            "无差异化通用套壳：普通 ChatGPT 聊天套壳或泛用待办工具。",
+        ]
+    )
+    few_shot_keep: list[dict[str, str]] = field(default_factory=list)
+    few_shot_reject: list[dict[str, str]] = field(default_factory=list)
+
+
+def load_gatekeeper_criteria(criteria_path: Path | None = None) -> GatekeeperCriteria:
+    """Load gatekeeper thresholds, pre-filter patterns, and few-shot rules from YAML."""
+    defaults = GatekeeperCriteria()
+    if not criteria_path or not criteria_path.exists():
+        return defaults
+
+    try:
+        raw = yaml.safe_load(criteria_path.read_text(encoding="utf-8")) or {}
+    except Exception as exc:  # noqa: BLE001
+        logger.warning("[Gatekeeper] Failed to parse %s (%s); using defaults.", criteria_path, exc)
+        return defaults
+
+    thresholds = raw.get("thresholds") or {}
+    pre_filter = raw.get("pre_filter") or {}
+    few_shot = raw.get("few_shot_examples") or {}
+
+    return GatekeeperCriteria(
+        reject_self_promotion=bool(
+            thresholds.get("reject_self_promotion", defaults.reject_self_promotion)
+        ),
+        min_pain_intensity=int(
+            thresholds.get("min_pain_intensity", defaults.min_pain_intensity)
+        ),
+        min_wtp_score=int(thresholds.get("min_wtp_score", defaults.min_wtp_score)),
+        min_arbitrage_edge=int(
+            thresholds.get("min_arbitrage_edge", defaults.min_arbitrage_edge)
+        ),
+        min_total_score=int(thresholds.get("min_total_score", defaults.min_total_score)),
+        max_mvp_difficulty=int(
+            thresholds.get("max_mvp_difficulty", defaults.max_mvp_difficulty)
+        ),
+        reddit_self_promo_patterns=list(
+            pre_filter.get("reddit_self_promo_patterns")
+            or defaults.reddit_self_promo_patterns
+        ),
+        global_noise_patterns=list(
+            pre_filter.get("global_noise_patterns") or defaults.global_noise_patterns
+        ),
+        hard_reject_rules=list(raw.get("hard_reject_rules") or defaults.hard_reject_rules),
+        few_shot_keep=list(few_shot.get("keep") or []),
+        few_shot_reject=list(few_shot.get("reject") or []),
+    )
+
+
+class SignalScorecard(BaseModel):
+    """Multi-dimensional quality scorecard used for deterministic code-level cutoffs."""
+
+    pain_intensity: int = Field(..., ge=1, le=5, description="痛点烈度 (1-5)")
+    wtp_score: int = Field(..., ge=1, le=5, description="付费意愿与价格证据 (1-5)")
+    arbitrage_edge: int = Field(..., ge=1, le=5, description="中外跨市场信息差 (1-5)")
+    total_score: int = Field(default=0, ge=3, le=15, description="三项总分 (3-15)")
+    is_self_promotion: bool = Field(default=False, description="是否疑似软广/自推帖")
+    verdict_reason: str = Field(default="", description="评分或拦截依据")
+
+    @field_validator("pain_intensity", "wtp_score", "arbitrage_edge", mode="before")
+    @classmethod
+    def _clamp_1_5(cls, value: Any) -> int:
+        try:
+            num = int(round(float(value)))
+        except (TypeError, ValueError):
+            num = 1
+        return max(1, min(5, num))
+
+    @model_validator(mode="after")
+    def _compute_total(self) -> SignalScorecard:
+        self.total_score = self.pain_intensity + self.wtp_score + self.arbitrage_edge
+        return self
+
+
 class ArbitrageOpportunity(BaseModel):
     """Strict output schema for a single cross-market arbitrage opportunity."""
 
     project_name: str = Field(..., min_length=1, description="项目或商机名称")
-    source_market: str = Field(..., min_length=1, description="原始来源市场，如 海外 Product Hunt / Reddit r/SaaS / 中国本土")
+    source_market: str = Field(
+        ..., min_length=1, description="原始来源市场，如 海外 Product Hunt / 海外 Reddit r/SaaS"
+    )
     monetization_model: Literal["订阅", "积分包"] = Field(
         ..., description="原始或最适配的变现模式：订阅 或 积分包"
     )
@@ -41,12 +157,17 @@ class ArbitrageOpportunity(BaseModel):
     arbitrage_direction: Literal["中转外", "外转中"] = Field(
         ..., description="套利方向：中转外 或 外转中"
     )
-    mvp_difficulty: int = Field(..., ge=1, le=5, description="独立开发者 MVP 复刻难度（1=最简单，5=最难）")
+    mvp_difficulty: int = Field(
+        ..., ge=1, le=5, description="独立开发者 MVP 复刻难度（1=最简单，5=最难）"
+    )
     credit_pack_idea: str = Field(
         ..., min_length=1, description="如何改造成按量付费 / Token 积分包变现的具体建议"
     )
 
-    # Auxiliary metadata for dashboard rendering & traceability
+    # Quality gatekeeper scorecard & auxiliary metadata
+    scorecard: SignalScorecard | None = Field(
+        default=None, description="3维质量打分与防噪音校验结果"
+    )
     source_platform: str = Field(default="unknown", description="采集平台标识")
     source_url: str = Field(default="", description="原始链接")
     signal_score: int = Field(default=0, ge=0, description="原始票数/点赞数")
@@ -57,7 +178,10 @@ class ArbitrageOpportunity(BaseModel):
     @classmethod
     def _normalize_monetization(cls, value: Any) -> str:
         text = str(value or "").strip().lower()
-        if any(token in text for token in ("积分", "credit", "token", "payg", "按量", "按次", "一次性")):
+        if any(
+            token in text
+            for token in ("积分", "credit", "token", "payg", "按量", "按次", "一次性")
+        ):
             return "积分包"
         return "订阅"
 
@@ -65,7 +189,10 @@ class ArbitrageOpportunity(BaseModel):
     @classmethod
     def _normalize_direction(cls, value: Any) -> str:
         text = str(value or "").strip().lower()
-        if any(token in text for token in ("中转外", "出海", "cn2global", "cn->global", "china to")):
+        if any(
+            token in text
+            for token in ("中转外", "出海", "cn2global", "cn->global", "china to")
+        ):
             return "中转外"
         return "外转中"
 
@@ -88,6 +215,20 @@ class ArbitrageOpportunity(BaseModel):
         return []
 
 
+class RejectedSignal(BaseModel):
+    """Audit record for a signal filtered out as noise."""
+
+    title: str
+    source_platform: str = "unknown"
+    source_market: str = ""
+    source_url: str = ""
+    signal_score: int = 0
+    stage: Literal["rule_prefilter", "llm_gatekeeper", "code_threshold"]
+    reject_reason: str
+    is_self_promotion: bool = False
+    scorecard: SignalScorecard | None = None
+
+
 class DailyReportPayload(BaseModel):
     """Top-level daily JSON file saved under data/YYYY-MM-DD.json."""
 
@@ -95,49 +236,100 @@ class DailyReportPayload(BaseModel):
     generated_at: str
     model: str
     total_raw_signals: int
+    total_rejected: int = 0
     total_opportunities: int
+    filter_stats: dict[str, int] = Field(default_factory=dict)
     summary: str = ""
     opportunities: list[ArbitrageOpportunity] = Field(default_factory=list)
 
 
-SYSTEM_PROMPT = """你是一位资深的「中外 AI 应用与微商机跨市场套利」独立产品顾问，专门帮助独立开发者和小团队发掘中美/中外市场之间的信息差、价格差与商业模式套利机会。
+def build_system_prompt(criteria: GatekeeperCriteria) -> str:
+    """Dynamically construct the strict gatekeeper + evaluator prompt from criteria.yaml."""
+    veto_bullets = "\n".join(f"  - {rule}" for rule in criteria.hard_reject_rules)
 
-你的任务：
-1. 阅读来自 Product Hunt（海外热门 AI/工具）和 Reddit（r/SaaS, r/Entrepreneur, r/apps 等高赞吐槽帖）的原始信号。
-2. 剔除纯水帖、无商业价值的新闻、泛泛而谈的讨论，并将语义重复或指向同一类工具的信号合并去重。
-3. 从中提炼出最具实操价值的跨市场微商机，并严格按照指定 JSON 格式输出（全部使用简体中文描述，专有名词可保留英文）。
+    keep_block = ""
+    if criteria.few_shot_keep:
+        lines = []
+        for idx, ex in enumerate(criteria.few_shot_keep, start=1):
+            lines.append(
+                f"  [正例 {idx}] 信号: {ex.get('signal', '')}\n"
+                f"           判定: {ex.get('verdict', '')} | 原因: {ex.get('why', '')}"
+            )
+        keep_block = "\n".join(lines)
 
-评估原则：
-- **外转中**：海外已验证付费意愿但国内缺少顺手、低门槛、支持微信/支付宝或本地化场景的平替工具（例如海外高价月订阅 SaaS，国内用户更偏好免登录/微信小程序/一次性积分包）。
-- **中转外**：国内已经卷到极致的成熟 AI 玩法、垂直效率工具或低成本工作流，适合包装成英文独立站/Chrome 插件/轻量微 SaaS 收割海外高客单价市场（尤其是 Reddit 用户正在吐槽现有竞品 "too expensive" 的场景）。
-- **credit_pack_idea**：必须给出具体、可落地的「Token 积分包 / 按次计费」改造方案（例如：定价梯度、单次消耗锚点、如何规避订阅疲劳、如何提高首单转化率），避免空话。
-- **mvp_difficulty**（1~5 整数）：
-  - 1 = 周末 2 天即可上线（纯 Prompt/现成 API 封装 + 轻量前端）
-  - 2 = 1 周内上线（简单工作流 + 支付 + 积分体系）
-  - 3 = 2~3 周上线（需要多步管线、插件形态或特定数据源集成）
-  - 4 = 1 个月以上（较重工程/音视频处理/复杂编辑器）
-  - 5 = 高壁垒（重基础设施、强双边网络效应或合规壁垒）
+    reject_block = ""
+    if criteria.few_shot_reject:
+        lines = []
+        for idx, ex in enumerate(criteria.few_shot_reject, start=1):
+            lines.append(
+                f"  [反例 {idx}] 信号: {ex.get('signal', '')}\n"
+                f"           判定: {ex.get('verdict', '')} | 原因: {ex.get('why', '')}"
+            )
+        reject_block = "\n".join(lines)
 
-严格输出一个合法的 JSON 对象，结构如下，不要输出任何额外说明或 Markdown 代码块：
-{
-  "summary": "用 2-3 句话概括今日跨市场套利核心趋势与最值得动手的 1 个方向",
+    few_shot_section = ""
+    if keep_block or reject_block:
+        few_shot_section = (
+            "\n参考正反例（请严格对齐以下筛选尺度）：\n"
+            f"{keep_block}\n{reject_block}\n"
+        )
+
+    return f"""你是一位极其严格、宁缺毋滥的「中外 AI 应用与微商机跨市场套利」守门人兼独立产品顾问。
+
+你的核心职责有两步：
+【第一步：严格去噪与一票否决（Gatekeeper）】
+对输入的原始信号进行语义合并去重，并剔除一切噪音。**如果没有合格商机，请直接返回空的 "opportunities": []，绝对不要为了凑数而把水帖包装成伪商机！**
+命中以下任意一条必须直接归入 rejected 数组：
+{veto_bullets}
+
+【第二步：3 维量化打分 + 深度拆解】
+对每一条通过一票否决的候选信号，客观给出 1~5 分的三维打分（不要虚高打分，普通信号应给 2~3 分）：
+- pain_intensity (1-5)：痛点烈度。1-2=顺嘴一问/痒点；3=明显不便；4-5=高频刚需/直接省钱省时。
+- wtp_score (1-5)：付费证据。1-2=无付费线索或想白嫖；3=潜在付费意愿；4-5=明确提及付费竞品、具体月费价格或愿意付费换平替。
+- arbitrage_edge (1-5)：中外跨市场信息差。1-2=两边都已卷成红海；3=有本地化/体验差；4-5=存在显著定价差、支付差或 AI 成本套利空间。
+- is_self_promotion (true/false)：该 Reddit 帖子是否疑似作者自推软广（Product Hunt 榜单条目正常为 false）。
+
+只有三项均 >= {criteria.min_pain_intensity}/{criteria.min_wtp_score}/{criteria.min_arbitrage_edge} 且总分 >= {criteria.min_total_score}/15、MVP 难度 <= {criteria.max_mvp_difficulty} 的高价值商机才应放入 opportunities；其余全部放入 rejected 并说明一句话 reject_reason。
+{few_shot_section}
+输出语言：全部使用简体中文（专有名词可保留英文）。
+严格输出一个合法 JSON 对象，不要输出任何额外说明或 Markdown 代码块：
+{{
+  "summary": "用 2-3 句话概括今日真正有价值的套利趋势；若今日无合格商机请如实说明",
   "opportunities": [
-    {
-      "project_name": "项目或商机名称（简洁有力）",
+    {{
+      "project_name": "项目或商机名称",
       "source_market": "原始来源市场，例如：海外 Product Hunt / 海外 Reddit r/SaaS",
       "monetization_model": "订阅 或 积分包（只能二选一）",
       "core_pain_point": "核心痛点与用户吐槽点（60~140字）",
       "arbitrage_direction": "外转中 或 中转外（只能二选一）",
       "mvp_difficulty": 2,
       "credit_pack_idea": "具体的 Token 积分包改造与定价建议（60~150字）",
+      "scorecard": {{
+        "pain_intensity": 4,
+        "wtp_score": 5,
+        "arbitrage_edge": 4,
+        "is_self_promotion": false,
+        "verdict_reason": "一句话说明为什么高分通过"
+      }},
       "source_platform": "product_hunt 或 reddit_painpoints",
       "source_url": "对应的原始链接（必须来自输入信号）",
       "signal_score": 120,
       "tags": ["AI工具", "SaaS平替", "积分制"],
       "why_now": "一句话点破跨市场套利机会所在"
-    }
+    }}
+  ],
+  "rejected": [
+    {{
+      "title": "被拦截信号的原标题",
+      "source_platform": "product_hunt 或 reddit_painpoints",
+      "source_market": "原始来源市场",
+      "source_url": "原始链接",
+      "signal_score": 20,
+      "is_self_promotion": true,
+      "reject_reason": "一句话说明拦截原因（如：Reddit 自推软广 / 纯白嫖无付费意愿 / 行业新闻水帖）"
+    }}
   ]
-}
+}}
 """
 
 
@@ -170,6 +362,120 @@ def deduplicate_raw_signals(signals: list[RawSignal]) -> list[RawSignal]:
         kept.append(item)
 
     return kept
+
+
+def apply_rule_prefilter(
+    signals: list[RawSignal], criteria: GatekeeperCriteria
+) -> tuple[list[RawSignal], list[RejectedSignal]]:
+    """Zero-token deterministic filter for obvious Reddit self-promo and spam posts."""
+    kept: list[RawSignal] = []
+    rejected: list[RejectedSignal] = []
+
+    reddit_patterns = [
+        re.compile(pat, re.IGNORECASE) for pat in criteria.reddit_self_promo_patterns
+    ]
+    global_patterns = [
+        re.compile(pat, re.IGNORECASE) for pat in criteria.global_noise_patterns
+    ]
+
+    for item in signals:
+        haystack = f"{item.title}\n{item.description[:500]}"
+
+        matched_global = next((p.pattern for p in global_patterns if p.search(haystack)), None)
+        if matched_global:
+            rejected.append(
+                RejectedSignal(
+                    title=item.title,
+                    source_platform=item.source,
+                    source_market=item.source_market,
+                    source_url=item.url,
+                    signal_score=item.score,
+                    stage="rule_prefilter",
+                    is_self_promotion=False,
+                    reject_reason=f"命中全局噪音规则 ({matched_global})",
+                )
+            )
+            continue
+
+        if item.source == "reddit_painpoints" and criteria.reject_self_promotion:
+            matched_promo = next(
+                (p.pattern for p in reddit_patterns if p.search(haystack)), None
+            )
+            if matched_promo:
+                rejected.append(
+                    RejectedSignal(
+                        title=item.title,
+                        source_platform=item.source,
+                        source_market=item.source_market,
+                        source_url=item.url,
+                        signal_score=item.score,
+                        stage="rule_prefilter",
+                        is_self_promotion=True,
+                        reject_reason=f"疑似 Reddit 自推软广，规则预拦截 ({matched_promo})",
+                    )
+                )
+                continue
+
+        kept.append(item)
+
+    return kept, rejected
+
+
+def enforce_code_thresholds(
+    opportunities: list[ArbitrageOpportunity],
+    criteria: GatekeeperCriteria,
+) -> tuple[list[ArbitrageOpportunity], list[RejectedSignal]]:
+    """Deterministic Python cutoff enforcing criteria.yaml regardless of LLM leniency."""
+    passed: list[ArbitrageOpportunity] = []
+    blocked: list[RejectedSignal] = []
+
+    for opp in opportunities:
+        reasons: list[str] = []
+        sc = opp.scorecard
+
+        if sc is not None:
+            if criteria.reject_self_promotion and sc.is_self_promotion:
+                reasons.append("LLM 标记为软广/自推帖 (一票否决)")
+            if sc.pain_intensity < criteria.min_pain_intensity:
+                reasons.append(
+                    f"痛点烈度 {sc.pain_intensity} < 最低阈值 {criteria.min_pain_intensity}"
+                )
+            if sc.wtp_score < criteria.min_wtp_score:
+                reasons.append(
+                    f"付费证据 {sc.wtp_score} < 最低阈值 {criteria.min_wtp_score}"
+                )
+            if sc.arbitrage_edge < criteria.min_arbitrage_edge:
+                reasons.append(
+                    f"跨市场信息差 {sc.arbitrage_edge} < 最低阈值 {criteria.min_arbitrage_edge}"
+                )
+            if sc.total_score < criteria.min_total_score:
+                reasons.append(
+                    f"三维总分 {sc.total_score}/15 < 最低线 {criteria.min_total_score}/15"
+                )
+
+        if opp.mvp_difficulty > criteria.max_mvp_difficulty:
+            reasons.append(
+                f"MVP 难度 {opp.mvp_difficulty}/5 超出独立开发者上限 {criteria.max_mvp_difficulty}/5"
+            )
+
+        if reasons:
+            blocked.append(
+                RejectedSignal(
+                    title=opp.project_name,
+                    source_platform=opp.source_platform,
+                    source_market=opp.source_market,
+                    source_url=opp.source_url,
+                    signal_score=opp.signal_score,
+                    stage="code_threshold",
+                    is_self_promotion=bool(sc.is_self_promotion) if sc else False,
+                    reject_reason="；".join(reasons),
+                    scorecard=sc,
+                )
+            )
+        else:
+            passed.append(opp)
+
+    return passed, blocked
 
 
 def _extract_json_object(raw_text: str) -> dict[str, Any]:
@@ -208,37 +514,58 @@ class LLMEvaluator:
         model: str = "gpt-4o-mini",
         timeout_seconds: int = 90,
         max_opportunities: int = 15,
+        criteria: GatekeeperCriteria | None = None,
     ) -> None:
         self.api_key = api_key.strip()
         self.base_url = base_url.strip() or "https://api.openai.com/v1"
         self.model = model.strip() or "gpt-4o-mini"
         self.timeout_seconds = timeout_seconds
         self.max_opportunities = max(1, max_opportunities)
+        self.criteria = criteria or GatekeeperCriteria()
 
     def evaluate(
         self,
         signals: list[RawSignal],
         report_date: str,
         batch_size: int = 25,
-    ) -> DailyReportPayload:
-        """Deduplicate and evaluate raw signals into a validated DailyReportPayload."""
+    ) -> tuple[DailyReportPayload, list[RejectedSignal]]:
+        """Deduplicate, gatekeep, and evaluate raw signals into report + rejected audit log."""
         if not self.api_key:
             raise ValueError(
                 "LLM_API_KEY is missing. Please set LLM_API_KEY in .env or GitHub Secrets."
             )
 
         deduped = deduplicate_raw_signals(signals)
-        if not deduped:
-            logger.warning("[Analyzer] No signals available for LLM evaluation.")
-            return DailyReportPayload(
+        dedup_dropped = len(signals) - len(deduped)
+
+        prefiltered, rule_rejected = apply_rule_prefilter(deduped, self.criteria)
+        logger.info(
+            "[Gatekeeper] Raw=%d -> Deduped=%d -> After rule pre-filter=%d (blocked %d).",
+            len(signals),
+            len(deduped),
+            len(prefiltered),
+            len(rule_rejected),
+        )
+
+        if not prefiltered:
+            logger.warning("[Analyzer] No signals left after rule pre-filtering.")
+            report = DailyReportPayload(
                 date=report_date,
                 generated_at=datetime.now(timezone.utc).isoformat(),
                 model=self.model,
-                total_raw_signals=0,
+                total_raw_signals=len(signals),
+                total_rejected=len(rule_rejected),
                 total_opportunities=0,
-                summary="今日未采集到有效原始信号，请检查数据源配置或网络状态。",
+                filter_stats={
+                    "dedup_dropped": dedup_dropped,
+                    "rule_prefilter_rejected": len(rule_rejected),
+                    "llm_gatekeeper_rejected": 0,
+                    "code_threshold_rejected": 0,
+                },
+                summary="今日原始信号均未通过前置去噪门槛，宁缺毋滥，暂不输出商机。",
                 opportunities=[],
             )
+            return report, rule_rejected
 
         client = OpenAI(
             api_key=self.api_key,
@@ -246,53 +573,80 @@ class LLMEvaluator:
             timeout=self.timeout_seconds,
         )
 
-        all_opportunities: list[ArbitrageOpportunity] = []
+        system_prompt = build_system_prompt(self.criteria)
+        raw_opportunities: list[ArbitrageOpportunity] = []
+        llm_rejected: list[RejectedSignal] = []
         summaries: list[str] = []
 
-        # Cap input volume to top signals to control token cost and keep quality high
-        capped_signals = deduped[: batch_size * 2]
+        capped_signals = prefiltered[: batch_size * 2]
         for start in range(0, len(capped_signals), batch_size):
             chunk = capped_signals[start : start + batch_size]
-            chunk_summary, chunk_opps = self._evaluate_chunk(client, chunk)
+            chunk_summary, chunk_opps, chunk_rej = self._evaluate_chunk(
+                client, system_prompt, chunk
+            )
             if chunk_summary:
                 summaries.append(chunk_summary)
-            all_opportunities.extend(chunk_opps)
+            raw_opportunities.extend(chunk_opps)
+            llm_rejected.extend(chunk_rej)
 
-        # Final deduplication across batches by project_name / source_url
+        # Deterministic Python threshold enforcement (code has final veto!)
+        threshold_passed, code_rejected = enforce_code_thresholds(
+            raw_opportunities, self.criteria
+        )
+
+        # Final deduplication across batches
         final_opps: list[ArbitrageOpportunity] = []
         seen_keys: set[str] = set()
-        for opp in all_opportunities:
+        for opp in threshold_passed:
             key = _normalize_url(opp.source_url) or opp.project_name.lower().strip()
             if key in seen_keys:
                 continue
-            if any(_title_similar(opp.project_name, kept.project_name, 0.8) for kept in final_opps):
+            if any(
+                _title_similar(opp.project_name, kept.project_name, 0.8)
+                for kept in final_opps
+            ):
                 continue
             seen_keys.add(key)
             final_opps.append(opp)
 
-        # Sort by easiest MVP first, then highest original signal score
-        final_opps.sort(key=lambda item: (item.mvp_difficulty, -item.signal_score))
+        # Sort by highest quality score first, then lowest MVP difficulty, then original score
+        final_opps.sort(
+            key=lambda item: (
+                -(item.scorecard.total_score if item.scorecard else 0),
+                item.mvp_difficulty,
+                -item.signal_score,
+            )
+        )
         final_opps = final_opps[: self.max_opportunities]
 
-        return DailyReportPayload(
+        all_rejected = rule_rejected + llm_rejected + code_rejected
+        report = DailyReportPayload(
             date=report_date,
             generated_at=datetime.now(timezone.utc).isoformat(),
             model=self.model,
             total_raw_signals=len(signals),
+            total_rejected=len(all_rejected),
             total_opportunities=len(final_opps),
+            filter_stats={
+                "dedup_dropped": dedup_dropped,
+                "rule_prefilter_rejected": len(rule_rejected),
+                "llm_gatekeeper_rejected": len(llm_rejected),
+                "code_threshold_rejected": len(code_rejected),
+            },
             summary=" ".join(summaries).strip(),
             opportunities=final_opps,
         )
+        return report, all_rejected
 
     def _evaluate_chunk(
-        self, client: OpenAI, chunk: list[RawSignal]
-    ) -> tuple[str, list[ArbitrageOpportunity]]:
+        self, client: OpenAI, system_prompt: str, chunk: list[RawSignal]
+    ) -> tuple[str, list[ArbitrageOpportunity], list[RejectedSignal]]:
         compact_inputs = [
             {
                 "source_platform": s.source,
                 "source_market": s.source_market,
                 "title": s.title,
-                "description": s.description[:500],
+                "description": s.description[:550],
                 "url": s.url,
                 "score": s.score,
                 "comments": s.comments_count,
@@ -302,37 +656,61 @@ class LLMEvaluator:
         ]
 
         user_prompt = (
-            f"以下是今日采集到的 {len(compact_inputs)} 条原始市场信号。"
-            f"请去重并筛选出最多 {self.max_opportunities} 条最有跨市场套利潜力的商机，"
-            f"严格返回 JSON：\n\n"
+            f"以下是通过前置规则预筛的 {len(compact_inputs)} 条市场信号。"
+            f"请严格执行一票否决与三维打分：高质量商机放入 opportunities（最多 {self.max_opportunities} 条，允许为空），"
+            f"噪音与不达标条目放入 rejected 并给出 reject_reason：\n\n"
             f"{json.dumps(compact_inputs, ensure_ascii=False, indent=2)}"
         )
 
-        raw_content = self._call_chat_completion(client, user_prompt)
+        raw_content = self._call_chat_completion(client, system_prompt, user_prompt)
         parsed = _extract_json_object(raw_content)
 
         summary = str(parsed.get("summary") or "").strip()
-        raw_opps = parsed.get("opportunities") or []
-        validated: list[ArbitrageOpportunity] = []
+        validated_opps: list[ArbitrageOpportunity] = []
+        validated_rejected: list[RejectedSignal] = []
 
-        for item in raw_opps:
+        for item in parsed.get("opportunities") or []:
             if not isinstance(item, dict):
                 continue
             try:
-                validated.append(ArbitrageOpportunity.model_validate(item))
+                validated_opps.append(ArbitrageOpportunity.model_validate(item))
             except Exception as exc:  # noqa: BLE001
                 logger.warning("[Analyzer] Skipped invalid opportunity payload: %s", exc)
 
-        logger.info(
-            "[Analyzer] Chunk evaluated: %d raw signals -> %d validated opportunities.",
-            len(chunk),
-            len(validated),
-        )
-        return summary, validated
+        for item in parsed.get("rejected") or []:
+            if not isinstance(item, dict):
+                continue
+            try:
+                validated_rejected.append(
+                    RejectedSignal(
+                        title=str(item.get("title") or "未命名信号"),
+                        source_platform=str(item.get("source_platform") or "unknown"),
+                        source_market=str(item.get("source_market") or ""),
+                        source_url=str(item.get("source_url") or ""),
+                        signal_score=int(item.get("signal_score") or 0),
+                        stage="llm_gatekeeper",
+                        is_self_promotion=bool(item.get("is_self_promotion", False)),
+                        reject_reason=str(
+                            item.get("reject_reason") or "未通过 LLM 质量筛选"
+                        ),
+                    )
+                )
+            except Exception as exc:  # noqa: BLE001
+                logger.warning("[Analyzer] Skipped invalid rejected payload: %s", exc)
 
-    def _call_chat_completion(self, client: OpenAI, user_prompt: str) -> str:
+        logger.info(
+            "[Analyzer] Chunk evaluated: %d signals -> %d candidates, %d LLM-rejected.",
+            len(chunk),
+            len(validated_opps),
+            len(validated_rejected),
+        )
+        return summary, validated_opps, validated_rejected
+
+    def _call_chat_completion(
+        self, client: OpenAI, system_prompt: str, user_prompt: str
+    ) -> str:
         messages = [
-            {"role": "system", "content": SYSTEM_PROMPT},
+            {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_prompt},
         ]
 
@@ -340,11 +718,10 @@ class LLMEvaluator:
             response = client.chat.completions.create(
                 model=self.model,
                 messages=messages,
-                temperature=0.3,
+                temperature=0.2,
                 response_format={"type": "json_object"},
             )
         except Exception as exc:  # noqa: BLE001
-            # Some OpenAI-compatible gateways reject response_format=json_object
             logger.warning(
                 "[Analyzer] response_format=json_object failed (%s); retrying without it.",
                 exc,
@@ -352,7 +729,7 @@ class LLMEvaluator:
             response = client.chat.completions.create(
                 model=self.model,
                 messages=messages,
-                temperature=0.3,
+                temperature=0.2,
             )
 
         content = response.choices[0].message.content or ""

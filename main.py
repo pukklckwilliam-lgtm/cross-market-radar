@@ -1,10 +1,10 @@
 """Main CLI entrypoint for Cross-Market Radar daily pipeline.
 
 Usage examples:
-    python main.py                        # Full run: scrape -> LLM evaluate -> save -> notify
+    python main.py                        # Full run: scrape -> gatekeep & LLM evaluate -> save -> notify
     python main.py --skip-notify          # Run without sending webhooks
     python main.py --skip-scrape --date 2026-12-29  # Re-evaluate existing raw data
-    python main.py --dry-run              # Offline pipeline check using mock evaluator
+    python main.py --dry-run              # Offline pipeline check using rule prefilter + mock evaluator
 """
 
 from __future__ import annotations
@@ -18,10 +18,19 @@ from pathlib import Path
 from analyzer.llm_evaluator import (
     ArbitrageOpportunity,
     DailyReportPayload,
+    GatekeeperCriteria,
     LLMEvaluator,
+    RejectedSignal,
+    SignalScorecard,
+    apply_rule_prefilter,
     deduplicate_raw_signals,
+    load_gatekeeper_criteria,
 )
-from analyzer.report_generator import save_daily_outputs, save_raw_signals
+from analyzer.report_generator import (
+    save_daily_outputs,
+    save_raw_signals,
+    save_rejected_signals,
+)
 from config import Settings, load_settings
 from notifier.webhook import dispatch_notifications
 from scrapers.base import RawSignal
@@ -75,12 +84,17 @@ def load_raw_signals(raw_path: Path) -> list[RawSignal]:
 
 
 def build_dry_run_report(
-    signals: list[RawSignal], report_date: str
-) -> DailyReportPayload:
-    """Create a schema-valid report without hitting an external LLM API."""
+    signals: list[RawSignal],
+    report_date: str,
+    criteria: GatekeeperCriteria | None = None,
+) -> tuple[DailyReportPayload, list[RejectedSignal]]:
+    """Create a schema-valid report & rejected log without hitting an external LLM API."""
+    active_criteria = criteria or GatekeeperCriteria()
     deduped = deduplicate_raw_signals(signals)
+    prefiltered, rule_rejected = apply_rule_prefilter(deduped, active_criteria)
+
     opportunities: list[ArbitrageOpportunity] = []
-    for item in deduped[:5]:
+    for item in prefiltered[:5]:
         direction = "中转外" if item.source == "reddit_painpoints" else "外转中"
         opportunities.append(
             ArbitrageOpportunity(
@@ -94,6 +108,13 @@ def build_dry_run_report(
                     "将原按月订阅改为按次/按量 Token 积分包（如 $9 / 100 积分永久有效），"
                     "降低尝鲜门槛并配合新用户免费体验额度提升转化。"
                 ),
+                scorecard=SignalScorecard(
+                    pain_intensity=4,
+                    wtp_score=4,
+                    arbitrage_edge=4,
+                    is_self_promotion=False,
+                    verdict_reason="Dry-run 示例评分，填入 LLM_API_KEY 后将输出真实三维评估。",
+                ),
                 source_platform=item.source,
                 source_url=item.url,
                 signal_score=item.score,
@@ -102,15 +123,23 @@ def build_dry_run_report(
             )
         )
 
-    return DailyReportPayload(
+    report = DailyReportPayload(
         date=report_date,
         generated_at=datetime.now(timezone.utc).isoformat(),
         model="dry-run-local",
         total_raw_signals=len(signals),
+        total_rejected=len(rule_rejected),
         total_opportunities=len(opportunities),
-        summary="本次为 --dry-run 本地连通性测试输出，用于验证数据结构、报告生成与前端渲染。",
+        filter_stats={
+            "dedup_dropped": len(signals) - len(deduped),
+            "rule_prefilter_rejected": len(rule_rejected),
+            "llm_gatekeeper_rejected": 0,
+            "code_threshold_rejected": 0,
+        },
+        summary="本次为 --dry-run 本地连通性测试输出，用于验证规则预拦截、数据结构、报告生成与前端渲染。",
         opportunities=opportunities,
     )
+    return report, rule_rejected
 
 
 def parse_args() -> argparse.Namespace:
@@ -148,6 +177,7 @@ def parse_args() -> argparse.Namespace:
 def main() -> None:
     args = parse_args()
     settings = load_settings()
+    criteria = load_gatekeeper_criteria(settings.criteria_path)
     report_date: str = args.date
     raw_path = settings.raw_data_dir / f"{report_date}.json"
 
@@ -164,13 +194,13 @@ def main() -> None:
         saved_raw = save_raw_signals(signals, report_date, settings.raw_data_dir)
         logger.info("[Step 1/4] Saved %d raw signals to %s", len(signals), saved_raw)
 
-    # Step 2: Deduplicate & evaluate with LLM (or dry-run)
+    # Step 2: Deduplicate, gatekeep & evaluate with LLM (or dry-run)
     if args.dry_run:
         logger.info("[Step 2/4] Running in --dry-run mode (no LLM API call).")
-        report = build_dry_run_report(signals, report_date)
+        report, rejected = build_dry_run_report(signals, report_date, criteria=criteria)
     else:
         logger.info(
-            "[Step 2/4] Evaluating %d raw signals with %s (%s)...",
+            "[Step 2/4] Gatekeeping & evaluating %d raw signals with %s (%s)...",
             len(signals),
             settings.llm_model,
             settings.llm_base_url,
@@ -181,19 +211,25 @@ def main() -> None:
             model=settings.llm_model,
             timeout_seconds=settings.llm_timeout_seconds,
             max_opportunities=settings.llm_max_opportunities,
+            criteria=criteria,
         )
-        report = evaluator.evaluate(signals, report_date=report_date)
+        report, rejected = evaluator.evaluate(signals, report_date=report_date)
 
-    # Step 3: Save JSON, Markdown, latest.json, and index.json
+    # Step 3: Save JSON, Markdown, latest.json, index.json, and rejected audit log
     json_path, md_path, latest_path, index_path = save_daily_outputs(
         report, settings.data_dir
     )
+    rejected_path = save_rejected_signals(
+        rejected, report_date, settings.rejected_data_dir
+    )
     logger.info(
-        "[Step 3/4] Outputs written:\n  - %s\n  - %s\n  - %s\n  - %s",
+        "[Step 3/4] Outputs written:\n  - %s\n  - %s\n  - %s\n  - %s\n  - %s (%d rejected)",
         json_path,
         md_path,
         latest_path,
         index_path,
+        rejected_path,
+        len(rejected),
     )
 
     # Step 4: Webhook notifications
@@ -204,8 +240,9 @@ def main() -> None:
         logger.info("[Step 4/4] Notifications dispatched: %s", sent or "none")
 
     logger.info(
-        "=== Done! Generated %d arbitrage opportunities for %s ===",
+        "=== Done! Generated %d opportunities (blocked %d noise signals) for %s ===",
         report.total_opportunities,
+        report.total_rejected,
         report_date,
     )
 

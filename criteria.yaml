@@ -1,0 +1,63 @@
+# ==============================================================================
+# Cross-Market Radar — 商机质量评分标准与噪音屏蔽配置 (Gatekeeper Criteria)
+# 你可以随时修改这里的阈值、黑名单关键词和正反样本，无需改动 Python 代码。
+# ==============================================================================
+
+# 1. Python 代码层硬阈值（即使 LLM 放行，不达标也会被代码强行拦截）
+thresholds:
+  reject_self_promotion: true   # 命中软广/自推直接一票否决
+  min_pain_intensity: 3         # 痛点烈度最低分 (1-5)
+  min_wtp_score: 3              # 付费意愿/价格证据最低分 (1-5)
+  min_arbitrage_edge: 3         # 中外跨市场信息差最低分 (1-5)
+  min_total_score: 10           # 三项总分最低线 (满分 15)
+  max_mvp_difficulty: 4         # 超过此难度的重资产项目直接过滤 (1-5)
+
+# 2. 零 Token 规则预过滤（在调用 LLM 前直接拦截明显噪音，节省 API 费用）
+pre_filter:
+  # 仅作用于 Reddit 痛点源（Product Hunt 本身就是发布页，不适用自推拦截）
+  reddit_self_promo_patterns:
+    - '\bi built\b'
+    - '\bwe built\b'
+    - '\bi made an? (app|tool|saas|platform)\b'
+    - '\bjust launched\b'
+    - '\bcheck out (my|our)\b'
+    - '\broast my (landing page|saas|app|startup)\b'
+    - '\blooking for beta testers\b'
+    - '\bfeedback on my (app|tool|saas|product)\b'
+    - '\bsharing my (project|saas|tool)\b'
+    - '\bpromo code\b'
+  # 明显与微商机无关的招聘/求职/纯讨论帖
+  global_noise_patterns:
+    - '\[hiring\]'
+    - '\bfor hire\b'
+    - '\bweekly (self-?promotion|thread|megathread)\b'
+    - '\bmonthly (share your|promo)\b'
+
+# 3. 注入 LLM Prompt 的硬性一票否决清单
+hard_reject_rules:
+  - "软广与自推帖：发帖人明显在推销自己开发的产品、求试用或贴自己产品的导流链接（Reddit 尤为常见）。"
+  - "纯白嫖无付费场景：用户明确表示只找 100% 免费开源工具，且没有任何现有付费竞品或预算痛点。"
+  - "行业新闻与宏大水帖：大厂融资新闻、行业趋势感慨（如 'AI will kill SaaS'）、创业鸡汤或泛泛的增长提问。"
+  - "超纲重资产项目：依赖强硬件供应链、强金融/医疗牌照、或重双边网络效应，独立开发者无法在 1 个月内做出 MVP。"
+  - "无差异化通用套壳：市面上已极度内卷的通用 ChatGPT 聊天套壳、普通提示词合集或通用待办清单。"
+
+# 4. Few-Shot 正反例（用于对齐大模型与你的商业审美；跑一周后可把真实案例替换进来）
+few_shot_examples:
+  keep:
+    - signal: "[Reddit r/SaaS | score=146] DocuSign and PandaDoc are way too expensive ($35/seat/mo) for a 2-person agency sending 8 contracts a month — any simple alternative?"
+      verdict: "保留 (总分 13/15：痛点 4 / 付费证据 5 / 信息差 4，is_self_promotion=false)"
+      why: "明确点出高价竞品与月费锚点，低频刚需场景极适合用「按份计费积分包」做中转外微 SaaS。"
+    - signal: "[Product Hunt | votes=295] PageRoast — AI Landing Page Conversion Auditor ($29/mo) for Indie Makers"
+      verdict: "保留 (总分 12/15：痛点 4 / 付费证据 4 / 信息差 4，is_self_promotion=false)"
+      why: "海外高票验证需求，MVP 仅需截图+多模态诊断，极适合「外转中」做微信扫码 19.9 元/5 次积分包。"
+
+  reject:
+    - signal: "[Reddit r/SaaS | score=28] Existing CRM tools were too expensive so I built my own AI CRM — check out my link and roast my landing page!"
+      verdict: "屏蔽 (is_self_promotion=true)"
+      why: "伪装成吐槽的典型 Reddit 自推软广贴，并非真实买方需求信号。"
+    - signal: "[Reddit r/Entrepreneur | score=210] Hot take: 90% of AI wrappers will die in 2026 because OpenAI will eat them all."
+      verdict: "屏蔽 (痛点 1 / 付费证据 1 / 信息差 1)"
+      why: "纯情绪化行业观点水帖，无具体产品痛点与可落地切入点。"
+    - signal: "[Reddit r/apps | score=45] Is there an app that is 100% free with no ads to track my daily water intake?"
+      verdict: "屏蔽 (痛点 2 / 付费证据 1 / 信息差 1)"
+      why: "强白嫖诉求、零付费意愿且属于极度红海的通用工具，无套利空间。"

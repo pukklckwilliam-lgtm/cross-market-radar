@@ -37,6 +37,8 @@ class Settings:
     base_dir: Path = BASE_DIR
     data_dir: Path = field(default_factory=lambda: BASE_DIR / "data")
     raw_data_dir: Path = field(default_factory=lambda: BASE_DIR / "data" / "raw")
+    rejected_data_dir: Path = field(default_factory=lambda: BASE_DIR / "data" / "rejected")
+    criteria_path: Path = field(default_factory=lambda: BASE_DIR / "criteria.yaml")
 
     # LLM (OpenAI-compatible)
     llm_api_key: str = field(default_factory=lambda: os.getenv("LLM_API_KEY", "").strip())

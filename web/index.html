@@ -55,7 +55,7 @@
           中外 AI 应用与微商机跨市场套利雷达
         </h1>
         <p class="mt-1 text-sm text-slate-400">
-          每日自动抓取海外 Product Hunt 与 Reddit 高赞痛点，通过 LLM 提炼「外转中 / 中转外」与 Token 积分包变现机会。
+          规则预拦截 + 三维质量打分 + 代码硬阈值截断，自动提炼「外转中 / 中转外」与 Token 积分包变现机会。
         </p>
       </div>
 
@@ -83,7 +83,7 @@
     </header>
 
     <!-- KPI Stats -->
-    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-6">
+    <section class="grid grid-cols-2 lg:grid-cols-5 gap-3 sm:gap-4 mt-6">
       <div class="glass-card rounded-xl border border-slate-800/90 p-4">
         <div class="text-xs text-slate-400">精选商机数</div>
         <div class="mt-1 flex items-baseline gap-2">
@@ -92,17 +92,47 @@
         </div>
       </div>
       <div class="glass-card rounded-xl border border-slate-800/90 p-4">
-        <div class="text-xs text-slate-400">外转中（海外验证 → 国内平替）</div>
+        <div class="text-xs text-slate-400">外转中（海外 → 国内）</div>
         <div id="stat-in" class="mt-1 text-2xl font-bold text-sky-400">-</div>
       </div>
       <div class="glass-card rounded-xl border border-slate-800/90 p-4">
-        <div class="text-xs text-slate-400">中转外（国内效率 → 出海收割）</div>
+        <div class="text-xs text-slate-400">中转外（国内 → 出海）</div>
         <div id="stat-out" class="mt-1 text-2xl font-bold text-emerald-400">-</div>
       </div>
       <div class="glass-card rounded-xl border border-slate-800/90 p-4">
         <div class="text-xs text-slate-400">极速 MVP（难度 ≤ 2）</div>
         <div id="stat-easy" class="mt-1 text-2xl font-bold text-amber-400">-</div>
       </div>
+      <button
+        id="toggle-rejected-btn"
+        type="button"
+        class="glass-card rounded-xl border border-slate-800/90 hover:border-rose-500/45 p-4 text-left transition col-span-2 lg:col-span-1"
+      >
+        <div class="flex items-center justify-between text-xs text-slate-400">
+          <span>已屏蔽噪音</span>
+          <span id="toggle-rejected-label" class="text-rose-400">抽检 ▾</span>
+        </div>
+        <div class="mt-1 flex items-baseline gap-2">
+          <span id="stat-rejected" class="text-2xl font-bold text-rose-400">-</span>
+          <span class="text-xs text-slate-500">点击查看拦截原因</span>
+        </div>
+      </button>
+    </section>
+
+    <!-- Rejected Noise Audit Panel (Collapsible) -->
+    <section
+      id="rejected-panel"
+      class="hidden mt-4 rounded-xl border border-rose-500/25 bg-rose-950/15 p-4"
+    >
+      <div class="flex items-center justify-between gap-2 pb-3 border-b border-rose-500/20">
+        <div>
+          <h2 class="text-sm font-semibold text-rose-300">🛡️ 噪音拦截审计日志 (Gatekeeper Audit)</h2>
+          <p class="text-xs text-slate-400 mt-0.5">
+            抽检被规则预拦截、LLM 守门人或代码硬阈值屏蔽的条目；如发现误杀或漏网，可直接调整仓库根目录的 <code class="text-rose-300">criteria.yaml</code>。
+          </p>
+        </div>
+      </div>
+      <div id="rejected-list" class="mt-3 space-y-2 text-xs"></div>
     </section>
 
     <!-- Daily Summary Banner -->
@@ -163,6 +193,7 @@
           id="sort-select"
           class="rounded-lg bg-slate-950/80 border border-slate-700/80 px-3 py-2 text-xs text-slate-200 focus:outline-none focus:border-sky-500"
         >
+          <option value="quality_desc">排序：质量总分由高到低</option>
           <option value="difficulty_asc">排序：MVP 难度由低到高</option>
           <option value="difficulty_desc">排序：MVP 难度由高到低</option>
           <option value="score_desc">排序：原始热度由高到低</option>
@@ -178,7 +209,7 @@
 
     <!-- Footer -->
     <footer class="mt-12 pt-6 border-t border-slate-800/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-500">
-      <div>Cross-Market Radar · Powered by Python + OpenAI-compatible LLM + GitHub Actions</div>
+      <div>Cross-Market Radar · Powered by Python + Gatekeeper Criteria + OpenAI-compatible LLM + GitHub Actions</div>
       <div id="meta-info">模型：- | 更新时间：-</div>
     </footer>
   </div>

@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-29",
+  "count": 3,
+  "rejected": [
+    {
+      "title": "Existing CRM tools were too expensive so I built my own AI CRM — check out my link and roast my landing page!",
+      "source_platform": "reddit_painpoints",
+      "source_market": "Overseas (Reddit r/SaaS)",
+      "source_url": "https://www.reddit.com/r/SaaS/",
+      "signal_score": 28,
+      "stage": "rule_prefilter",
+      "reject_reason": "疑似 Reddit 自推软广，规则预拦截 (\\bi built\\b)",
+      "is_self_promotion": true,
+      "scorecard": null
+    },
+    {
+      "title": "Hot take: 90% of AI wrappers will die in 2026 because foundation models will eat them all",
+      "source_platform": "reddit_painpoints",
+      "source_market": "Overseas (Reddit r/Entrepreneur)",
+      "source_url": "https://www.reddit.com/r/Entrepreneur/",
+      "signal_score": 210,
+      "stage": "llm_gatekeeper",
+      "reject_reason": "纯情绪化行业观点水帖，无具体产品痛点与可落地切入点",
+      "is_self_promotion": false,
+      "scorecard": null
+    },
+    {
+      "title": "Is there an app that is 100% free with no ads to remind me to drink water?",
+      "source_platform": "reddit_painpoints",
+      "source_market": "Overseas (Reddit r/apps)",
+      "source_url": "https://www.reddit.com/r/apps/",
+      "signal_score": 45,
+      "stage": "code_threshold",
+      "reject_reason": "付费证据 1 < 最低阈值 3；跨市场信息差 1 < 最低阈值 3；三维总分 4/15 < 最低线 10/15",
+      "is_self_promotion": false,
+      "scorecard": {
+        "pain_intensity": 2,
+        "wtp_score": 1,
+        "arbitrage_edge": 1,
+        "total_score": 4,
+        "is_self_promotion": false,
+        "verdict_reason": "强白嫖诉求、零付费意愿且属于极度红海的通用提醒工具"
+      }
+    }
+  ]
+}

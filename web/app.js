@@ -1,14 +1,22 @@
 (() => {
   const DATA_BASE_CANDIDATES = ['../data', './data', '/data'];
 
+  const STAGE_LABELS = {
+    rule_prefilter: '规则预拦截',
+    llm_gatekeeper: 'LLM 守门人',
+    code_threshold: '代码硬阈值',
+  };
+
   const state = {
     dataBase: '../data',
     report: null,
+    rejectedItems: [],
+    rejectedExpanded: false,
     direction: 'ALL',
     difficulty: 'ALL',
     monetization: 'ALL',
     search: '',
-    sortBy: 'difficulty_asc',
+    sortBy: 'quality_desc',
   };
 
   const els = {
@@ -19,6 +27,11 @@
     statIn: document.getElementById('stat-in'),
     statOut: document.getElementById('stat-out'),
     statEasy: document.getElementById('stat-easy'),
+    statRejected: document.getElementById('stat-rejected'),
+    toggleRejectedBtn: document.getElementById('toggle-rejected-btn'),
+    toggleRejectedLabel: document.getElementById('toggle-rejected-label'),
+    rejectedPanel: document.getElementById('rejected-panel'),
+    rejectedList: document.getElementById('rejected-list'),
     summaryBanner: document.getElementById('summary-banner'),
     summaryText: document.getElementById('summary-text'),
     cardsGrid: document.getElementById('cards-grid'),
@@ -69,13 +82,35 @@
 
     const bars = Array.from({ length: 5 }, (_, idx) => {
       const filled = idx < num;
-      return `<span class="h-1.5 w-3.5 rounded-full ${filled ? colorClass : 'bg-slate-700'}"></span>`;
+      return `<span class="h-1.5 w-3 rounded-full ${filled ? colorClass : 'bg-slate-700'}"></span>`;
     }).join('');
 
     return `
       <div class="flex items-center gap-1.5" title="MVP 复刻难度：${num}/5">
         <div class="flex items-center gap-0.5">${bars}</div>
-        <span class="text-xs font-semibold text-slate-300">${num}/5</span>
+        <span class="text-xs font-semibold text-slate-300">难度 ${num}/5</span>
+      </div>
+    `;
+  }
+
+  function renderScorecardBar(sc) {
+    if (!sc) return '';
+    const total = Number(sc.total_score || (sc.pain_intensity + sc.wtp_score + sc.arbitrage_edge));
+    const badgeColor =
+      total >= 13
+        ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/40'
+        : total >= 11
+        ? 'bg-sky-500/20 text-sky-300 border-sky-500/40'
+        : 'bg-slate-800 text-slate-300 border-slate-700';
+
+    return `
+      <div class="mt-3 flex flex-wrap items-center justify-between gap-2 rounded-lg bg-slate-950/70 border border-slate-800/90 px-3 py-2 text-[11px]">
+        <span class="px-2 py-0.5 rounded-md font-semibold border ${badgeColor}">质量分 ${total}/15</span>
+        <div class="flex items-center gap-2.5 text-slate-400">
+          <span>痛点 <strong class="text-slate-200">${Number(sc.pain_intensity)}</strong></span>
+          <span>付费 <strong class="text-slate-200">${Number(sc.wtp_score)}</strong></span>
+          <span>信息差 <strong class="text-slate-200">${Number(sc.arbitrage_edge)}</strong></span>
+        </div>
       </div>
     `;
   }
@@ -131,6 +166,8 @@
             }
           </div>
 
+          ${renderScorecardBar(opp.scorecard)}
+
           ${
             opp.why_now
               ? `<p class="mt-3 text-xs text-sky-300/90 bg-sky-500/10 border border-sky-500/20 rounded-lg px-3 py-2 leading-relaxed">⚡ ${escapeHtml(opp.why_now)}</p>`
@@ -167,17 +204,58 @@
     `;
   }
 
+  function renderRejectedPanel() {
+    if (!state.rejectedItems || state.rejectedItems.length === 0) {
+      els.rejectedList.innerHTML =
+        '<div class="text-slate-400 py-2">该日期暂无被拦截噪音记录。</div>';
+      return;
+    }
+
+    els.rejectedList.innerHTML = state.rejectedItems
+      .map((item) => {
+        const stageLabel = STAGE_LABELS[item.stage] || item.stage || '守门拦截';
+        const promoTag = item.is_self_promotion
+          ? '<span class="px-1.5 py-0.5 rounded bg-rose-500/25 text-rose-200 border border-rose-500/40">软广/自推</span>'
+          : '';
+        const safeUrl =
+          item.source_url && /^https?:\/\//i.test(item.source_url) ? item.source_url : '';
+        return `
+          <div class="rounded-lg bg-slate-950/75 border border-slate-800/90 px-3.5 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="space-y-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-slate-800 text-slate-300 border border-slate-700">${escapeHtml(stageLabel)}</span>
+                ${promoTag}
+                <span class="font-medium text-slate-200">${escapeHtml(item.title)}</span>
+              </div>
+              <div class="text-rose-300/90">拦截原因：${escapeHtml(item.reject_reason)}</div>
+            </div>
+            ${
+              safeUrl
+                ? `<a href="${escapeHtml(safeUrl)}" target="_blank" rel="noopener noreferrer" class="text-slate-400 hover:text-sky-300 shrink-0">查看原帖 ↗</a>`
+                : ''
+            }
+          </div>
+        `;
+      })
+      .join('');
+  }
+
   function updateStats(report) {
     const items = report.opportunities || [];
     const inCount = items.filter((i) => i.arbitrage_direction === '外转中').length;
     const outCount = items.filter((i) => i.arbitrage_direction === '中转外').length;
     const easyCount = items.filter((i) => Number(i.mvp_difficulty) <= 2).length;
+    const rejectedCount =
+      typeof report.total_rejected === 'number'
+        ? report.total_rejected
+        : state.rejectedItems.length;
 
     els.statTotal.textContent = String(items.length);
     els.statRaw.textContent = `原始信号 ${report.total_raw_signals ?? '-'}`;
     els.statIn.textContent = String(inCount);
     els.statOut.textContent = String(outCount);
     els.statEasy.textContent = String(easyCount);
+    els.statRejected.textContent = String(rejectedCount);
 
     if (report.summary) {
       els.summaryText.textContent = report.summary;
@@ -234,11 +312,16 @@
     });
 
     filtered.sort((a, b) => {
+      const qa = a.scorecard?.total_score ?? 0;
+      const qb = b.scorecard?.total_score ?? 0;
+      if (state.sortBy === 'quality_desc') {
+        return (qb - qa) || (a.mvp_difficulty - b.mvp_difficulty);
+      }
       if (state.sortBy === 'difficulty_asc') {
-        return (a.mvp_difficulty - b.mvp_difficulty) || ((b.signal_score || 0) - (a.signal_score || 0));
+        return (a.mvp_difficulty - b.mvp_difficulty) || (qb - qa);
       }
       if (state.sortBy === 'difficulty_desc') {
-        return (b.mvp_difficulty - a.mvp_difficulty) || ((b.signal_score || 0) - (a.signal_score || 0));
+        return (b.mvp_difficulty - a.mvp_difficulty) || (qb - qa);
       }
       return (b.signal_score || 0) - (a.signal_score || 0);
     });
@@ -263,6 +346,18 @@
     });
   }
 
+  async function loadRejectedForDate(reportDate) {
+    state.rejectedItems = [];
+    if (!reportDate) return;
+    try {
+      const payload = await fetchJsonWithFallback(`rejected/${reportDate}.json`);
+      state.rejectedItems = payload.rejected || [];
+    } catch {
+      state.rejectedItems = [];
+    }
+    renderRejectedPanel();
+  }
+
   async function loadReport(dateOrLatest) {
     els.statusBox.textContent = '正在加载雷达数据...';
     els.statusBox.classList.remove('hidden');
@@ -272,6 +367,7 @@
     try {
       const report = await fetchJsonWithFallback(filename);
       state.report = report;
+      await loadRejectedForDate(report.date);
       updateStats(report);
       applyFiltersAndRender();
     } catch (err) {
@@ -286,7 +382,6 @@
   }
 
   async function init() {
-    // Bind filter events
     els.dirButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
         state.direction = btn.dataset.direction;
@@ -330,7 +425,12 @@
       loadReport(e.target.value);
     });
 
-    // Load available dates manifest first
+    els.toggleRejectedBtn.addEventListener('click', () => {
+      state.rejectedExpanded = !state.rejectedExpanded;
+      els.rejectedPanel.classList.toggle('hidden', !state.rejectedExpanded);
+      els.toggleRejectedLabel.textContent = state.rejectedExpanded ? '收起 ▴' : '抽检 ▾';
+    });
+
     try {
       const manifest = await fetchJsonWithFallback('index.json');
       const dates = manifest.dates || [];
