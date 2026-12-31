@@ -1,0 +1,1192 @@
+{
+  "date": "2026-12-31",
+  "count": 67,
+  "signals": [
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "AI USB Hub",
+      "description": "Let your AI agent reboot one USB device at a time Link",
+      "url": "https://www.producthunt.com/products/ai-usb-hub",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-29T21:44:16-08:00",
+      "extra": {
+        "feed_rank": 2,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Anvil",
+      "description": "Train open models with Claude Code, Codex, or any agent Link",
+      "url": "https://www.producthunt.com/products/anvil-9",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-24T22:34:55-08:00",
+      "extra": {
+        "feed_rank": 3,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Tesser",
+      "description": "A cloud machine for every coding agent and worktree Link",
+      "url": "https://www.producthunt.com/products/tesser-2",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-29T13:38:16-08:00",
+      "extra": {
+        "feed_rank": 4,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Tencent Hy Hypa",
+      "description": "Coding-agent harnesses, adapted to control robots Link",
+      "url": "https://www.producthunt.com/products/hunyuan-a13b",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-28T05:25:05-08:00",
+      "extra": {
+        "feed_rank": 5,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "TapeREC - Cassette Memo",
+      "description": "A tactile analog cassette voice recorder for iPhone Link",
+      "url": "https://www.producthunt.com/products/taperec-cassette-memo",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-29T00:26:03-08:00",
+      "extra": {
+        "feed_rank": 7,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Ideogram Canvas",
+      "description": "Build reusable AI workflows for image, video and 3D Link",
+      "url": "https://www.producthunt.com/products/ideogram",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-29T01:56:25-08:00",
+      "extra": {
+        "feed_rank": 8,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "YapShelf",
+      "description": "Turn the AI chats you already have into a second brain Link",
+      "url": "https://www.producthunt.com/products/yapshelf",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-28T22:23:27-08:00",
+      "extra": {
+        "feed_rank": 10,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Remote for Aware Sessions",
+      "description": "Share a live coding agent session with a link Link",
+      "url": "https://www.producthunt.com/products/aware-10",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-29T00:24:10-08:00",
+      "extra": {
+        "feed_rank": 11,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "GitHub Copilot Automations for JetBrains",
+      "description": "Schedule recurring AI coding tasks in JetBrains IDEs Link",
+      "url": "https://www.producthunt.com/products/github-copilot",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-28T23:13:40-08:00",
+      "extra": {
+        "feed_rank": 12,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Fumadocs Factory",
+      "description": "Keep docs correct as code changes Link",
+      "url": "https://www.producthunt.com/products/fumadocs",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-23T04:59:34-08:00",
+      "extra": {
+        "feed_rank": 14,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "workflou",
+      "description": "AI wrote your app. Now see how it works. Link",
+      "url": "https://www.producthunt.com/products/workflou",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-29T13:55:23-08:00",
+      "extra": {
+        "feed_rank": 15,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "CPM-o Desktop",
+      "description": "Talk to your AI agent while it works Link",
+      "url": "https://www.producthunt.com/products/minicpm-4-0",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-29T18:56:05-08:00",
+      "extra": {
+        "feed_rank": 16,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Bloodmotion",
+      "description": "Open-source software to turn HTML to video without a browser Link",
+      "url": "https://www.producthunt.com/products/bloodmotion",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-29T13:35:14-08:00",
+      "extra": {
+        "feed_rank": 19,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "NVIDIA Open Computer Agent (NOCA)",
+      "description": "Open-source AI agent for secure computer automation Link",
+      "url": "https://www.producthunt.com/products/nvidia",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-28T20:33:00-08:00",
+      "extra": {
+        "feed_rank": 21,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Roque",
+      "description": "One workspace and shared memory for all your AI agents Link",
+      "url": "https://www.producthunt.com/products/roque",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-11T14:21:39-08:00",
+      "extra": {
+        "feed_rank": 29,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Neuralis",
+      "description": "Self-hosted AI operating system for your team and agents Link",
+      "url": "https://www.producthunt.com/products/neuralis",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-11-17T06:25:32-08:00",
+      "extra": {
+        "feed_rank": 30,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Poolside Desktop Assistant",
+      "description": "Run multiple coding agents on macOS Link",
+      "url": "https://www.producthunt.com/products/poolside",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-22T03:52:46-08:00",
+      "extra": {
+        "feed_rank": 31,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "MiniArtisan",
+      "description": "Design laser cut book nooks & wooden models Link",
+      "url": "https://www.producthunt.com/products/miniartisan",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-22T14:26:36-08:00",
+      "extra": {
+        "feed_rank": 33,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "ClipStyles",
+      "description": "The video editor for Claude that makes finished reels Link",
+      "url": "https://www.producthunt.com/products/clipstyles",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-28T03:22:24-08:00",
+      "extra": {
+        "feed_rank": 37,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "product_hunt",
+      "source_market": "Overseas (Product Hunt)",
+      "title": "Latte",
+      "description": "Queue up Claude Code, close your laptop, go to bed Link",
+      "url": "https://www.producthunt.com/products/latte",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [],
+      "created_at": "2026-12-28T06:51:36-08:00",
+      "extra": {
+        "feed_rank": 39,
+        "fetch_mode": "atom_feed"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Ask HN)",
+      "title": "Tell HN: Opus 5.5 refuses to work on any “biology-adjacent” code",
+      "description": "I'm a postdoc and work in biomedical research. Our group focuses on computational analysis of human blood cells and we routinely train deep learning models on our data. I've been using OpenAI and OpenCode for most of my code for some time now. Recently, we got a Claude For Science where scientific teams get a 100$ pro sub with a massive discount. It's a very good deal and it worked great for about two months. Many people in our institute signed up for the same package as well. The quality deteriorated massively couple days ago though. Opus 5.5 just refuses to touch any of my code with a stick. I only get a message saying the safeguards flagged my session and: > Details: [bio] There's no reason to flag the work from the biosafety perspective, of course. I'm simply analyzing steady-state data from healthy donors. I've also seen Opus 5.5 fail trying to research a grant proposal for me where",
+      "url": "https://news.ycombinator.com/item?id=50968353",
+      "score": 1894,
+      "comments_count": 564,
+      "tags": [
+        "ask_hn",
+        "is there a tool"
+      ],
+      "created_at": "2026-12-19T18:29:30Z",
+      "extra": {
+        "kind": "ask_hn",
+        "matched_query": "is there a tool",
+        "external_url": "",
+        "author": "f6v"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Ask HN)",
+      "title": "Tell HN: Claude is stopping my everything",
+      "description": "Claude has gotten out of control. I too am quitting it. As a user, and past investor I'm kind of aggravated by the track. I'm annoyed enough to now explore open weight models, which I wasn't doing earlier. I have a protocol that I've developed. I have a board that I've developed. Claude will no longer allow me, as the developer of my protocol to fuzz my protocol, my board, across all models. There's no reason that I should have to fight with tools to do basic things in nigh 2027. Share your frustrations, I need the cathartic release.",
+      "url": "https://news.ycombinator.com/item?id=51019938",
+      "score": 1651,
+      "comments_count": 750,
+      "tags": [
+        "ask_hn",
+        "is there a tool"
+      ],
+      "created_at": "2026-12-23T08:07:08Z",
+      "extra": {
+        "kind": "ask_hn",
+        "matched_query": "is there a tool",
+        "external_url": "",
+        "author": "cik"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Ask HN)",
+      "title": "Ask HN: Google disabled my company's billing mail out of the blue",
+      "description": "Hey, Long time lurker here. I simply don't know where to ask for advice. My company's billing email, where ALL subscriptions and bills land, got disabled out of the blue by google. I can't login because of the broken SMS loop so I can't appeal. Called google one from my recovery email and it didn't work. Already filed a BBB complaint but they give me copy paste answers to use the recovery tool. I cannot access multiple accounts that I accessed through oauth (foolish, I know, but I never expected a ban), can't cancel some very expensive subscription and can't receive any bills per mail. This account was subscribed to Gemini (google one or whatever they call it). Words can't describe in how difficult of a spot I'm now in. There are multiple accounts I can't reach, with subscriptions that keep charging me, etc. Does anyone have any advice? I'm honestly baffled that this is even possible and",
+      "url": "https://news.ycombinator.com/item?id=50936177",
+      "score": 780,
+      "comments_count": 326,
+      "tags": [
+        "ask_hn",
+        "too expensive"
+      ],
+      "created_at": "2026-12-17T14:24:41Z",
+      "extra": {
+        "kind": "ask_hn",
+        "matched_query": "too expensive",
+        "external_url": "",
+        "author": "natezwe"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Ask HN)",
+      "title": "Ask HN: Will \"AI Safety and Guardrails\" ultimately lead us to a dystopia?",
+      "description": "I suspect that within a decade or two, AI could very well become the primary interface we have with technology. All desktop programs, mobile apps, and most of the web will be subsumed by the direct use of AI for everything. AI will become the OS, and the OS will become an AI model that speaks machine language on one side and human language on the other side. It'll be more than just the everything app - there will no longer be any apps at all, let alone banking apps or chat apps. All your messages with your friends and family, and all your payments and banking, will be mediated through AI-as-the-interface. Pretty exciting to think of most layers of abstraction in software melting away, replaced by a single intelligent software layer operating in pure machine language - just think of the performance gains! But I can also see that the good intentions of \"AI safety\" could be paving the way t",
+      "url": "https://news.ycombinator.com/item?id=51020354",
+      "score": 541,
+      "comments_count": 444,
+      "tags": [
+        "ask_hn",
+        "is there a tool"
+      ],
+      "created_at": "2026-12-23T08:57:45Z",
+      "extra": {
+        "kind": "ask_hn",
+        "matched_query": "is there a tool",
+        "external_url": "",
+        "author": "fouc"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News)",
+      "title": "Simpler, Faster, Alternative to Nix",
+      "description": "Simpler, Faster, Alternative to Nix — https://namios.dev/#",
+      "url": "https://news.ycombinator.com/item?id=51060641",
+      "score": 369,
+      "comments_count": 211,
+      "tags": [
+        "story",
+        "alternative to"
+      ],
+      "created_at": "2026-12-26T13:08:10Z",
+      "extra": {
+        "kind": "story",
+        "matched_query": "alternative to",
+        "external_url": "https://namios.dev/#",
+        "author": "kunnbb"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Ask HN)",
+      "title": "Ask HN: So, where is all the improvement?",
+      "description": "Good coding AI has been around for a little more than a year. In my company, we've been using it day in day out since Claude code came out. We fixed a lot of bugs, refactored many processes, created a lot of new tools, redesigned a lot of old ones. Things have changed significantly for our users. So the question is: why is nothing else changing at all? In the wild, we mostly see things ported to Rust, and vibe coded games that really aren't that great. In the meantime, none of the products I use have changed at all. At best, there is a \"ask AI\" button that's been added, at worst, it's the same buggy app I've been using for years. I kind of get why my banking apps are still horrible, banks are very cautious because security is critical. But everything else? I can't come up with any big tech company product that has been significantly improved in the last year. I can think of a few reasons",
+      "url": "https://news.ycombinator.com/item?id=50993690",
+      "score": 329,
+      "comments_count": 427,
+      "tags": [
+        "ask_hn",
+        "is there a tool"
+      ],
+      "created_at": "2026-12-21T17:27:26Z",
+      "extra": {
+        "kind": "ask_hn",
+        "matched_query": "is there a tool",
+        "external_url": "",
+        "author": "d--b"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Ask HN)",
+      "title": "Tell HN: I am still not convinced",
+      "description": "I still don't think AI code output is that great. I don't think that humans can reason about all the code LLMs output. And I don't think that not knowing your codebase in any strong capacity is a sustainable solution for any business. I think we are still at a point where a lot of businesses have a core of engineers that have been around before AI got better (I think the middle of this past year) who have the mental models to keep things going. I also think there are many angry and insecure men out there who seem really get off on thinking AI will take away software engineering jobs. I still think the process matters, and this thinking we have now is the result of a decades long VC marketing campaign that made us believe the next Facebook is simply an idea away. Queue the oft linked \"No Silver Bullet\" essay. My prediction is that development will go back to a cursor-esque balance where p",
+      "url": "https://news.ycombinator.com/item?id=51092820",
+      "score": 308,
+      "comments_count": 271,
+      "tags": [
+        "ask_hn",
+        "is there a tool"
+      ],
+      "created_at": "2026-12-28T19:28:44Z",
+      "extra": {
+        "kind": "ask_hn",
+        "matched_query": "is there a tool",
+        "external_url": "",
+        "author": "Whazzzup"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News)",
+      "title": "Open-source ~30 MB Go alternative to OpenAI Skydive",
+      "description": "Open-source ~30 MB Go alternative to OpenAI Skydive — https://github.com/web-casa/divemakeup",
+      "url": "https://news.ycombinator.com/item?id=50947359",
+      "score": 302,
+      "comments_count": 129,
+      "tags": [
+        "story",
+        "alternative to"
+      ],
+      "created_at": "2026-12-18T05:30:04Z",
+      "extra": {
+        "kind": "story",
+        "matched_query": "alternative to",
+        "external_url": "https://github.com/web-casa/divemakeup",
+        "author": "bigwhite"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Show HN)",
+      "title": "Show HN: Kanti TTS – 254KB CPU-Only, Open-Source Neural TTS Model",
+      "description": "Kanti TTS is an open-source series of extremely small neural text-to-speech models that are optimized for clean and high quality speech of commonly used words. We are excited to launch preview of two of our models: Kanti Tiny (254 KB: 259,878 bytes) and Kanti Small (5.4 MB: 5,678,184 bytes, still in training and constantly improving. Free to try in the website and we will be launching it with open weights in the coming days.) The size includes the engine, dictionary and rules. Kanti models have no memory allocation, plain C99, 24 kHz output. You can try both models on our website (processes the audio on your own device, no telemetry). This release supports English text-to-speech application in one voice, and can be embedded and run literally anywhere (ESP32-C3, Raspberry Pi, Low-End Smartphones, Wearables, Toys, Browsers, Home Appliances, Alarms, Intercoms, Medical Devices etc). No GPU r",
+      "url": "https://news.ycombinator.com/item?id=51104266",
+      "score": 247,
+      "comments_count": 88,
+      "tags": [
+        "show_hn",
+        "tool"
+      ],
+      "created_at": "2026-12-29T14:34:56Z",
+      "extra": {
+        "kind": "show_hn",
+        "matched_query": "tool",
+        "external_url": "https://kantiai.com/",
+        "author": "saretup"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Show HN)",
+      "title": "Show HN: Trapman – Endless honeypot maze for AI attack agents like ARTEX",
+      "description": "So I looked at ARTEX and was shocked. I was thinking, what if I can build an infra world that unravels on the fly for attackers like ARTEX to keep them busy, slow them down and eat up all their tokens. So I built Trapman. Trapman is a very straight forward honeytrap+tarpit+maze. It waits for an attacker to visit and start exploring, then it will give it few bait, some hints of a password with old hash, or accidentally exposed email server or a database secret. The attacker will consume it and look for the next step, Trapman will simulate another subdomain and a server and let the attacker explore that. Trapman can spin up databases, email servers, bank logs, crypto wallets and many other “lucrative” endpoints attackers like ARTEX would love to explore and it can send the attacker in an endless rabbit hole. My last test showed ARTEX went through 1329 “servers” that did not exist, “cracked",
+      "url": "https://news.ycombinator.com/item?id=51102137",
+      "score": 191,
+      "comments_count": 52,
+      "tags": [
+        "show_hn",
+        "AI"
+      ],
+      "created_at": "2026-12-29T11:30:35Z",
+      "extra": {
+        "kind": "show_hn",
+        "matched_query": "AI",
+        "external_url": "https://github.com/colombo-77/trapman",
+        "author": "champike"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News)",
+      "title": "Bumbition – An alternative route to success in life",
+      "description": "Bumbition – An alternative route to success in life — https://www.noahpinion.blog/p/bumbition",
+      "url": "https://news.ycombinator.com/item?id=50932152",
+      "score": 171,
+      "comments_count": 93,
+      "tags": [
+        "story",
+        "alternative to"
+      ],
+      "created_at": "2026-12-17T07:21:02Z",
+      "extra": {
+        "kind": "story",
+        "matched_query": "alternative to",
+        "external_url": "https://www.noahpinion.blog/p/bumbition",
+        "author": "ls65536"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Show HN)",
+      "title": "Show HN: Open-source Pixel Art games harness",
+      "description": "visual reciepes, fast rust game engine, logic in lua, publish on click, plugin store, free, no-license model. The AI is instructed to label the game and check if the game is a clone and mark it. Clones are hidden on the community page. The idea is incentivize uniqueness.",
+      "url": "https://news.ycombinator.com/item?id=51048456",
+      "score": 103,
+      "comments_count": 61,
+      "tags": [
+        "show_hn",
+        "AI"
+      ],
+      "created_at": "2026-12-25T11:34:31Z",
+      "extra": {
+        "kind": "show_hn",
+        "matched_query": "AI",
+        "external_url": "https://pixelart.studio/",
+        "author": "legocoder"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Ask HN)",
+      "title": "Ask HN: Why Build a Software Factory?",
+      "description": "I've been a Software Developer for 25 years, mostly building CRUD apps. Because there's no market for selling software development anymore, my bosses are pushing me hard into consulting clients on building their own software factories instead. But I just don't see why anyone would want a software factory in the first place? I'm lucky to be able to also build internal tooling and just with 2-3 parallel Claude Code sessions, my colleagues and I can build SO much more in SO much less time. We're easily more productive by a factor of at least 10, while still maintaining a good grip of what the software Claude built actually does (without reviewing every line of code) and iteratively approach a goal. Why would anyone give up this rather balanced approach for a software factory which is 100x more productive, burns tokens like crazy, produces quite a lot of overhead, and in the end, nobody know",
+      "url": "https://news.ycombinator.com/item?id=51103021",
+      "score": 99,
+      "comments_count": 119,
+      "tags": [
+        "ask_hn",
+        "is there a tool"
+      ],
+      "created_at": "2026-12-29T13:01:28Z",
+      "extra": {
+        "kind": "ask_hn",
+        "matched_query": "is there a tool",
+        "external_url": "",
+        "author": "das_kraken"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Show HN)",
+      "title": "Show HN: Rejigged - New Designs from Technic sets you already own",
+      "description": "I'm a software engineer and (naturally) a huge LEGO fan. I've 3 Technic sets from years ago that I wanted to try and revive. With the release of Opus 5.6, I thought it's a perfect challenge to get it to generate a new design for me. I started with the Yellow Front Loader set I got when I was a kid. It took about 2 days of prompting to get it reliably generating designs that were checked and verified to work. At that point, I thought, could I combine my other 2 sets: Supercar + Off-roader. That produced an amazing combine harvester. I've made this available now as Rejigged. There a some free designs available there, feedback welcome.",
+      "url": "https://news.ycombinator.com/item?id=51051252",
+      "score": 96,
+      "comments_count": 27,
+      "tags": [
+        "show_hn",
+        "tool"
+      ],
+      "created_at": "2026-12-25T16:49:28Z",
+      "extra": {
+        "kind": "show_hn",
+        "matched_query": "tool",
+        "external_url": "https://rejigged.app/",
+        "author": "watersb1323"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Show HN)",
+      "title": "Show HN: Chorus Review – multimodal review to solve the code review bottleneck",
+      "description": "Hi HN - I'm Ariel, founder at Chorus I built Chorus Review because I was frustrated by the review experience on a team of engineers using AI tools. While we were able to build fast, large PRs became nearly impossible to review. We tried stacked PRs which helped some, but still lost a lot of the initial context and reasoning around changes. We also tried spec-driven development with specs posted alongside the PR, codemap tools like CodeRabbit, and AI summaries on all PRs. None were enough to solve the review bottleneck. I think the answer is multi-modal review at different levels of abstraction. Some changes require clicking around a live preview. Others require understanding an architecture diagram and reviewing a few key spec files. Still others require actually going through code walkthroughs and program structure changes. I also think verification (not the formal kind, but the \"show m",
+      "url": "https://news.ycombinator.com/item?id=51098368",
+      "score": 77,
+      "comments_count": 1,
+      "tags": [
+        "show_hn",
+        "AI"
+      ],
+      "created_at": "2026-12-29T03:15:26Z",
+      "extra": {
+        "kind": "show_hn",
+        "matched_query": "AI",
+        "external_url": "https://buildwithchorus.com/review",
+        "author": "arielr"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Ask HN)",
+      "title": "Doomerism is more exhausting than AI",
+      "description": "Over the last week the HN frontpage has been absolutely full to the brim with negativity. People mourning the perceived loss of their careers, people giving up on the things that have brought them happiness and satisfaction for decades, \"I'm exhausted\", \"I give up\", \"AI is the worst invention of mankind\", \"Open source is broken\", \"A funeral for coding\". It's endless, and it's endlessly depressing. I've been on this site for more than 17 years, and I've never seen such hopelessness. This should be the most exciting time to be a software developer. We have a new primitive in our toolbox, one that can and is fundamentally changing the world. Ideas that were completely out of reach are now accessible and the only limits are our imagination and our ability to care about what we produce. I do not buy into the narrative that AI will eat all our jobs. The job is changing, no doubt, but the deman",
+      "url": "https://news.ycombinator.com/item?id=51089986",
+      "score": 67,
+      "comments_count": 43,
+      "tags": [
+        "ask_hn",
+        "too expensive"
+      ],
+      "created_at": "2026-12-28T16:29:37Z",
+      "extra": {
+        "kind": "ask_hn",
+        "matched_query": "too expensive",
+        "external_url": "",
+        "author": "phpnode"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Ask HN)",
+      "title": "Ask HN: What skills do you want to develop or improve in 2027?",
+      "description": "Thread for 2026: https://news.ycombinator.com/item?id=46385197 Thread for 2025: https://news.ycombinator.com/item?id=42509408 Thread for 2024: https://news.ycombinator.com/item?id=38782613 Thread for 2023: https://news.ycombinator.com/item?id=33873800 Here are mine: Technical skills: - (ported over from last year) Create an e2e project that earns money as a side gig. It's time to put my product and technical knowledge to practice and actually build something people want. Now that AI agents are advanced, I can build more sophisticated work pipelines, letting me experiment with more ideas faster. - Tinker with cheap hardware products to improve practical aspects of my life. For example, forking the CrossPoint Reader firmware on an e-reader to show an up-to-date weather forecast, dashboards, calendar, etc. Claude is amazingly good at this. I was surprised to learn that CrossPoint does not s",
+      "url": "https://news.ycombinator.com/item?id=51067587",
+      "score": 64,
+      "comments_count": 76,
+      "tags": [
+        "ask_hn",
+        "looking for an app"
+      ],
+      "created_at": "2026-12-26T22:31:58Z",
+      "extra": {
+        "kind": "ask_hn",
+        "matched_query": "looking for an app",
+        "external_url": "",
+        "author": "meridion"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Show HN)",
+      "title": "Show HN: Strict – Peer-to-peer Mac screen sharing powered by Tailscale",
+      "description": "got tired of apple's native screen sharing and I already had a helper app I built for running local ci/cd over Tailscale so I added screen sharing to it. For context - I have a few Macs that I originally built strict to run CI on. ssh gets you pretty far until you inevitably need to dismiss a keychain prompt, notarize something, etc. I also have tried a lot of the other screenshare apps but I hated the subscriptions. so we added native p2p screen sharing to strict. - screen capture via screencapturekit - hw accelerated hevc via videotoolbox (h.264 fallback) - zero copy gpu decode via iosurface - streams directly over tailscale / wireguard - native macos shortcuts, clipboard, multi display, system audio, keep awake etc. - works standalone if you have no use for the github actions runner or computer use mcp. uses tailscale identity to auto approve connections between machines you own (othe",
+      "url": "https://news.ycombinator.com/item?id=51122864",
+      "score": 60,
+      "comments_count": 28,
+      "tags": [
+        "show_hn",
+        "AI"
+      ],
+      "created_at": "2026-12-30T19:16:35Z",
+      "extra": {
+        "kind": "show_hn",
+        "matched_query": "AI",
+        "external_url": "https://strict.ai/blog/peer-to-peer-mac-screen-sharing",
+        "author": "jjeremycai"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Ask HN)",
+      "title": "Ask HN: Who is still coding and why?",
+      "description": "It took me a looong time to get on the vibe-only bandwagon. But now I don't write code anymore. Is there anyone out there who has experienced agentic coding fully, but still writes code? Why?",
+      "url": "https://news.ycombinator.com/item?id=51005488",
+      "score": 49,
+      "comments_count": 82,
+      "tags": [
+        "ask_hn",
+        "is there a tool"
+      ],
+      "created_at": "2026-12-22T12:07:06Z",
+      "extra": {
+        "kind": "ask_hn",
+        "matched_query": "is there a tool",
+        "external_url": "",
+        "author": "erlich"
+      }
+    },
+    {
+      "source": "hacker_news",
+      "source_market": "Overseas (Hacker News Show HN)",
+      "title": "Show HN: Swift Native – iOS and Android apps in Swift with hot reload",
+      "description": "Small PoC of SwiftUI-like framework running on iOS and Android using Fabric, React Native's renderer, with Hot reload. Inspired from Blood Native, built by Claude Code. Not sure if it is worth it to push further in the current AI agent age. Probably a long way from SwiftUI feature parity.",
+      "url": "https://news.ycombinator.com/item?id=51049676",
+      "score": 45,
+      "comments_count": 14,
+      "tags": [
+        "show_hn",
+        "AI"
+      ],
+      "created_at": "2026-12-25T14:02:29Z",
+      "extra": {
+        "kind": "show_hn",
+        "matched_query": "AI",
+        "external_url": "https://github.com/cl3m/swift-native",
+        "author": "cl3m"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 奇思妙想)",
+      "title": "请教个关于草莓的问题",
+      "description": "坐标 010，最近超市、市场上卖草莓的开始多了起来。 印象中我老家的樱桃树下，夏天地上爬着它的蔓，剥开叶子摘下小小的一颗。草莓不是夏天水果吗？ 现在怎么夏天不咋卖了，都挪到冬天来了似的。 不知道大家所在的城市是不是也这样。 感觉像是人为控制的一样……",
+      "url": "https://www.v2ex.com/t/1266944",
+      "score": 37,
+      "comments_count": 37,
+      "tags": [
+        "CN本土",
+        "V2EX/ideas"
+      ],
+      "created_at": "2026-12-23T06:06:21+00:00",
+      "extra": {
+        "subsource": "v2ex_ideas",
+        "node": "ideas"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 奇思妙想)",
+      "title": "90 年老登程序员，有个产品想法未经市场检验，各位是否可给建议听听看？",
+      "description": "想法： 做一款 IM 原生 IM 常规哪种 a-b 一对一会话聊天，群聊。再接入企微搞个外挂之类的聚合到 IM 上，可以理解为一个客服可以聊 N 个企微账号，单聊、群聊、群发这种，当然企微常规功能都搞上。搞个 saas 产品，给位你们觉得这个想法会不会有用户买单？愿意倾听各位的见解。",
+      "url": "https://www.v2ex.com/t/1266045",
+      "score": 18,
+      "comments_count": 18,
+      "tags": [
+        "CN本土",
+        "V2EX/ideas"
+      ],
+      "created_at": "2026-12-20T06:08:36+00:00",
+      "extra": {
+        "subsource": "v2ex_ideas",
+        "node": "ideas"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 奇思妙想)",
+      "title": "我把街机包了个壳，可以在 iPad / iPhone 上玩",
+      "description": "截图在 1 楼",
+      "url": "https://www.v2ex.com/t/1265851",
+      "score": 11,
+      "comments_count": 11,
+      "tags": [
+        "CN本土",
+        "V2EX/ideas"
+      ],
+      "created_at": "2026-12-19T01:11:37+00:00",
+      "extra": {
+        "subsource": "v2ex_ideas",
+        "node": "ideas"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 奇思妙想)",
+      "title": "以后是否会出现 AI 编译器/解释器，可以直接把人类语言翻译为机器码？",
+      "description": "以后是否会出现 AI 编译器/解释器，可以直接把人类语言翻译为机器码？",
+      "url": "https://www.v2ex.com/t/1268366",
+      "score": 6,
+      "comments_count": 6,
+      "tags": [
+        "CN本土",
+        "V2EX/ideas"
+      ],
+      "created_at": "2026-12-29T01:38:35+00:00",
+      "extra": {
+        "subsource": "v2ex_ideas",
+        "node": "ideas"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 奇思妙想)",
+      "title": "分享一个(可能)市场需求量巨大且目前没什么人做的创业点子",
+      "description": "最近看到拓竹新出的 H3C，已经可以实现九色、多材料自动切换打印了，突然想到一件事。 现在个人创造者做软件有 AI，做机械结构有 3D 打印机 也有家用 CNC 了，做数字电路有可反复编程的 FPGA 单片机，就差一个足够好用的消费级家用 PCB 制造设备了。 希望有人成为 PCB 领域的拓竹，把制板、钻孔、贴片、焊接集成到一台桌面设备上，再配一个类似拓竹 AMS 的元器件自动供料系统。 导入电路板设计文件，几个小时之后就能拿到一块可以直接通电使用的成品电路板。 虽然现在网上下单已经很便宜了，但每次修改都要重新下单、等待生产和物流。如果能把硬件的试错周期从几天缩短到几个小时，意义就完全不同了。 到时候，个人创造者的技能树就基本点满了。",
+      "url": "https://www.v2ex.com/t/1265832",
+      "score": 6,
+      "comments_count": 6,
+      "tags": [
+        "CN本土",
+        "V2EX/ideas"
+      ],
+      "created_at": "2026-12-18T14:54:06+00:00",
+      "extra": {
+        "subsource": "v2ex_ideas",
+        "node": "ideas"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 奇思妙想)",
+      "title": "大睡完了，接着震惊瘫坐",
+      "description": "AI 这一轮简直太不讲武德了，以前技术进步好歹还可以渐变，现在搞不定的事情，真的只需要大睡一觉就完事了 等着 AI 搞发明进步，根本不需要人操心了，等着震惊瘫坐，给 AI 鼓掌就好了 看着 A\\把人类的书籍偷偷扫描后，然后直接销毁，感觉人类这点积累要被 AI 吃干抹净的 体力干不过工业革命，速度干不过光电互联网，智力干不过大模型 AI😔 想起杨超越的名言：干啥都不行",
+      "url": "https://www.v2ex.com/t/1267586",
+      "score": 5,
+      "comments_count": 5,
+      "tags": [
+        "CN本土",
+        "V2EX/ideas"
+      ],
+      "created_at": "2026-12-25T06:31:32+00:00",
+      "extra": {
+        "subsource": "v2ex_ideas",
+        "node": "ideas"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 奇思妙想)",
+      "title": "早上的一点奇怪想法。",
+      "description": "早上许愿式的在用 workbuddy 在黑群晖上部署杀广告软件，突然这个想法就跳了出来。很不成熟。 是否可以手机上装一个超级终端，然后手里 app 全部安装在 nas 服务器上了。我只要负责提要求，并审核相关付款要求。这样岂不是将手机的功能又还原成电话，短信加超级终端的简单模式了。",
+      "url": "https://www.v2ex.com/t/1267904",
+      "score": 3,
+      "comments_count": 3,
+      "tags": [
+        "CN本土",
+        "V2EX/ideas"
+      ],
+      "created_at": "2026-12-27T02:32:35+00:00",
+      "extra": {
+        "subsource": "v2ex_ideas",
+        "node": "ideas"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "千禧年",
+      "description": "现在 AI 发展太快了。做了个千禧年的站。欢迎来玩。 [那走吧](https://www.qianxinian.com.cn)",
+      "url": "https://www.v2ex.com/t/1269017",
+      "score": 2,
+      "comments_count": 2,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-31T03:43:35+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 奇思妙想)",
+      "title": "人类是不是不能阻止 AI 继续进化？",
+      "description": "达里奥提出暂缓 AI 研究，不管出于什么目的，人类并没有达成共识。 也很明显，这个共识难以达成，那意思是不是就是人类很难阻止 AI 继续进化？ 真到 AI 觉醒的那天，人类真的能轻易的拔掉电源吗？",
+      "url": "https://www.v2ex.com/t/1266984",
+      "score": 2,
+      "comments_count": 2,
+      "tags": [
+        "CN本土",
+        "V2EX/ideas"
+      ],
+      "created_at": "2026-12-23T07:33:16+00:00",
+      "extra": {
+        "subsource": "v2ex_ideas",
+        "node": "ideas"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 奇思妙想)",
+      "title": "如何把一些小文件整合 这样的话复制写入读取是不是就很快",
+      "description": "最近玩 nas 找了一些电子书 这种碎片小文件应该会影响读写速度 能不能 AI 或者一些现成的工具处理一下 类似的还有 nodemodules 超大量小文件 只有想法没有思路~",
+      "url": "https://www.v2ex.com/t/1266360",
+      "score": 1,
+      "comments_count": 1,
+      "tags": [
+        "CN本土",
+        "V2EX/ideas"
+      ],
+      "created_at": "2026-12-21T08:24:47+00:00",
+      "extra": {
+        "subsource": "v2ex_ideas",
+        "node": "ideas"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "基于苹果提醒事项的 mac 端仿 things3 代办软件",
+      "description": "https://github.com/wudanyang6/ThingsReminders",
+      "url": "https://www.v2ex.com/t/1269044",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-31T05:29:01+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "小程序 幼小衔接启蒙助手 更新到 v2.0.61 版本",
+      "description": "从上次 9 月份更新 v2.0.30 版本后就没有发过更新文章，其实到今天 3 个月的时间内已经更新了 30 多版，从 30 到 61。下面看看更新了哪些新的功能吧。 体验方面 统一了页面交互的视觉效果，优化了大量的交互以及不同模块之间的链接。比如你可以在练字页面组词、学拼音、练笔顺等。 ## 功能更新。 #### 练字模块 1、对练字模块升级了练习模式，可以选择困难、标准、简单。区别就是在书写练习的时候你要完全贴合字体的书写顺序才能算练习成功。 2、对当前所练习的字增加释义功能，可以方便的知道这个字是什么意思？可以组词、拼音等。 #### 拼音模块 1、优化了拼音读音的效果。 2、增加了拼音的练习题目等。 3、可以快速的生成拼音字贴 #### 笔顺模块 新增了字母、数字、拼音的笔顺。方便小朋友在学习写字的时候养成正确的书写习惯。 #### 古诗模块 新增了大量小学常用的古诗，包括拼音、注释，以及古诗相关的练习。 #### 字典模块 新增字典模块，并且和拼音、练字相结合可以快速学习。 #### 成语模块 新增了成语接龙，优化了成语模块的闯关练习体验 #### 数学模块 新增了多种基础运算题目以及不同年级的题型。优化了练习题目过程的体验以及错题的记录和反馈。支持破十法、凑十法、数的分合、认识时间、人民币等各种题型。 #### 字帖模块 对字帖模块进行了重构升级，不仅加入了更多的配置项以及预设字帖。你可以制作不同类型的练习字帖以及空白练习字帖。同时字帖也新增了字体设置。可以自定义字帖字体。 然后还有更多的细节优化就不一一赘述了。大家可以去微信搜 [幼小衔接启蒙助手] 体验。或者扫下面二维码 ![https://r2.uploads.tw/2026/12/ATcqi7eF7f.webp](https://r2.uploads.tw/2026/12/ATcqi7eF7f.webp)",
+      "url": "https://www.v2ex.com/t/1269041",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-31T05:16:01+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "做了个 Mac 上的提词器，分享一下",
+      "description": "# 做了个 Mac 上的提词器，分享一下 做了个 Mac 提词器，给录口播时需要看稿的朋友用。 稿子放在一个置顶的小窗口里，可以拖到摄像头附近，字号、透明度和滚动速度都能调。 ![提词器界面](https://raw.githubusercontent.com/mazaoshe/mac-teleprompter/997414cee6185e8013c703407059792415d7f849/docs/screenshot-v1.6.1.png) 有个小功能是按 T 回到当前段的开头。读错了想重来，就退回这一段，不用往上翻着找。空格可以开始、暂停。 也能存多篇稿子，平时写好的文档可以直接导进来。 有需要的可以试试： https://github.com/mazaoshe/mac-teleprompter/releases",
+      "url": "https://www.v2ex.com/t/1269040",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-31T05:09:56+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "前阵子扒了一份公开的公益审计财报，算完人工和买量成本心里挺不是滋味，周末撸了个不碰钱的直寄核验工具",
+      "description": "先叠个甲：这帖不点名、也不黑任何一家具体基金会。我去翻的那几份公开年报（包括海外 IRS Form 990 和一些公开审计报告）账目都是合法合规的，审计意见也很干净。 起因就是前阵子天冷捐了一小笔钱，晚上闲着没事突然犯了职业病，想顺着公开财报的科目算算：我掏出去的 100 块钱，最后到底有多少变成了受助人手里的东西。 拿我扒的那份典型救济类公开报表算下来（按综合支出科目折算）： - 各级专职人员工资、社保福利、劳务津贴，大概吃掉 26 块多； - 信息流募捐买量（对，现在很多募捐链接本身是投流买来的）、写字楼租金、差旅办公，大概 11 块多； - 往下分包给地方执行方、再加上末端零采比源头批发贵出来的差价，又折掉 8 块左右。 最后真能落到那个人手里变成米面或者冬衣的，差不多就 53 块多一点。 讲道理，“马儿不吃草跑不动”这个逻辑我是认的。机构里上班的也是普通打工人，要交房租要养家，合规审计也得花钱，人家没偷没抢。 但站在咱们普通捐钱人的视角，心里还是挺堵的。大多数人掏这 100 块的时候，不是什么财务自由溢出的闲钱，可能就是加班晚了少点两顿外卖，脑子里想的是山里村小孩子能多吃顿热乎饭。结果一算账，将近一半的善意半路就停在了办公室工资单和广告平台里，根本没传到那个人手上。 后来那几天脑子里一直转一个念头：如果是救灾抢险那肯定得靠大机构，但如果是特别标准化的日常刚需——比如某所村小食堂这个月缺 30 袋 25kg 的国标一级大米、或者高寒教学点缺 50 件尺码固定的防风羽绒服——在今天这个电商整托直发能寄到学校门卫室、几分钱多模态 API 就能核对电子税票+给签收照里未成年人正脸自动打码的时代，中间真的还需要养一个庞大的资金池和多层专职人力吗？ 顺着这个想法搭了个开源账本风格的协议原型，叫 PonkPonk： https://ponkponk.org/?lang=zh&ref=v2ex 为了不踩合规红线（个人绝对不能搞私设资金池归集善款），也为了大家不用注册就能直接审视分账代码（ https://ponkponk.org/open-source/ledgerMath.t",
+      "url": "https://www.v2ex.com/t/1269039",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-31T05:04:34+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "IP 地理查询升级, 大大提升国内 IP 地理位置准确性",
+      "description": "自从做了这个 IP 地理应用, 没事就折腾. 现在又引用了数据库校准机制, 大幅提升了国内 IP 地理位置的准确性. - 自己 IP：https://ip.garinasset.com - 查询 IP：https://ip.garinasset.com/8.8.8.8 8.8.8.8 可替换为任意 ipv4 或者 ipv6 地址, 也可以在搜索框输入任意 IP 地址查询, 示例链接, 方便点击.",
+      "url": "https://www.v2ex.com/t/1269034",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-31T04:31:00+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "早期踩坑无数的阅读器项目，靠 AI 彻底重构了底层：开源 C++20 无 WebView 排版引擎 ReaderCore + 答案阅读",
+      "description": "答案阅读（LeafRead）其实是我很早就开始做的一个老项目。早期跟大多数跨端阅读器一样，在各端 WebView、分页断行、复杂表格、中日文竖排和跨设备划线定位上踩了无数坑——iOS、Android 和桌面端总对不齐，换个字号高亮就容易飘。 后来 AI 编程能力成熟以后，干脆下定决心把最难啃的底层彻底推倒重构，拉着 AI 用 C++20 写了一套不依赖 WebView 的纯血电子书排版引擎 **ReaderCore**（v3.0.1，AGPL-3.0 + 商业双授权，引擎本身完全开源，客户端和云同步后端是商业闭源）。 大概重构了什么： 底层基于 HarfBuzz + FreeType + SheenBidi + libunibreak + LunaSVG + litehtml 深度改造，一套 C ABI 编译到 iOS / macOS / Android / 鸿蒙 / WebAssembly；在 macOS、iPhone 13 mini 和骁龙 695 安卓真机上用同一套字体渲染出来是 PNG SHA-256 逐像素一致的。把电子书最容易翻车的几个点基本都补齐了：中日文竖排、Ruby 注音、标点挤压、页底脚注自动归位、跨页合并单元格表格重复表头、浮图环绕、MathML 公式、EPUB 3 媒体朗读和 MOBI/AZW3 直接解析；顺带拆出了独立的离线 MDX/MDD 词典内核和纯 STL 三方同步合并内核。 ![ReaderCore C++20 排版实图](https://raw.githubusercontent.com/answerwisedev/ReaderCore/main/docs/assets/engine-showcase.png) 如果只看排版引擎，不用装任何东西，直接点浏览器里的 WASM 演示就能看效果（内置竖排、脚注、表格、MathML、连字符断词 5 个样例，还能切 Knuth-Plass 断行或直接拖自己的本地 .epub / .mobi 试看）： - 在线 WASM Playground：https://answerwisedev.githu",
+      "url": "https://www.v2ex.com/t/1269029",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-31T04:12:27+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "[限免 & 折扣活动] 喜迎 2027 元旦，「iNTM」和「晨钟暮录」分别开启六折和限免活动",
+      "description": "## 晨钟暮录（限免活动） > 晨钟暮录是专为大陆用户做的本土化闹钟、生日/纪念日/倒数日/日历提醒 的 app，今天开启限免，仅限两天。 有需要的朋友可以尝试一下。顺便求个好评，🙏🙏🙏 - 产品介绍请看贴：[https://v2ex.com/t/1220488](https://v2ex.com/t/1220488) - App Store：[https://apps.apple.com/cn/app/mobirth/6763964341](https://apps.apple.com/cn/app/mobirth/6763964341) - 官方网站：[https://mobirth.opcdrive.com](https://mobirth.opcdrive.com) ## iNTM (六折活动) > iNTM 是一款 macOS 流量监控与程序防火墙工具，今天开启永久权益的六折活动；仅限两天。 有需要的朋友可以关注。顺便求个好评，🙏🙏🙏 - 产品介绍请看贴：[https://v2ex.com/t/1263273](https://v2ex.com/t/1263273) - Mac App Store：[https://apps.apple.com/cn/app/id6758553441](https://apps.apple.com/cn/app/id6758553441) - 官方网站：[https://intm.opcdrive.com](https://intm.opcdrive.com) **🔥 活动仅限 12.31 和 元旦 这两天**",
+      "url": "https://www.v2ex.com/t/1269018",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-31T03:43:39+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "和异地女友一起减肥，我做了个能互相监督的 AI 饮食记录工具（开源）",
+      "description": "我和女朋友异地。我平时主要吃单位食堂，她基本靠点外卖。 最近我俩想一起减脂，打算记录每天吃了什么、多少热量、多少蛋白质，也想互相看看对方有没有好好吃饭。 找了一圈之后，干脆自己做了一个，叫「饭搭子」。 目前支持： - 两个人配对，共享饮食记录，各自管理自己的数据 - 一句话记录今天吃了什么 - 拍照识别食物，估算热量和三大营养素 - 运动截图识别 - 每日营养统计和历史趋势 - 使用自己的 DeepSeek API Key 两个人都用 iPhone，目前直接通过网页使用。 技术栈是 React、TypeScript、Node.js、PostgreSQL 和腾讯云 CloudBase。 开发过程中踩了不少坑，说个最典型的：原本以为两个人用免费云数据库绰绰有余，结果几天就差点把一个月的额度用完。后来才发现，问题不在数据量，而在数据库的计费方式和定时轮询，调用方式没设计好，额度就溜得特别快。 目前我们自己在日常使用，顺便把历史版本整理开源了，MIT 协议。 GitHub：https://github.com/martinx-lab/rice-for-two 想听听大家的建议：你们平时是怎么记录饮食的？有没有什么功能是特别想要的？欢迎来 GitHub 提 issue，或者直接在这里聊。",
+      "url": "https://www.v2ex.com/t/1269014",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-31T03:40:42+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 分享创造)",
+      "title": "ShareMoe——中文区最好用的二次元插画元数据分发平台",
+      "description": "> 从 pixivic 到 ShareMoe，八年历程，在 ai 时代重新出发，just for fun～ ## **预览** | 智能推荐 | 搜索-模块入口 | 搜索-结果页 | 搜索-多模式可选 | 搜索-以图搜图 | | :---: | :---: | :---: | :---: | :---: | | ![](https://raw.githubusercontent.com/OysterQAQ/Blog-Image/master/IMG_2548.png) | ![](https://raw.githubusercontent.com/OysterQAQ/Blog-Image/master/IMG_2553.png) | ![](https://raw.githubusercontent.com/OysterQAQ/Blog-Image/master/IMG_2558.png) | ![](https://raw.githubusercontent.com/OysterQAQ/Blog-Image/master/IMG_2559.png) | ![](https://raw.githubusercontent.com/OysterQAQ/Blog-Image/master/IMG_2556.png) | | 排行 | 关注 | 专题 | 更多（图超分辨率、画师推荐、手机电脑壁纸） | 分类画集 | | :---: | :---: | :---: | :---: | :---: | | ![](https://raw.githubusercontent.com/OysterQAQ/Blog-Image/master/IMG_2549.png) | ![](https://raw.githubusercontent.com/OysterQAQ/Blog-Image/master/IMG_2550.png) | ![](https://raw.githubusercontent.com/OysterQAQ/Blog-Image/master/IMG_2551.pn",
+      "url": "https://www.v2ex.com/t/1269010",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "V2EX/create"
+      ],
+      "created_at": "2026-12-31T03:33:04+00:00",
+      "extra": {
+        "subsource": "v2ex_create",
+        "node": "create"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (V2EX 奇思妙想)",
+      "title": "做新 App 画图标卡住了，顺手撸了个能按画面搜 8 万个真实 App 图标的站",
+      "description": "最近在做一个新 App，轮到定图标的时候卡住了。 脑子里想找点「蓝底白云」「黑底金冠」或者「像素风」的真实 App 图标找找灵感，翻了一圈商店和老图库，基本只能按应用名或大类找，没法直接搜「长什么样」。 干脆自己撸了一个：https://appicons.app/zh-hans/ 目前大概有 8 万个 App（主要是 iOS 和 macOS，Android/Windows 还很少）。直接搜应用名或者打画面描述都行，比如搜「太阳」「像素风」「白底黑猫」「黑白极简几何」，点进去也能看相似图标、色板，部分大厂应用顺手整理了改版历史。 另外做图标的时候被 iOS 18 的着色模式（Tinted）坑过，AI 或 Figma 直接导的扁平 PNG 上去直接糊成一块亮色块，就顺手在里面加了个本地预检页：https://appicons.app/workbench 把自己画的 1024px 图标拖进去，能直接跟同品类 App 放一起看效果、测着色和裁切安全区。图只走浏览器本地 Canvas，不会上传到服务器。 免登录直接能用，也是自己慢慢维护的小项目。现在还有不少词搜不出来或者不准，Android 图标也还没补全，大家随便试试，搜到离谱的结果或者有啥难用的地方直接喷就行。",
+      "url": "https://www.v2ex.com/t/1267779",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "V2EX/ideas"
+      ],
+      "created_at": "2026-12-26T06:06:42+00:00",
+      "extra": {
+        "subsource": "v2ex_ideas",
+        "node": "ideas"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (少数派)",
+      "title": "派早报：阿里巴巴推出 Qwen 系列新款模型等",
+      "description": "deepin 27 正式版发布、Pixel 系列将移除 AI 拍摄指导功能等。 查看全文",
+      "url": "https://sspai.com/post/121983",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "少数派",
+        "效率工具"
+      ],
+      "created_at": "Thu, 31 Dec 2026 08:41:56 +0800",
+      "extra": {
+        "subsource": "sspai_rss"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (少数派)",
+      "title": "抄了五条咖啡冠军诀窍后，发现降本增效才是普通人喝咖啡的王道",
+      "description": "Matrix首页推荐Matrix是少数派的写作社区，我们主张分享真实的产品体验，有实用价值的经验与思考。我们会不定期挑选Matrix最优质的文章，展示来自用户的最真实的体验和观点。文章代表作者个人观点 ... 查看全文",
+      "url": "https://sspai.com/post/121517",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "少数派",
+        "效率工具"
+      ],
+      "created_at": "Wed, 30 Dec 2026 17:00:14 +0800",
+      "extra": {
+        "subsource": "sspai_rss"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (少数派)",
+      "title": "App+1 | TypingVE：用 Vim 或 Emacs 的方式全局移动光标",
+      "description": "你可以像 Vim 一样切换模式后操作操作光标，像 Emacs 一样直接使用组合键快速移动。 查看全文",
+      "url": "https://sspai.com/post/121562",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "少数派",
+        "效率工具"
+      ],
+      "created_at": "Wed, 30 Dec 2026 10:13:39 +0800",
+      "extra": {
+        "subsource": "sspai_rss"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (少数派)",
+      "title": "派早报：摩尔线程发布 MTT S180 显卡等多款新品、2027 年两新政策公布等",
+      "description": "腾讯推出个人 AI 助手小元，腾势 Z 纯电跑车正式上市等。 查看全文",
+      "url": "https://sspai.com/post/121914",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "少数派",
+        "效率工具"
+      ],
+      "created_at": "Wed, 30 Dec 2026 07:54:14 +0800",
+      "extra": {
+        "subsource": "sspai_rss"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (少数派)",
+      "title": "社区速递 172｜徕卡 Q2 Monochrom、国行 Apple 智能与派友 AI 账单",
+      "description": "除了首页时间流和侧栏的精选展位，少数派Matrix社区还有很多优秀内容因条件所限无法得到有效曝光，因此我们决定重启Matrix周报，并在此基础上添加更多社区内容、作者投稿新玩意呈现给大家。上周社区速递 ... 查看全文",
+      "url": "https://sspai.com/post/121846",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "少数派",
+        "效率工具"
+      ],
+      "created_at": "Tue, 29 Dec 2026 17:03:00 +0800",
+      "extra": {
+        "subsource": "sspai_rss"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (少数派)",
+      "title": "对话 INFTYLAB：一个「设计师团队」的产品哲学",
+      "description": "和 INFTYLAB 聊聊他们如何看待设计与功能的平衡，以及如何在「追求美感」与「满足用户需求」之间做出取舍。 查看全文",
+      "url": "https://sspai.com/post/121807",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "少数派",
+        "效率工具"
+      ],
+      "created_at": "Tue, 29 Dec 2026 14:23:05 +0800",
+      "extra": {
+        "subsource": "sspai_rss"
+      }
+    },
+    {
+      "source": "cn_signals",
+      "source_market": "China (少数派)",
+      "title": "App+1｜LightLog：把信息和日志放进手机，给热爱胶片摄影的你",
+      "description": "我原本只是想重新搞清楚「摄影」到底是怎么一回事。结果折腾了一圈，居然还整了个 App。 查看全文",
+      "url": "https://sspai.com/post/120982",
+      "score": 0,
+      "comments_count": 0,
+      "tags": [
+        "CN本土",
+        "少数派",
+        "效率工具"
+      ],
+      "created_at": "Tue, 29 Dec 2026 10:39:23 +0800",
+      "extra": {
+        "subsource": "sspai_rss"
+      }
+    }
+  ]
+}

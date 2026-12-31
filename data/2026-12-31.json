@@ -1,0 +1,147 @@
+{
+  "date": "2026-12-31",
+  "generated_at": "2026-12-31T05:38:05.220244+00:00",
+  "model": "deepseek-chat",
+  "total_raw_signals": 67,
+  "total_rejected": 40,
+  "total_opportunities": 5,
+  "filter_stats": {
+    "dedup_dropped": 19,
+    "rule_prefilter_rejected": 0,
+    "llm_gatekeeper_rejected": 38,
+    "code_threshold_rejected": 2
+  },
+  "summary": "本批信号中，海外供给源里仅有 YapShelf（将 AI 对话沉淀为第二大脑）具备清晰的创作者/知识工作者付费场景与「外转中」积分包改造潜力；其余多为硬件、底层基建、红海编码代理或纯水帖，无合格套利机会。 本批信号中，仅有「Mac 提词器」和「HTML 转视频工具 Bloodmotion」具备跨市场套利潜力：前者可外转中做成面向国内口播/直播创作者的轻量积分包工具，后者可外转中切入国内短视频批量生成场景。其余信号多为个人玩具、大厂基建、行业感慨或强地域绑定工具，无合格商机。 本批信号中，海外供给源（Product Hunt）的 ClipStyles 和 Latte 切中创作者视频剪辑与 AI 编程排队刚需，具备外转中或中转外的微 SaaS 套利潜力；中国 V2EX 的「饭搭子」AI 饮食记录工具和「App 图标搜索站」具备中转外机会，可包装为英文工具以积分包出海。其余信号多为大厂基建、本土封闭工具、行业新闻或纯消费内容，无跨市场套利价值。",
+  "opportunities": [
+    {
+      "project_name": "饭搭子海外版：AI 拍照饮食记录与双人监督",
+      "source_market": "中国 V2EX 分享创造",
+      "monetization_model": "积分包",
+      "core_pain_point": "减脂人群需要快速记录饮食热量与营养素，但手动输入繁琐，现有海外饮食记录 App 如 MyFitnessPal 订阅费高且社交监督弱；异地情侣或健身搭子需要轻量共享与互相提醒。",
+      "arbitrage_direction": "中转外",
+      "mvp_difficulty": 2,
+      "credit_pack_idea": "英文版按 AI 识别次数计费：$9/100 次拍照识别积分包，$19/300 次；支持 Stripe/PayPal，双人配对与共享记录免费，高级营养趋势报告消耗积分，利用国内 DeepSeek 低成本管线。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 4,
+        "total_score": 12,
+        "is_self_promotion": false,
+        "verdict_reason": "国内已验证的 AI 饮食记录工具，海外同类订阅贵且社交弱，用积分包和低成本 AI 套利空间大。"
+      },
+      "source_platform": "cn_signals",
+      "source_url": "https://www.v2ex.com/t/1269014",
+      "signal_score": 0,
+      "tags": [
+        "AI健康",
+        "出海",
+        "积分制"
+      ],
+      "why_now": "海外饮食记录市场付费意愿强但月订阅门槛高，国内开源项目可快速英文包装并以积分包切入。"
+    },
+    {
+      "project_name": "YapShelf 国内版：AI 对话知识库",
+      "source_market": "海外 Product Hunt",
+      "monetization_model": "积分包",
+      "core_pain_point": "知识工作者和创作者每天在 ChatGPT、Claude 等工具中产生大量高价值对话，但对话记录分散、难以检索复用，现有笔记工具无法自动结构化沉淀 AI 对话内容，导致重复提问和知识流失。",
+      "arbitrage_direction": "外转中",
+      "mvp_difficulty": 2,
+      "credit_pack_idea": "国内版可接入 DeepSeek 等低成本模型，提供「导入对话 → 自动摘要/打标签/生成知识卡片」的积分包：9.9 元/100 次摘要，29.9 元/500 次，支持微信/支付宝一次性购买，无需月订阅。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 3,
+        "total_score": 11,
+        "is_self_promotion": false,
+        "verdict_reason": "AI 对话沉淀为第二大脑是知识工作者高频刚需，海外已验证付费逻辑，国内可用低成本模型+积分包做平替。"
+      },
+      "source_platform": "product_hunt",
+      "source_url": "https://www.producthunt.com/products/yapshelf",
+      "signal_score": 0,
+      "tags": [
+        "AI工具",
+        "知识管理",
+        "积分制"
+      ],
+      "why_now": "海外同类工具按月订阅收费，国内用户对一次性积分包接受度高，且 DeepSeek 推理成本极低，存在明显价差套利空间。"
+    },
+    {
+      "project_name": "ClipStyles 国内版：Claude 驱动的短视频成片工具",
+      "source_market": "海外 Product Hunt",
+      "monetization_model": "积分包",
+      "core_pain_point": "短视频创作者和独立营销人员需要快速将长素材或脚本变成可直接发布的 Reels/抖音成片，但现有剪辑软件学习成本高、模板同质化，且 AI 剪辑工具多按月订阅，低频用户不愿承担固定月费。",
+      "arbitrage_direction": "外转中",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "按导出成片次数计费：9.9 元/5 条成片积分包，49 元/30 条，支持微信/支付宝；AI 脚本转分镜、自动字幕、模板套用消耗 1 积分/条，高清导出消耗 2 积分/条，降低国内创作者尝试门槛。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 3,
+        "total_score": 11,
+        "is_self_promotion": false,
+        "verdict_reason": "垂直创作者视频成片刚需，海外已验证付费逻辑，国内可用积分包降维打击月订阅。"
+      },
+      "source_platform": "product_hunt",
+      "source_url": "https://www.producthunt.com/products/clipstyles",
+      "signal_score": 0,
+      "tags": [
+        "AI视频",
+        "创作者工具",
+        "积分制"
+      ],
+      "why_now": "海外 AI 剪辑工具月费 $20+，国内短视频创作者规模大但对一次性积分包接受度更高，存在明显定价与支付习惯套利。"
+    },
+    {
+      "project_name": "AppIcons 海外版：按画面搜索真实 App 图标与着色预检",
+      "source_market": "中国 V2EX 奇思妙想",
+      "monetization_model": "积分包",
+      "core_pain_point": "独立开发者和设计师在制作 App 图标时，难以按视觉描述搜索真实竞品图标找灵感，且 iOS 18 着色模式容易导致图标发糊，缺少本地预检工具；现有图标库多按名称分类，无法语义搜图。",
+      "arbitrage_direction": "中转外",
+      "mvp_difficulty": 2,
+      "credit_pack_idea": "英文版免费搜索基础图标，高级语义搜索与批量导出按积分包收费：$9/200 次 AI 语义搜索，$19/500 次；着色预检本地免费，导出多尺寸图标包消耗积分，支持 Stripe。",
+      "scorecard": {
+        "pain_intensity": 3,
+        "wtp_score": 3,
+        "arbitrage_edge": 4,
+        "total_score": 10,
+        "is_self_promotion": false,
+        "verdict_reason": "垂直设计工具痛点清晰，国内已跑通 8 万图标库，英文包装后可用积分包切入海外独立开发者市场。"
+      },
+      "source_platform": "cn_signals",
+      "source_url": "https://www.v2ex.com/t/1267779",
+      "signal_score": 0,
+      "tags": [
+        "设计工具",
+        "出海",
+        "积分制"
+      ],
+      "why_now": "海外设计师对图标灵感与 iOS 着色预检有明确需求，国内项目已具备数据与工具基础，可低成本出海。"
+    },
+    {
+      "project_name": "Latte 国内版：Claude Code 任务队列与离线托管",
+      "source_market": "海外 Product Hunt",
+      "monetization_model": "积分包",
+      "core_pain_point": "使用 Claude Code 等 AI 编程代理的开发者常需排队执行长任务，但本地终端关闭或笔记本休眠会中断任务，缺乏轻量级云端队列与通知机制，导致等待成本高、效率低。",
+      "arbitrage_direction": "外转中",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "按托管任务时长计费：19 元/10 小时云端排队执行积分包，59 元/40 小时；支持微信/支付宝，任务完成推送微信/飞书通知，超出时长按 2 元/小时续费。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 3,
+        "arbitrage_edge": 3,
+        "total_score": 10,
+        "is_self_promotion": false,
+        "verdict_reason": "AI 编程代理排队是高频痛点，国内开发者对按量积分包接受度高，可做轻量托管套利。"
+      },
+      "source_platform": "product_hunt",
+      "source_url": "https://www.producthunt.com/products/latte",
+      "signal_score": 0,
+      "tags": [
+        "AI编程",
+        "开发者工具",
+        "积分制"
+      ],
+      "why_now": "海外同类工具刚起步且多面向英文开发者，国内 AI 编程用户增长快但缺少本地化支付与通知集成。"
+    }
+  ]
+}
