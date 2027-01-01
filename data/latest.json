@@ -1,147 +1,152 @@
 {
-  "date": "2026-12-31",
-  "generated_at": "2026-12-31T05:38:05.220244+00:00",
+  "date": "2027-01-01",
+  "generated_at": "2027-01-01T05:57:55.502864+00:00",
   "model": "deepseek-chat",
   "total_raw_signals": 67,
   "total_rejected": 40,
   "total_opportunities": 5,
   "filter_stats": {
-    "dedup_dropped": 19,
+    "dedup_dropped": 20,
     "rule_prefilter_rejected": 0,
-    "llm_gatekeeper_rejected": 38,
-    "code_threshold_rejected": 2
+    "llm_gatekeeper_rejected": 40,
+    "code_threshold_rejected": 0
   },
-  "summary": "本批信号中，海外供给源里仅有 YapShelf（将 AI 对话沉淀为第二大脑）具备清晰的创作者/知识工作者付费场景与「外转中」积分包改造潜力；其余多为硬件、底层基建、红海编码代理或纯水帖，无合格套利机会。 本批信号中，仅有「Mac 提词器」和「HTML 转视频工具 Bloodmotion」具备跨市场套利潜力：前者可外转中做成面向国内口播/直播创作者的轻量积分包工具，后者可外转中切入国内短视频批量生成场景。其余信号多为个人玩具、大厂基建、行业感慨或强地域绑定工具，无合格商机。 本批信号中，海外供给源（Product Hunt）的 ClipStyles 和 Latte 切中创作者视频剪辑与 AI 编程排队刚需，具备外转中或中转外的微 SaaS 套利潜力；中国 V2EX 的「饭搭子」AI 饮食记录工具和「App 图标搜索站」具备中转外机会，可包装为英文工具以积分包出海。其余信号多为大厂基建、本土封闭工具、行业新闻或纯消费内容，无跨市场套利价值。",
+  "summary": "本批信号中，海外产品供给源里的 Notion Custom Blocks 具备外转中套利潜力，可做成国内低门槛的 Notion 自定义工具生成器；其余信号多为无商业价值的闲聊、大厂基础设施、红海套壳或强地域绑定工具，均不达标。 本批信号中，真正具备跨市场套利潜力的商机集中在「中转外」方向：国内独立开发者已做出高完成度的 Mac 截图暂存与画板工具 MaxCap，以及基于 APFS 写时复制的本地版本管理工具 AgentFuse，两者均可英文包装后以积分包模式切入海外创作者/开发者市场。其余信号多为个人量化自我实验、泛泛哲学讨论、纯开源基础设施或大厂产品更新，缺乏可迁移的付费场景，已全部拦截。 本批信号中，V2EX 分享创造的两条国内独立开发者作品（3D 游戏资产 MCP 平台、App 图标视觉搜索工具）具备明确的垂直场景与出海套利潜力，适合「中转外」用积分包模式切入海外市场；其余信号多为泛工具、个人玩具、行业新闻或大厂基础设施，缺乏可迁移的付费痛点，已全部拦截。",
   "opportunities": [
     {
-      "project_name": "饭搭子海外版：AI 拍照饮食记录与双人监督",
+      "project_name": "VibeAsset（脉模）游戏级 3D 资产 MCP 平台",
       "source_market": "中国 V2EX 分享创造",
       "monetization_model": "积分包",
-      "core_pain_point": "减脂人群需要快速记录饮食热量与营养素，但手动输入繁琐，现有海外饮食记录 App 如 MyFitnessPal 订阅费高且社交监督弱；异地情侣或健身搭子需要轻量共享与互相提醒。",
+      "core_pain_point": "独立游戏开发者与 AI 编程用户在用 Claude Code/Cursor 生成 3D 资产时，传统 AI 3D 平台导出的模型体积大、原点乱、碎面多、缺 AO 贴图，且抽卡失败仍扣积分，需手动进 Blender 修复，效率极低。",
       "arbitrage_direction": "中转外",
-      "mvp_difficulty": 2,
-      "credit_pack_idea": "英文版按 AI 识别次数计费：$9/100 次拍照识别积分包，$19/300 次；支持 Stripe/PayPal，双人配对与共享记录免费，高级营养趋势报告消耗积分，利用国内 DeepSeek 低成本管线。",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "保留「失败 0 扣费」卖点，面向海外 Godot/Unity/Three.js 开发者推出 $9/100 次生成积分包（含 6 道引擎质检、自动绑骨与碎裂），对比海外同类 3D 生成工具月订阅 $20-$50，用按次积分包降低尝试门槛。",
       "scorecard": {
         "pain_intensity": 4,
         "wtp_score": 4,
         "arbitrage_edge": 4,
         "total_score": 12,
         "is_self_promotion": false,
-        "verdict_reason": "国内已验证的 AI 饮食记录工具，海外同类订阅贵且社交弱，用积分包和低成本 AI 套利空间大。"
+        "verdict_reason": "切中独立游戏 3D 资产生产刚需，国内已验证低成本管线，海外同类工具定价高，积分包模式可降维打击。"
       },
       "source_platform": "cn_signals",
-      "source_url": "https://www.v2ex.com/t/1269014",
-      "signal_score": 0,
+      "source_url": "https://www.v2ex.com/t/1269225",
+      "signal_score": 120,
       "tags": [
-        "AI健康",
-        "出海",
+        "AI工具",
+        "游戏开发",
+        "3D资产",
         "积分制"
       ],
-      "why_now": "海外饮食记录市场付费意愿强但月订阅门槛高，国内开源项目可快速英文包装并以积分包切入。"
+      "why_now": "海外 AI 3D 生成工具普遍月费高且失败扣费，国内团队已跑通质检与绑骨管线，可用按次积分包快速切入海外独立开发者市场。"
     },
     {
-      "project_name": "YapShelf 国内版：AI 对话知识库",
+      "project_name": "MaxCap 海外版（截图暂存架 + 画板）",
+      "source_market": "中国 V2EX 分享创造",
+      "monetization_model": "积分包",
+      "core_pain_point": "设计师、内容创作者和独立开发者日常需要大量截取参考图、配色和排版，但系统截图工具缺乏「暂存架」与「画板」能力，临时截图容易丢失，长期参考图又难以整理对比。海外同类工具（如 CleanShot X、Snagit）多为高价买断或月订阅，轻量按需付费选择少。",
+      "arbitrage_direction": "中转外",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "将 MaxCap 英文包装为独立站 + Mac 客户端，基础截图与暂存免费，画板导出、永久保留、多屏同步等高级功能采用积分包：$9/200 积分（每次画板导出或永久保留消耗 1 积分），$19/500 积分，直接对标 CleanShot X 的 $29 买断价，以更低门槛和按需付费吸引海外创作者。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 4,
+        "total_score": 12,
+        "is_self_promotion": false,
+        "verdict_reason": "国内已验证的高完成度 Mac 效率工具，切中海外创作者截图整理刚需，且海外同类产品定价高，适合用积分包降维出海。"
+      },
+      "source_platform": "cn_signals",
+      "source_url": "https://www.v2ex.com/t/1269243",
+      "signal_score": 0,
+      "tags": [
+        "效率工具",
+        "Mac",
+        "创作者",
+        "积分制"
+      ],
+      "why_now": "海外 CleanShot X 等工具买断价高且缺少暂存架+画板组合，MaxCap 以轻量积分包切入可快速冷启动。"
+    },
+    {
+      "project_name": "AgentFuse 海外版（本地 AI 项目版本管理）",
+      "source_market": "中国 V2EX 分享创造",
+      "monetization_model": "积分包",
+      "core_pain_point": "使用 AI Agent 或本地工具生成代码/方案时，版本迭代频繁且难以回溯，传统 Git 对非代码文件和设计稿不友好。海外独立开发者和 AI 辅助创作者需要轻量、本地优先的版本快照与对比工具，但现有方案要么太重（Git LFS），要么太贵（云版本管理订阅）。",
+      "arbitrage_direction": "中转外",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "英文版主打「1 个文件夹装下每一版」的本地版本管理，免费版提供基础快照与对比，高级功能（里程碑墙、岔路图、多副本同步）采用积分包：$12/300 积分（每次多副本同步或导出对比报告消耗 1 积分），$29/800 积分，面向海外独立开发者和 AI 工作流用户。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 4,
+        "total_score": 12,
+        "is_self_promotion": false,
+        "verdict_reason": "切中 AI 时代本地版本管理痛点，国内已完成 APFS 写时复制等核心能力，海外同类工具稀缺且订阅贵，积分包出海空间明确。"
+      },
+      "source_platform": "cn_signals",
+      "source_url": "https://www.v2ex.com/t/1269236",
+      "signal_score": 0,
+      "tags": [
+        "开发者工具",
+        "版本管理",
+        "AI工作流",
+        "积分制"
+      ],
+      "why_now": "AI 生成内容爆发使轻量本地版本管理需求上升，海外尚无低价积分制竞品，AgentFuse 可借汇率差快速变现。"
+    },
+    {
+      "project_name": "Notion 自定义积木生成器（国内版）",
       "source_market": "海外 Product Hunt",
       "monetization_model": "积分包",
-      "core_pain_point": "知识工作者和创作者每天在 ChatGPT、Claude 等工具中产生大量高价值对话，但对话记录分散、难以检索复用，现有笔记工具无法自动结构化沉淀 AI 对话内容，导致重复提问和知识流失。",
+      "core_pain_point": "国内 Notion 用户和中小团队希望在不写代码的情况下，用自然语言描述就能在 Notion 里生成自定义工具、数据库视图或自动化小部件，但现有方案要么需要编程能力，要么依赖海外订阅且支付门槛高。",
       "arbitrage_direction": "外转中",
-      "mvp_difficulty": 2,
-      "credit_pack_idea": "国内版可接入 DeepSeek 等低成本模型，提供「导入对话 → 自动摘要/打标签/生成知识卡片」的积分包：9.9 元/100 次摘要，29.9 元/500 次，支持微信/支付宝一次性购买，无需月订阅。",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "按生成次数或 AI 调用量售卖积分包：9.9 元/50 次生成，49 元/300 次，支持微信/支付宝一次性购买，无需月订阅；高级模板和导出功能可消耗额外积分。",
       "scorecard": {
         "pain_intensity": 4,
         "wtp_score": 4,
         "arbitrage_edge": 3,
         "total_score": 11,
         "is_self_promotion": false,
-        "verdict_reason": "AI 对话沉淀为第二大脑是知识工作者高频刚需，海外已验证付费逻辑，国内可用低成本模型+积分包做平替。"
+        "verdict_reason": "Notion 生态工具付费逻辑清晰，国内用户对低门槛自定义工具有明确需求，积分包模式可降低订阅门槛并利用国内 AI 成本优势。"
       },
       "source_platform": "product_hunt",
-      "source_url": "https://www.producthunt.com/products/yapshelf",
+      "source_url": "https://www.producthunt.com/products/notion",
       "signal_score": 0,
       "tags": [
         "AI工具",
-        "知识管理",
-        "积分制"
+        "Notion生态",
+        "积分制",
+        "外转中"
       ],
-      "why_now": "海外同类工具按月订阅收费，国内用户对一次性积分包接受度高，且 DeepSeek 推理成本极低，存在明显价差套利空间。"
+      "why_now": "Notion 官方推出自然语言生成自定义块，验证了品类需求，国内尚缺低门槛、支持本地支付的平替工具。"
     },
     {
-      "project_name": "ClipStyles 国内版：Claude 驱动的短视频成片工具",
-      "source_market": "海外 Product Hunt",
-      "monetization_model": "积分包",
-      "core_pain_point": "短视频创作者和独立营销人员需要快速将长素材或脚本变成可直接发布的 Reels/抖音成片，但现有剪辑软件学习成本高、模板同质化，且 AI 剪辑工具多按月订阅，低频用户不愿承担固定月费。",
-      "arbitrage_direction": "外转中",
-      "mvp_difficulty": 3,
-      "credit_pack_idea": "按导出成片次数计费：9.9 元/5 条成片积分包，49 元/30 条，支持微信/支付宝；AI 脚本转分镜、自动字幕、模板套用消耗 1 积分/条，高清导出消耗 2 积分/条，降低国内创作者尝试门槛。",
-      "scorecard": {
-        "pain_intensity": 4,
-        "wtp_score": 4,
-        "arbitrage_edge": 3,
-        "total_score": 11,
-        "is_self_promotion": false,
-        "verdict_reason": "垂直创作者视频成片刚需，海外已验证付费逻辑，国内可用积分包降维打击月订阅。"
-      },
-      "source_platform": "product_hunt",
-      "source_url": "https://www.producthunt.com/products/clipstyles",
-      "signal_score": 0,
-      "tags": [
-        "AI视频",
-        "创作者工具",
-        "积分制"
-      ],
-      "why_now": "海外 AI 剪辑工具月费 $20+，国内短视频创作者规模大但对一次性积分包接受度更高，存在明显定价与支付习惯套利。"
-    },
-    {
-      "project_name": "AppIcons 海外版：按画面搜索真实 App 图标与着色预检",
+      "project_name": "AppIcons.app 视觉搜索与图标预检工具",
       "source_market": "中国 V2EX 奇思妙想",
       "monetization_model": "积分包",
-      "core_pain_point": "独立开发者和设计师在制作 App 图标时，难以按视觉描述搜索真实竞品图标找灵感，且 iOS 18 着色模式容易导致图标发糊，缺少本地预检工具；现有图标库多按名称分类，无法语义搜图。",
+      "core_pain_point": "App 开发者和设计师在定图标时，难以按画面描述（如「蓝底白云」「像素风」）搜索真实 App 图标找灵感，且 iOS 18 着色模式常导致图标显示异常，缺少本地预检工具。",
       "arbitrage_direction": "中转外",
       "mvp_difficulty": 2,
-      "credit_pack_idea": "英文版免费搜索基础图标，高级语义搜索与批量导出按积分包收费：$9/200 次 AI 语义搜索，$19/500 次；着色预检本地免费，导出多尺寸图标包消耗积分，支持 Stripe。",
+      "credit_pack_idea": "将现有 8 万图标库与本地 Canvas 预检包装为英文独立站，免费搜索基础功能，高级功能（高清导出、批量着色预检、相似图标推荐）采用 $5/50 次积分包，面向海外独立开发者与设计师。",
       "scorecard": {
         "pain_intensity": 3,
         "wtp_score": 3,
         "arbitrage_edge": 4,
         "total_score": 10,
         "is_self_promotion": false,
-        "verdict_reason": "垂直设计工具痛点清晰，国内已跑通 8 万图标库，英文包装后可用积分包切入海外独立开发者市场。"
+        "verdict_reason": "垂直设计辅助工具，国内已低成本完成数据与预检功能，海外同类按订阅收费，积分包模式适合冷启动。"
       },
       "source_platform": "cn_signals",
       "source_url": "https://www.v2ex.com/t/1267779",
-      "signal_score": 0,
+      "signal_score": 110,
       "tags": [
         "设计工具",
+        "图标搜索",
         "出海",
         "积分制"
       ],
-      "why_now": "海外设计师对图标灵感与 iOS 着色预检有明确需求，国内项目已具备数据与工具基础，可低成本出海。"
-    },
-    {
-      "project_name": "Latte 国内版：Claude Code 任务队列与离线托管",
-      "source_market": "海外 Product Hunt",
-      "monetization_model": "积分包",
-      "core_pain_point": "使用 Claude Code 等 AI 编程代理的开发者常需排队执行长任务，但本地终端关闭或笔记本休眠会中断任务，缺乏轻量级云端队列与通知机制，导致等待成本高、效率低。",
-      "arbitrage_direction": "外转中",
-      "mvp_difficulty": 3,
-      "credit_pack_idea": "按托管任务时长计费：19 元/10 小时云端排队执行积分包，59 元/40 小时；支持微信/支付宝，任务完成推送微信/飞书通知，超出时长按 2 元/小时续费。",
-      "scorecard": {
-        "pain_intensity": 4,
-        "wtp_score": 3,
-        "arbitrage_edge": 3,
-        "total_score": 10,
-        "is_self_promotion": false,
-        "verdict_reason": "AI 编程代理排队是高频痛点，国内开发者对按量积分包接受度高，可做轻量托管套利。"
-      },
-      "source_platform": "product_hunt",
-      "source_url": "https://www.producthunt.com/products/latte",
-      "signal_score": 0,
-      "tags": [
-        "AI编程",
-        "开发者工具",
-        "积分制"
-      ],
-      "why_now": "海外同类工具刚起步且多面向英文开发者，国内 AI 编程用户增长快但缺少本地化支付与通知集成。"
+      "why_now": "海外设计师对图标灵感与 iOS 着色预检有明确需求，国内工具已完成数据积累，英文包装后可用微支付积分包变现。"
     }
   ]
 }
