@@ -1,0 +1,179 @@
+{
+  "date": "2027-01-02",
+  "generated_at": "2027-01-02T05:27:40.856821+00:00",
+  "model": "deepseek-chat",
+  "total_raw_signals": 67,
+  "total_rejected": 39,
+  "total_opportunities": 6,
+  "filter_stats": {
+    "dedup_dropped": 21,
+    "rule_prefilter_rejected": 0,
+    "llm_gatekeeper_rejected": 39,
+    "code_threshold_rejected": 0
+  },
+  "summary": "本批信号中，中国 V2EX 分享创造的两款高完成度 AI 工具（实时生词标注字幕 App、外刊阅读翻译工具）具备显著的「中转外」套利潜力，可包装为英文独立站或插件，以积分包模式切入海外语言学习与知识工作者市场。其余信号多为无商业价值的闲聊、宏大叙事、个人练手项目或大厂底层基础设施，均予拦截。 本批信号中，中国 V2EX 分享创造出现了两个具备「中转外」潜力的高完成度工具：SideLingo（AI 编程等待时间学外语）和雪鸦（确定性引擎驱动的单人 TRPG 跑团），均切中海外同样存在但付费意愿明确的细分需求，适合英文包装后以积分包出海。其余信号多为泛泛想法、大厂基建、纯娱乐或缺乏商业付费逻辑，已全部拦截。 本批信号中，真正具备跨市场套利潜力的是中国 V2EX 分享创造中的两个高完成度工具：ExamSlice 试卷切题引擎（可中转外切入海外教师/家教错题本市场）和 App 图标视觉搜索站（可中转外服务海外独立开发者与设计师）。其余信号多为大厂底层基建、个人玩具、泛泛讨论或消费种草内容，无明确商业套利价值。",
+  "opportunities": [
+    {
+      "project_name": "Folio 外刊阅读器（海外版：PressLens）",
+      "source_market": "中国 V2EX 分享创造",
+      "monetization_model": "积分包",
+      "core_pain_point": "非英语母语的知识工作者阅读《经济学人》《大西洋》等外刊时，需要跨设备同步进度、即时翻译生词和长句，现有阅读器要么无翻译要么翻译质量差且需手动配置 API。",
+      "arbitrage_direction": "中转外",
+      "mvp_difficulty": 2,
+      "credit_pack_idea": "将外刊聚合+AI 翻译+进度同步做成英文/多语种 PWA 或浏览器插件，按「翻译字符数」售卖积分包：$7/50 万字符、$15/150 万字符，内置低成本翻译管线，用户无需自备 API Key。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 4,
+        "total_score": 12,
+        "is_self_promotion": false,
+        "verdict_reason": "国内已跑通外刊聚合与翻译工作流，海外同类阅读器订阅价高且翻译体验割裂，用积分包+多语种本地化可快速切入知识工作者市场。"
+      },
+      "source_platform": "cn_signals",
+      "source_url": "https://www.v2ex.com/t/1269367",
+      "signal_score": 3,
+      "tags": [
+        "AI工具",
+        "阅读器",
+        "翻译",
+        "积分制"
+      ],
+      "why_now": "海外外刊阅读与翻译工具多为高价月订阅，国内低成本 AI 翻译管线可支撑按量积分包模式，汇率差与成本差显著。"
+    },
+    {
+      "project_name": "SideLingo 海外版：AI 编程等待时间学外语",
+      "source_market": "中国 V2EX 分享创造",
+      "monetization_model": "积分包",
+      "core_pain_point": "开发者每天在 Claude Code、Cursor 等 AI 编程工具上等待生成结果，碎片时间被浪费；海外同类语言学习工具（如 Duolingo）缺乏与编程工作流深度绑定的场景，且订阅费高。SideLingo 将 prompt 自动翻译并朗读成目标外语，无打卡压力，切中「顺便磨耳朵」的垂直刚需。",
+      "arbitrage_direction": "中转外",
+      "mvp_difficulty": 2,
+      "credit_pack_idea": "保留开源本地版免费引流，海外版增加云端 TTS 与翻译额度：$9/200 次翻译+朗读积分包，$19/500 次，支持 Stripe 一次性购买，无需订阅。利用国内低成本 TTS/翻译 API 与 1:7 汇率差，毛利空间显著。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 4,
+        "total_score": 12,
+        "is_self_promotion": false,
+        "verdict_reason": "高完成度开源工具，切中海外开发者碎片学习刚需，本地化包装后可用积分包降维打击订阅制语言学习产品。"
+      },
+      "source_platform": "cn_signals",
+      "source_url": "https://www.v2ex.com/t/1269364",
+      "signal_score": 1,
+      "tags": [
+        "AI工具",
+        "语言学习",
+        "开发者效率",
+        "积分制"
+      ],
+      "why_now": "AI 编程工具普及使「等待时间」成为全球开发者共同痛点，海外尚无同类轻量工具，先发窗口明显。"
+    },
+    {
+      "project_name": "ExamSlice 试卷切题引擎（海外版）",
+      "source_market": "中国 V2EX 分享创造",
+      "monetization_model": "积分包",
+      "core_pain_point": "教师、家教和知识工作者整理纸质试卷、制作错题本时，双栏/三栏/混排试卷的跨栏续题、大题嵌套和独立附图需要手工逐张截图，普通 OCR 只能输出零散文本框，效率极低。",
+      "arbitrage_direction": "中转外",
+      "mvp_difficulty": 2,
+      "credit_pack_idea": "将 ExamSlice 包装为英文版「ExamSlice for Teachers」，提供浏览器端侧切题 + 错题本导出（PDF/Anki/Notion）。免费版每月 10 页，付费积分包 $9/200 页或 $19/500 页，支持 Stripe 一次性购买，无需订阅，直接降维打击海外同类月费 $15-$30 的试卷数字化工具。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 4,
+        "total_score": 12,
+        "is_self_promotion": false,
+        "verdict_reason": "国内已验证的端侧切题引擎，海外教师/家教错题本市场付费意愿明确，且本地零上传隐私卖点契合欧美教育合规需求。"
+      },
+      "source_platform": "cn_signals",
+      "source_url": "https://www.v2ex.com/t/1269368",
+      "signal_score": 0,
+      "tags": [
+        "AI工具",
+        "教育科技",
+        "积分制",
+        "浏览器端侧"
+      ],
+      "why_now": "海外教师与家教对纸质试卷数字化和错题本整理有强刚需，但现有工具多为高价订阅或需上传云端，ExamSlice 的本地零上传 + 复杂版式切题能力可直接英文包装出海。"
+    },
+    {
+      "project_name": "AppIcons 视觉搜索与图标预检工作台（海外版）",
+      "source_market": "中国 V2EX 奇思妙想",
+      "monetization_model": "积分包",
+      "core_pain_point": "独立开发者和设计师在为新 App 找图标灵感时，只能按应用名或大类搜索，无法按「蓝底白云」「像素风」「黑白极简几何」等画面描述检索真实 App 图标；同时 iOS 18 着色模式导致 AI/Figma 导出的扁平 PNG 直接糊成亮色块，缺少本地预检工具。",
+      "arbitrage_direction": "中转外",
+      "mvp_difficulty": 2,
+      "credit_pack_idea": "推出英文版 AppIcons.app，免费搜索基础图标，付费积分包 $9/100 次高级视觉搜索或 $19/300 次，包含 iOS 18 Tinted 预检、裁切安全区检测和相似图标推荐。面向海外独立开发者社区（Indie Hackers、Product Hunt、Reddit r/iOSProgramming）冷启动，用一次性积分包替代订阅制设计资源站。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 4,
+        "total_score": 12,
+        "is_self_promotion": false,
+        "verdict_reason": "切中独立开发者与设计师找图标灵感和 iOS 18 适配的真实高频痛点，国内已跑通 8 万图标视觉搜索，英文包装后可直接服务海外美元市场。"
+      },
+      "source_platform": "cn_signals",
+      "source_url": "https://www.v2ex.com/t/1267779",
+      "signal_score": 0,
+      "tags": [
+        "设计工具",
+        "视觉搜索",
+        "积分制",
+        "独立开发者"
+      ],
+      "why_now": "海外独立开发者和设计师对图标灵感搜索与 iOS 18 着色预检有明确需求，现有工具多按应用名检索且无本地预检，国内已完成的视觉搜索站可低成本英文出海。"
+    },
+    {
+      "project_name": "Tiiii 钛字幕（海外版：LexiSub）",
+      "source_market": "中国 V2EX 分享创造",
+      "monetization_model": "积分包",
+      "core_pain_point": "语言学习者和跨国会议参与者看英文视频/开会时，遇到生词需暂停查词，打断沉浸感；现有字幕工具只做翻译不做生词标注，且云端方案有隐私与延迟问题。",
+      "arbitrage_direction": "中转外",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "将本地 ASR+翻译管线打包为英文版桌面/移动 App，按「生词标注时长」或「字幕处理分钟数」售卖积分包：$9/300 分钟、$19/1000 分钟，支持一次性购买无订阅，突出完全本地处理与隐私卖点。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 4,
+        "total_score": 12,
+        "is_self_promotion": false,
+        "verdict_reason": "国内已验证的端侧实时生词标注字幕工具，切中海外语言学习与远程会议刚需，本地化英文包装后可用积分包降维打击海外月订阅工具。"
+      },
+      "source_platform": "cn_signals",
+      "source_url": "https://www.v2ex.com/t/1269358",
+      "signal_score": 39,
+      "tags": [
+        "AI工具",
+        "语言学习",
+        "实时字幕",
+        "积分制"
+      ],
+      "why_now": "端侧 ASR 与翻译模型成本骤降，国内开发者已跑通低延迟管线，海外同类工具仍以高价订阅为主，存在明显定价差与体验差。"
+    },
+    {
+      "project_name": "雪鸦 Snowcrow 海外版：确定性引擎单人 TRPG 跑团",
+      "source_market": "中国 V2EX 分享创造",
+      "monetization_model": "积分包",
+      "core_pain_point": "AI 跑团产品普遍存在 AI 顺从玩家、长回合幻觉、规则计算错误等问题，硬核 TRPG 玩家对规则准确性要求高。雪鸦用确定性引擎处理掷骰、背包、伤害、地图拓扑，AI 只负责叙事，解决了核心痛点，且免注册开箱即玩。",
+      "arbitrage_direction": "中转外",
+      "mvp_difficulty": 3,
+      "credit_pack_idea": "海外版采用免费试玩 + 积分包解锁高级规则包/战役模组：$9/300 回合积分，$19/800 回合，支持 Stripe。利用国内低成本 LLM 推理与确定性引擎降低单回合成本，以一次性积分包对抗海外月订阅制 AI 跑团工具。",
+      "scorecard": {
+        "pain_intensity": 4,
+        "wtp_score": 4,
+        "arbitrage_edge": 4,
+        "total_score": 12,
+        "is_self_promotion": false,
+        "verdict_reason": "确定性引擎解决 AI 跑团幻觉痛点，海外 TRPG 社区付费意愿强，国内低成本推理可支撑积分包出海。"
+      },
+      "source_platform": "cn_signals",
+      "source_url": "https://www.v2ex.com/t/1269396",
+      "signal_score": 0,
+      "tags": [
+        "AI游戏",
+        "TRPG",
+        "积分制",
+        "出海"
+      ],
+      "why_now": "海外 AI 跑团工具多为订阅制且规则准确性差，雪鸦的确定性引擎架构形成差异化，适合英文包装切入 Reddit/Discord TRPG 社区。"
+    }
+  ]
+}
